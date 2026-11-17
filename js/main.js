@@ -1,0 +1,248 @@
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Copy email
+const btn = document.getElementById("copy-email");
+const email = document.getElementById("email");
+btn.addEventListener("click", () => {
+  const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy email"), 1600); };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(email);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = "Selected, press ⌘C";
+    setTimeout(() => (btn.textContent = "Copy email"), 2200);
+  };
+  try { navigator.clipboard.writeText(email.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+});
+
+// Flip cards
+document.querySelectorAll(".flip").forEach((card) => {
+  card.addEventListener("click", () => {
+    const on = card.classList.toggle("is-flipped");
+    card.setAttribute("aria-pressed", String(on));
+  });
+});
+
+// Rookie card: gentle tilt and shine that follow the pointer
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".tilt").forEach((card) => {
+    const inner = card.querySelector(".flip-inner");
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      inner.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+      inner.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
+      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", () => {
+      inner.style.removeProperty("--rx"); inner.style.removeProperty("--ry"); card.style.removeProperty("--mx");
+    });
+  });
+}
+
+// Pack intro: name -> hover turns into the pack -> tear -> six cards fan out, each one jumps to a section.
+(() => {
+  const screen = document.getElementById("pack");
+  const root = document.documentElement;
+  const btn = document.getElementById("pack-btn");
+  const picks = [...document.querySelectorAll(".pick")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem("pack-opened") === "1"; } catch (e) {}
+  if (seen) { screen.classList.add("done"); screen.hidden = true; } else { root.classList.add("pack-lock"); }
+
+  const layout = () => {
+    const vw = Math.min(window.innerWidth, 1200), n = picks.length;
+    const cw = Math.max(104, Math.min(176, vw * .15));
+    const step = Math.min(cw * .8, (vw - 32 - cw) / (n - 1));
+    picks.forEach((el, i) => {
+      const t = i - (n - 1) / 2;
+      el.style.setProperty("--x", (t * step).toFixed(1) + "px");
+      el.style.setProperty("--y", (t * t * 5).toFixed(1) + "px");
+      el.style.setProperty("--r", (t * 6).toFixed(1) + "deg");
+    });
+  };
+  layout(); addEventListener("resize", layout);
+
+  // Basketball rolls across the screen; the name is revealed as it passes
+  const ball = document.getElementById("ball"), nameEl = screen.querySelector(".pack-name");
+  let rollAnims = [];
+  const playRoll = () => {
+    rollAnims.forEach((a) => { a.onfinish = a.oncancel = null; a.cancel(); }); rollAnims = [];
+    if (reduce || !ball.animate) return;
+    screen.classList.add("rolling");
+    const sr = screen.getBoundingClientRect(), nr = nameEl.getBoundingClientRect(), d = ball.offsetWidth;
+    const W = sr.width, total = W + 2 * d, dur = Math.max(1800, Math.min(3000, total * 1.7));
+    ball.style.top = (nr.top - sr.top + nr.height / 2 - d / 2) + "px";
+    const turns = total / (Math.PI * d) * 360;
+    const t = (x) => Math.max(0, Math.min(1, (x - sr.left + d * 0.5) / total)) * dur;
+    const t0 = t(nr.left), t1 = t(nr.right);
+    rollAnims.push(ball.animate(
+      [{ transform: `translateX(${-d}px) rotate(0deg)` }, { transform: `translateX(${W + d}px) rotate(${turns}deg)` }],
+      { duration: dur, easing: "linear" }));
+    rollAnims.push(nameEl.animate(
+      [{ clipPath: "inset(-12% 106% -12% -6%)" }, { clipPath: "inset(-12% -6% -12% -6%)" }],
+      { duration: Math.max(200, t1 - t0), delay: t0, easing: "linear", fill: "backwards" }));
+    rollAnims[0].onfinish = () => screen.classList.remove("rolling");
+    rollAnims[0].oncancel = () => screen.classList.remove("rolling");
+  };
+  if (!seen) requestAnimationFrame(playRoll);
+
+  const finish = (target) => {
+    root.classList.remove("pack-lock");
+    if (target && target !== "#top") document.querySelector(target)?.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+    screen.classList.add("done");
+    try { sessionStorage.setItem("pack-opened", "1"); } catch (e) {}
+    setTimeout(() => { if (screen.classList.contains("done")) screen.hidden = true; }, 550);
+  };
+
+  if (matchMedia("(hover: none)").matches) {
+    document.getElementById("hint-rest").textContent = "Tap your name";
+    document.getElementById("hint-armed").textContent = "Tap to tear open";
+  }
+  const arm = () => screen.classList.add("armed");
+  const disarm = () => { if (!screen.classList.contains("opening")) screen.classList.remove("armed"); };
+  btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") arm(); });
+  btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") disarm(); });
+  btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) arm(); });
+  btn.addEventListener("blur", disarm);
+  btn.addEventListener("click", () => {
+    if (!screen.classList.contains("armed")) { arm(); return; }
+    if (screen.classList.contains("opening")) return;
+    screen.classList.add("opening");
+    setTimeout(() => { screen.classList.add("fanned"); picks[0].focus({ preventScroll: true }); }, reduce ? 0 : 900);
+  });
+  picks.forEach((el) => el.addEventListener("click", () => finish(el.dataset.target)));
+  document.getElementById("pack-skip").addEventListener("click", () => finish("#top"));
+
+  // Clicking the name in the top left brings the pack back
+  document.querySelector(".logo").addEventListener("click", (e) => {
+    e.preventDefault();
+    screen.classList.remove("opening", "armed", "fanned");
+    screen.hidden = false;
+    void screen.offsetWidth;
+    screen.classList.remove("done");
+    root.classList.add("pack-lock");
+    playRoll();
+  });
+})();
+
+// Scroll spy: highlight the nav link for the section in view
+(() => {
+  const links = [...document.querySelectorAll("#nav a")];
+  const targets = links.map((a) => a.getAttribute("href") === "#top" ? document.querySelector(".hero") : document.querySelector(a.getAttribute("href")));
+  let current = -1, ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.35;
+    let idx = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
+    if (idx === current) return;
+    current = idx;
+    links.forEach((a, i) => { if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const nav = document.getElementById("nav");
+    if (nav.scrollWidth > nav.clientWidth) {
+      const a = links[idx];
+      nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+})();
+
+// Photo deck: flick the top print to send it to the back of the pile
+(() => {
+  const deck = document.getElementById("deck");
+  const all = [...deck.querySelectorAll(".dcard")];
+  const chips = [...document.querySelectorAll(".fchip")];
+  const nEl = document.getElementById("deck-n"), totalEl = document.getElementById("deck-total");
+  const placeEl = document.getElementById("deck-place"), noteEl = document.getElementById("deck-note");
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  let list = all.slice(), order = all.slice(), busy = false;
+
+  const render = () => {
+    order.forEach((c, p) => {
+      c.style.setProperty("--p", p);
+      c.style.opacity = p > 4 ? 0 : 1;
+      c.style.pointerEvents = p === 0 ? "auto" : "none";
+      if (p < 2) { const im = c.querySelector("img"); if (im.dataset.full) { im.src = im.dataset.full; delete im.dataset.full; } }
+    });
+    const top = order[0]; if (!top) return;
+    nEl.textContent = String(list.indexOf(top) + 1).padStart(2, "0");
+    totalEl.textContent = "/ " + list.length;
+    placeEl.textContent = top.dataset.place; noteEl.textContent = top.dataset.note;
+    if (!lb.hidden) showLb();
+  };
+  const next = (dir = 1) => {
+    if (busy || order.length < 2) return;
+    busy = true; const c = order[0];
+    c.classList.add(dir > 0 ? "fly-r" : "fly-l");
+    setTimeout(() => { order.push(order.shift()); c.classList.remove("fly-r", "fly-l"); render(); busy = false; }, 280);
+  };
+  const prev = () => {
+    if (busy || order.length < 2) return;
+    const c = order[order.length - 1];
+    c.style.transition = "none"; c.style.setProperty("--p", 0); c.style.opacity = 1; c.classList.add("fly-l");
+    void c.offsetWidth; c.style.transition = "";
+    order.unshift(order.pop()); c.classList.remove("fly-l"); render();
+  };
+  document.getElementById("deck-next").addEventListener("click", () => next(1));
+  document.getElementById("deck-prev").addEventListener("click", prev);
+  deck.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); next(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+  });
+
+  // Drag / swipe / tap the top print
+  let drag = null;
+  deck.addEventListener("pointerdown", (e) => {
+    const c = e.target.closest(".dcard");
+    if (!c || c !== order[0] || busy) return;
+    drag = { c, x: e.clientX, dx: 0 }; c.setPointerCapture(e.pointerId);
+  });
+  deck.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x;
+    if (Math.abs(drag.dx) > 4) {
+      drag.c.classList.add("drag");
+      drag.c.style.transform = `translate(-50%, -50%) translate(${drag.dx}px, 0) rotate(${drag.dx / 18}deg)`;
+    }
+  });
+  const end = () => {
+    if (!drag) return;
+    const { c, dx } = drag; drag = null;
+    c.classList.remove("drag"); c.style.transform = "";
+    if (Math.abs(dx) > 70) next(dx > 0 ? 1 : -1); else if (Math.abs(dx) < 6) next(1);
+  };
+  deck.addEventListener("pointerup", end);
+  deck.addEventListener("pointercancel", () => { if (drag) { drag.c.classList.remove("drag"); drag.c.style.transform = ""; drag = null; } });
+
+  // Filters
+  chips.forEach((ch) => ch.addEventListener("click", () => {
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === ch)));
+    const f = ch.dataset.filter;
+    all.forEach((c) => { c.hidden = f !== "all" && !c.dataset.tags.split(" ").includes(f); });
+    list = all.filter((c) => !c.hidden); order = list.slice(); render();
+  }));
+
+  // Expanded view
+  const showLb = () => {
+    const top = order[0], im = top.querySelector("img");
+    lbImg.src = im.dataset.full || im.src; lbImg.alt = im.alt;
+    lbCap.textContent = top.dataset.place + " · " + top.dataset.note + "  ·  " + (list.indexOf(top) + 1) + " / " + list.length;
+  };
+  const closeLb = () => { lb.hidden = true; lbImg.removeAttribute("src"); document.getElementById("deck-expand").focus(); };
+  document.getElementById("deck-expand").addEventListener("click", () => { lb.hidden = false; showLb(); document.getElementById("lb-x").focus(); });
+  document.getElementById("lb-x").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", prev);
+  document.getElementById("lb-next").addEventListener("click", () => next(1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") prev(); else if (e.key === "ArrowRight") next(1);
+  });
+  render();
+})();

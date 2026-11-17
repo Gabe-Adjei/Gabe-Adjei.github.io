@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabe Adjei</title>
+<meta name="description" content="Gabe Adjei: software engineer, Ohio State CSE, Columbus, Ohio.">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabe Adjei · Software engineer">
+<meta property="og:description" content="Software engineer from Columbus, Ohio. Computer Science &amp; Engineering at Ohio State, two summers at JPMorgan Chase.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+<div class="pack-screen" id="pack" role="dialog" aria-label="Open the pack">
+  <span class="ball" id="ball" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="47" fill="#e2711d" stroke="#151514" stroke-width="3"/><path d="M50 3v94M3 50h94M19 14c22 22 22 50 0 72M81 14c-22 22-22 50 0 72" fill="none" stroke="#151514" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <button class="pack" id="pack-btn" type="button" aria-label="Gabe Adjei. Open the pack">
+    <span class="pack-card" aria-hidden="true"><span>614</span></span>
+    <span class="pack-top foil"><span class="crimp"></span><span class="notch"></span></span>
+    <span class="pack-body foil">
+      <span class="pk pk-head"><span class="pk-brand">GA</span><span class="mono">2026–27 · Hobby pack</span></span>
+      <span class="pk pk-stripe"></span>
+      <span class="pack-name">Gabe<i>Adjei</i></span>
+      <span class="pk pk-set">First edition</span>
+      <span class="pk pk-foot"><span>7 cards per pack</span><span>Rookie autos 1:99</span></span>
+      <span class="crimp"></span>
+    </span>
+  </button>
+  <div class="fan" id="fan">
+    <button class="pick" type="button" data-target="#top" style="--i:0;--team:#ff3b1f" aria-label="Go to Home"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">614</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 01</span><span class="pname">Home</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#about" style="--i:1;--team:#6b6a63" aria-label="Go to About me"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">GA</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 02</span><span class="pname">About me</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#projects" style="--i:2;--team:#d9661c" aria-label="Go to Projects"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">NBA</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 03</span><span class="pname">Projects</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#set" style="--i:3;--team:#151514" aria-label="Go to Journey"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">'24</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 04</span><span class="pname">Journey</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#stats" style="--i:4;--team:#2a44ff" aria-label="Go to Stats"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">3.5</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 05</span><span class="pname">Stats</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#life" style="--i:5;--team:#3f7a58" aria-label="Go to Life"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">LIFE</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 06</span><span class="pname">Life</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#draw" style="--i:6;--team:#c9a13b" aria-label="Go to Contact"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">DM</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 07</span><span class="pname">Contact</span></span></span></span></button>
+  </div>
+  <span class="pack-hint mono"><span class="h-rest" id="hint-rest">Hover your name</span><span class="h-armed" id="hint-armed">Click to tear open</span><span class="h-pick">Pick a card</span></span>
+  <button class="pack-skip mono" id="pack-skip" type="button">Skip</button>
+</div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" title="Open the pack again">Gabe Adjei</a>
+    <nav class="nav mono" aria-label="Main" id="nav">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#set">Journey</a>
+      <a href="#stats">Stats</a>
+      <a href="#life">Life</a>
+      <a href="#draw">Contact</a>
+      <span class="live hide-sm">Open to offers</span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: the rookie card. Your photo goes in images/rookie.jpg (portrait, about 5:7). -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="mono muted">Series 2026 · Base card · No. 23 of 99</span>
+        <h1 class="name">Gabe<br>Adjei</h1>
+        <p class="pitch">Software engineer from Columbus, Ohio. Computer Science &amp; Engineering at Ohio State, two summers at JPMorgan Chase, shipping <b>search for 200K+ employees</b> and a <b>production data pipeline on Kubernetes</b>.</p>
+        <dl class="release mono">
+          <div><dt>Style</dt><dd>GEA-614</dd></div>
+          <div><dt>Colorway</dt><dd><span class="swatches"><i style="background:#ffffff"></i><i style="background:#111110"></i><i style="background:#ff3b1f"></i></span></dd></div>
+          <div><dt>Fit</dt><dd>Full-stack + ML</dd></div>
+          <div><dt>Release</dt><dd>Coming soon</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="#draw">Enter the draw</a>
+          <a class="btn ghost" href="#projects">See projects</a>
+        </div>
+      </div>
+
+      <div class="card-slot">
+        <button class="flip tilt chrome" type="button" aria-pressed="false" aria-label="Gabe Adjei base card. Flip to see the back." style="--team:#ff3b1f">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">614</span>
+                  <img src="images/rookie.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="team-badge" aria-hidden="true">OSU</span>
+                  <span class="serial">23/99</span>
+                  <span class="side" style="--len:9"><b>SERIES 26</b></span>
+                  <span class="nameplate">
+                    <span class="chap">Base card · 2026–27</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">Ohio State</span><span class="pos">SWE</span></span>
+                  </span>
+                </span>
+                <span class="auto" aria-hidden="true"><img src="images/signature-base.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                <span class="shine"></span>
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">23</span><span><b>Gabe Adjei</b><small>SWE · Ohio State</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>'26</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>Base card · 2026–27</h4>
+                  <p>Raised in the 614. Studying Computer Science &amp; Engineering at Ohio State and shipping production code at JPMorgan Chase in the same city. I build full-stack apps and ML systems.</p>
+                  <span class="stack">Python · TypeScript · React · FastAPI · Kubernetes</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>GPA</th><th>Interns</th><th>Shipped</th></tr></thead><tbody><tr><td>'26</td><td>3.5</td><td>2</td><td>4</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>No. 23 / 99</span></span>
+              </span>
+            </span>
+          </button>
+        <p class="hint mono muted">Tap card to flip</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-copy">
+        <h2>About me</h2>
+        <p class="lede">I'm Gabe, a software engineer from Columbus who loves solving problems and building things that matter.</p>
+        <div class="whys">
+          <div><span class="mono">Problem solving</span><p>The best part of coding for me is the puzzle. I like taking a messy problem, breaking it into pieces, and working through it until it clicks. That moment when something finally works never gets old.</p></div>
+          <div><span class="mono">Building with meaning</span><p>I want what I make to be useful. Code is the tool I use to turn an idea into something people can actually use, and making someone's day a little easier is what makes it worth it.</p></div>
+          <div><span class="mono">Always learning</span><p>I'm always picking up something new, whether it's a language, a framework, or how a system works under the hood. Tech moves fast, and I enjoy keeping up with it and getting better every time I build.</p></div>
+          <div><span class="mono">Bringing people with me</span><p>I didn't get here alone. ColorStack, MLT, SEO, NSBE and the Ghanaian Student Association opened doors for me, and I want to hold them open for whoever comes next, starting in Columbus.</p></div>
+        </div>
+      </div>
+      <div>
+        <dl class="vitals">
+          <div><dt>Hometown</dt><dd>Columbus, OH</dd></div>
+          <div><dt>School</dt><dd>Ohio State</dd></div>
+          <div><dt>Major</dt><dd>CSE</dd></div>
+          <div><dt>Degree</dt><dd>B.S. in progress</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack + ML</dd></div>
+          <div><dt>Status</dt><dd>Open to roles</dd></div>
+        </dl>
+        <span class="label mono">Teams I rep</span>
+          <ul class="teams">
+            <li><span>Ghanaian Student Association</span><span>External Affairs Chair</span></li>
+            <li><span>Management Leadership for Tomorrow</span><span>Fellow</span></li>
+            <li><span>ColorStack at Ohio State</span><span>Fellow</span></li>
+            <li><span>SEO EDGE</span><span>Participant</span></li>
+            <li><span>NSBE</span><span>Member</span></li>
+          </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>What I built, how I built it and what it changed, at JPMorgan Chase and on my own.</p>
+      </div>
+      <div class="drops">
+        <article class="drop">
+          <div class="shot" style="--team:#d9661c"><span class="sku mono">GA-NBA-01</span><span class="status new mono">Available</span><b aria-hidden="true">NBA</b></div>
+          <div class="drop-row"><h3>NBA Tracker</h3></div>
+          <span class="role mono">Personal project · Full-stack + machine learning</span>
+          <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
+          <dl class="kpis"><div><dd>64.9%</dd><dt>prediction accuracy</dt></div><div><dd>957K</dd><dt>games in the database</dt></div><div><dd>70h → 2m</dd><dt>data load time</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Full-stack app</b><span>React front end, FastAPI back end, 13 endpoints</span></li><li><b>Fuzzy search</b><span>Finds players from partial or misspelled names</span></li><li><b>ML predictions</b><span>scikit-learn models, tested only on unseen seasons</span></li><li><b>Faster data</b><span>Rebuilt the scraper on a bulk JSON API</span></li></ul>
+          <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
+          <div class="drop-row meta mono"><span class="muted">Side project</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></div>
+        </article>
+        <article class="drop">
+          <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-02</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
+          <div class="drop-row"><h3>CDC Streaming Platform</h3></div>
+          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
+          <p>A production pipeline that captures every change in MongoDB and streams it to AWS S3.</p>
+          <dl class="kpis"><div><dd>Mongo → S3</dd><dt>what it moves</dt></div><div><dd>Kubernetes</dd><dt>where it runs</dt></div><div><dd>Self-healing</dd><dt>how it's built</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Architected the pipeline</b><span>Change-data-capture on managed Kubernetes</span></li><li><b>Redesigned the driver</b><span>From one monolith to a distributed service</span></li><li><b>Caught a data-loss risk</b><span>Found and fixed a silent networking failure</span></li><li><b>Rolled out safely</b><span>Feature flags, shadow traffic and GitOps</span></li></ul>
+          <span class="chips mono">Python · Kubernetes · AWS S3 · GitOps</span>
+          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
+        </article>
+        <article class="drop">
+          <div class="shot" style="--team:var(--cobalt)"><span class="sku mono">GA-SDC-03</span><span class="status  mono">Shipped</span><b aria-hidden="true">ML</b></div>
+          <div class="drop-row"><h3>Software Discovery Platform</h3></div>
+          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
+          <p>A machine-learning platform that matches discovered software to a standard catalog for license compliance.</p>
+          <dl class="kpis"><div><dd>100%</dd><dt>exact match on held-out data</dt></div><div><dd>16</dd><dt>analytics charts</dt></div><div><dd>~15K</dd><dt>lines of code</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Built it end to end</b><span>Python and FastAPI back end, React and TypeScript front end</span></li><li><b>Trained the classifier</b><span>Matches discovered software to catalog entries</span></li><li><b>Replaced manual work</b><span>No more reconciling software by hand</span></li><li><b>Review app</b><span>Analysts check predictions themselves</span></li></ul>
+          <span class="chips mono">Python · FastAPI · React · TypeScript</span>
+          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
+        </article>
+        <article class="drop">
+          <div class="shot" style="--team:var(--ink-2)"><span class="sku mono">GA-PHB-04</span><span class="status  mono">Shipped</span><b aria-hidden="true">PHB</b></div>
+          <div class="drop-row"><h3>Phonebook App</h3></div>
+          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2025</span>
+          <p>The firm's internal employee directory, used every day across the company.</p>
+          <dl class="kpis"><div><dd>200K+</dd><dt>employees using it</dt></div><div><dd>20%</dd><dt>faster searches</dt></div><div><dd>+30%</dd><dt>engagement</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Org charts</b><span>Built for the internal phonebook</span></li><li><b>Search redesign</b><span>Multi-criteria filters to narrow results</span></li><li><b>Fuzzy matching</b><span>Search that tolerates typos</span></li><li><b>95% test coverage</b><span>Unit tests across the work I shipped</span></li></ul>
+          <span class="chips mono">React · TypeScript · Spring Boot</span>
+          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2025</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The set: one card per chapter. Card photos go in images/card-1.jpg ... card-6.jpg (portrait, about 5:7). -->
+  <section id="set">
+    <div class="wrap">
+      <div class="head">
+        <h2>The journey</h2>
+        <p>My career so far, one card per chapter. Tap any card for the back.</p>
+      </div>
+
+      <div class="set">
+        <div class="item">
+          <button class="flip vintage" type="button" aria-pressed="false" aria-label="Just a kid card. Flip for the back." style="--team:#6b6a63">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">614</span>
+                  <img src="images/card-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="auto" aria-hidden="true"><img src="images/signature-kid.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="team-badge" aria-hidden="true">CBUS</span>
+                  
+                  <span class="side" style="--len:6"><b>ORIGIN</b></span>
+                  <span class="nameplate">
+                    <span class="chap">Just a kid</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">Columbus, Ohio</span><span class="pos">KID</span></span>
+                  </span>
+                </span>
+                
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">01</span><span><b>Gabe Adjei</b><small>Kid · Columbus, Ohio</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>—</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>Just a kid</h4>
+                  <p>Columbus raised. The city that made me, and the city I still build in. Ohio State and both internships happened right here.</p>
+                  <span class="stack">Columbus · Ohio State · JPMorgan Chase</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>Area</th><th>State</th><th>Ceiling</th></tr></thead><tbody><tr><td>—</td><td>614</td><td>OH</td><td>∞</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>Card 01 of 05</span></span>
+              </span>
+            </span>
+          </button>
+          <div class="drop-line mono"><span class="status ">Where it started</span><span class="muted"></span></div>
+        </div>
+        <div class="item">
+          <button class="flip chrome" type="button" aria-pressed="false" aria-label="First hackathon card. Flip for the back." style="--team:#ff3b1f">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">RC</span>
+                  <img src="images/card-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="team-badge" aria-hidden="true">DFG</span>
+                  <span class="auto" aria-hidden="true"><img src="images/signature-rookie.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span><span class="rc-shield" aria-hidden="true">RC</span>
+                  <span class="side" style="--len:6"><b>ROOKIE</b></span>
+                  <span class="nameplate">
+                    <span class="chap">First hackathon</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">#DesignForGood</span><span class="pos">UX</span></span>
+                  </span>
+                </span>
+                
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">02</span><span><b>Gabe Adjei</b><small>UX · #DesignForGood</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>'24</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>First hackathon</h4>
+                  <p>My first hackathon. Five of us designed a mobile teacher support platform for Opportunity International's EduFinance program, built offline-first for low-income schools.</p>
+                  <span class="stack">Figma · Product design</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>Team</th><th>Mode</th><th>Users</th></tr></thead><tbody><tr><td>'24</td><td>5</td><td>Offline</td><td>Teachers</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>Card 02 of 05</span></span>
+              </span>
+            </span>
+          </button>
+          <div class="drop-line mono"><span class="status ">Nov 2024</span><span class="muted">Rookie card</span></div>
+        </div>
+        <div class="item">
+          <button class="flip chrome relic" type="button" aria-pressed="false" aria-label="First internship card. Flip for the back." style="--team:#151514">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">'25</span>
+                  <img src="images/card-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="auto" aria-hidden="true"><img src="images/signature-relic.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="team-badge" aria-hidden="true">JPMC</span>
+                  
+                  <span class="side" style="--len:9"><b>CALLED UP</b></span>
+                  <span class="nameplate">
+                    <span class="patch" aria-label="Quarter-zip relic swatch"><img src="images/patch-3.jpg" alt=""><small>Quarter-zip relic</small></span>
+                    <span class="chap">First internship</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">JPMorgan Chase</span><span class="pos">SWE</span></span>
+                  </span>
+                </span>
+                
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">03</span><span><b>Gabe Adjei</b><small>SWE · JPMorgan Chase</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>'25</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>Summer 2025 · What I did</h4>
+                  <span class="did"><span class="did-h">Phonebook App · 200K+ users</span><span class="did-i">Built org charts for the firm's internal phonebook</span><span class="did-i">Rebuilt search with multi-criteria filters and fuzzy matching</span><span class="did-i">Made searches 20% faster and lifted engagement 30%</span><span class="did-i">Shipped at 95% unit test coverage</span></span>
+                  <span class="stack">React · TypeScript · Spring Boot</span>
+                  <span class="stack">Relic: swatch of the quarter-zip worn in this photo.</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>Users</th><th>Faster</th><th>Tests</th></tr></thead><tbody><tr><td>'25</td><td>200K</td><td>20%</td><td>95%</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>Card 03 of 05</span></span>
+              </span>
+            </span>
+          </button>
+          <div class="drop-line mono"><span class="status ">Summer 2025</span><span class="muted">Internal</span></div>
+        </div>
+        <div class="item">
+          <button class="flip" type="button" aria-pressed="false" aria-label="Return internship card. Flip for the back." style="--team:#2a44ff">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">'26</span>
+                  <img src="images/card-4.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="auto" aria-hidden="true"><img src="images/signature-return.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="team-badge" aria-hidden="true">JPMC</span>
+                  
+                  <span class="side" style="--len:11"><b>RUN IT BACK</b></span>
+                  <span class="nameplate">
+                    <span class="chap">Return internship</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">JPMorgan Chase</span><span class="pos">SWE</span></span>
+                  </span>
+                </span>
+                
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">04</span><span><b>Gabe Adjei</b><small>SWE · JPMorgan Chase</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>'26</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>Summer 2026 · What I did</h4>
+                  <span class="did"><span class="did-h">CDC Streaming Platform</span><span class="did-i">Architected a production MongoDB → S3 pipeline on Kubernetes</span><span class="did-i">Made the driver distributed and self-healing</span><span class="did-i">Fixed a network fault that risked silent data loss</span><span class="did-i">Shipped with feature flags and shadow traffic</span><span class="did-h">Software Discovery Platform</span><span class="did-i">Built a ~15K-line ML platform for license compliance</span><span class="did-i">Analyst review app with 16 charts, 100% exact match on held-out data</span></span>
+                  <span class="stack">Python · Kubernetes · FastAPI · React</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>LOC</th><th>Charts</th><th>Match</th></tr></thead><tbody><tr><td>'26</td><td>15K</td><td>16</td><td>100%</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>Card 04 of 05</span></span>
+              </span>
+            </span>
+          </button>
+          <div class="drop-line mono"><span class="status ">Summer 2026</span><span class="muted">Internal</span></div>
+        </div>
+        <div class="item">
+          <button class="flip" type="button" aria-pressed="false" aria-label="Going pro card. Flip for the back." style="--team:#8c8a82">
+            <span class="flip-inner">
+              <span class="face front">
+                <span class="frame">
+                  <span class="gnum" aria-hidden="true">PRO</span>
+                  
+                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
+                  <span class="team-badge" aria-hidden="true">OSU</span>
+                  <span class="sealed-tag">Dropping soon</span>
+                  <span class="side" style="--len:6"><b>SEALED</b></span>
+                  <span class="nameplate">
+                    <span class="chap">Going pro</span>
+                    <span class="pname"><i>Gabe</i>Adjei</span>
+                    <span class="np-row"><span class="mono">Ohio State · B.S. CSE</span><span class="pos">SWE</span></span>
+                  </span>
+                </span>
+                
+              </span>
+              <span class="face back">
+                <span class="bh"><span class="no">05</span><span><b>Gabe Adjei</b><small>SWE · Ohio State · B.S. CSE</small></span></span>
+                <dl class="vit"><div><dt>Year</dt><dd>TBA</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <span class="bb">
+                  <h4>Going pro</h4>
+                  <p>Graduating with a B.S. in Computer Science &amp; Engineering and looking for a new-grad software engineering role. Draft night is coming.</p>
+                  <span class="stack">Open to full-time SWE roles</span>
+                  <table class="st"><thead><tr><th>Yr</th><th>GPA</th><th>Degree</th><th>Status</th></tr></thead><tbody><tr><td>TBA</td><td>3.5</td><td>B.S.</td><td>Open</td></tr></tbody></table>
+                </span>
+                <span class="fine"><span>© 2026 GA Cards</span><span>Card 05 of 05</span></span>
+              </span>
+            </span>
+          </button>
+          <div class="drop-line mono"><span class="status new">Dropping soon</span><a href="#draw">Notify me</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="wrap">
+      <div class="head">
+        <h2>Career stats</h2>
+        <p>The back of the card: seasons, teams and the numbers that came with them.</p>
+      </div>
+
+      <div class="stats-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Season</th><th>Team</th><th>Play</th><th>Key stat</th></tr></thead>
+            <tbody>
+              <tr><td class="yr">2026</td><td><b>JPMorgan Chase</b><span>SWE intern</span></td><td><span>CDC pipeline and ML discovery platform</span></td><td>~15K LOC</td></tr>
+              <tr><td class="yr">2025</td><td><b>JPMorgan Chase</b><span>SWE intern</span></td><td><span>Phonebook org charts and search</span></td><td>200K+ users</td></tr>
+              <tr><td class="yr">2024</td><td><b>#DesignForGood</b><span>Hackathon, team of 5</span></td><td><span>Offline-first teacher support app</span></td><td>EduFinance</td></tr>
+              <tr><td class="yr">Side</td><td><b>NBA Tracker</b><span>Solo</span></td><td><span>Game predictions</span></td><td>64.9% acc.</td></tr>
+              <tr class="total"><td class="yr">Career</td><td>Ohio State</td><td>B.S. CSE</td><td>3.5 GPA</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <span class="label mono">Size run</span>
+          <ul class="size-run">
+            <li><span>Python</span><span class="size mono"><span>S</span><span>M</span><span>L</span><span class="on">XL</span></span></li>
+            <li><span>TypeScript / JS</span><span class="size mono"><span>S</span><span>M</span><span class="on">L</span><span>XL</span></span></li>
+            <li><span>React</span><span class="size mono"><span>S</span><span>M</span><span class="on">L</span><span>XL</span></span></li>
+            <li><span>FastAPI</span><span class="size mono"><span>S</span><span>M</span><span class="on">L</span><span>XL</span></span></li>
+            <li><span>Java · Spring Boot</span><span class="size mono"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></span></li>
+            <li><span>Postgres · MongoDB</span><span class="size mono"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></span></li>
+            <li><span>Kubernetes · AWS</span><span class="size mono"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></span></li>
+          </ul>
+          <p class="legend mono muted" style="margin-bottom:0">S getting started · M comfortable · L ship it solo · XL teach it</p>
+
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="life">
+    <div class="wrap">
+      <div class="head">
+        <h2>Off the court</h2>
+      </div>
+      <div class="offcourt">
+        <p class="lede">When I'm not building projects or at an internship, I'm usually traveling, trying new food or playing basketball.</p>
+        <p>Traveling is my favorite way to reset. I like landing in a new city, walking it with my camera and seeing what it's known for. Trying new food is half the reason I go, whether it's the spot everyone recommends or one I just happened to walk past.</p>
+        <p>Basketball is my constant. I play whenever I can get a run in, and I watch just as much.</p>
+        <p>Music is on in the background of almost everything I do. I go to concerts whenever I can, because hearing a song live after having it on repeat is hard to beat.</p>
+        <p>When I'm staying in, my favorite show is Power. I also collect shoes, so I'm usually keeping an eye on the next release.</p>
+        <ul class="likes mono" aria-label="Interests">
+          <li>Travel</li><li>New food</li><li>Basketball</li><li>Concerts</li><li>Music</li><li>Power</li><li>Sneakers</li>
+        </ul>
+      </div>
+      <div class="deck-wrap">
+        <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="photo deck" aria-label="Photo deck. Use the left and right arrow keys to flip through.">
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lombard St with the crew" style="--ar:1.4990;--rot:-3deg;--p:0"><img src="images/life/crew-s.jpg" data-full="images/life/crew.jpg" alt="San Francisco: Lombard St with the crew" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Golden Gate at sunset" style="--ar:1.3333;--rot:2.5deg;--p:1"><img src="images/life/goldengate-s.jpg" data-full="images/life/goldengate.jpg" alt="San Francisco: Golden Gate at sunset" draggable="false"></figure>
+          <figure class="dcard" data-tags="" data-place="Houston" data-note="Rockets game night" style="--ar:1.4990;--rot:-1.5deg;--p:2"><img src="images/life/rockets-s.jpg" data-full="images/life/rockets.jpg" alt="Houston: Rockets game night" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="The Bay from Russian Hill" style="--ar:1.4990;--rot:3.5deg;--p:3"><img src="images/life/bay-s.jpg" data-full="images/life/bay.jpg" alt="San Francisco: The Bay from Russian Hill" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach" style="--ar:0.6671;--rot:-2.5deg;--p:4"><img src="images/life/northbeach-s.jpg" data-full="images/life/northbeach.jpg" alt="San Francisco: North Beach" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="AfroTech" data-note="Ten years of AfroTech with the crew" style="--ar:0.8039;--rot:1.5deg;--p:5"><img src="images/life/afrotech-s.jpg" data-full="images/life/afrotech.jpg" alt="AfroTech: Ten years of AfroTech with the crew" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Museum of Illusions" style="--ar:0.7500;--rot:-3.5deg;--p:6"><img src="images/life/illusions-s.jpg" data-full="images/life/illusions.jpg" alt="Washington DC: Museum of Illusions" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="California" data-note="Palms and blossoms" style="--ar:1.4990;--rot:2deg;--p:7"><img src="images/life/palms-s.jpg" data-full="images/life/palms.jpg" alt="California: Palms and blossoms" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Lombard St" style="--ar:0.6671;--rot:-1deg;--p:8"><img src="images/life/lombard-s.jpg" data-full="images/life/lombard.jpg" alt="San Francisco: Lombard St" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Mirror check with the crew" style="--ar:0.7500;--rot:3deg;--p:9"><img src="images/life/mirror-s.jpg" data-full="images/life/mirror.jpg" alt="Along the way: Mirror check with the crew" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Chinatown" style="--ar:0.6671;--rot:-3deg;--p:10"><img src="images/life/chinatown-s.jpg" data-full="images/life/chinatown.jpg" alt="San Francisco: Chinatown" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lunch stop with the crew" style="--ar:0.7500;--rot:2.5deg;--p:11"><img src="images/life/lunchcrew-s.jpg" data-full="images/life/lunchcrew.jpg" alt="San Francisco: Lunch stop with the crew" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Palace of Fine Arts" style="--ar:1.4990;--rot:-1.5deg;--p:12"><img src="images/life/palace-s.jpg" data-full="images/life/palace.jpg" alt="San Francisco: Palace of Fine Arts" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Lights in the trees" style="--ar:0.7500;--rot:3.5deg;--p:13"><img src="images/life/dclights-s.jpg" data-full="images/life/dclights.jpg" alt="Washington DC: Lights in the trees" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach mural" style="--ar:1.4990;--rot:-2.5deg;--p:14"><img src="images/life/mural-s.jpg" data-full="images/life/mural.jpg" alt="San Francisco: North Beach mural" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Ice cream stop" style="--ar:1.4990;--rot:1.5deg;--p:15"><img src="images/life/icecream-s.jpg" data-full="images/life/icecream.jpg" alt="San Francisco: Ice cream stop" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Bass guitars" style="--ar:0.6671;--rot:-3.5deg;--p:16"><img src="images/life/bass-s.jpg" data-full="images/life/bass.jpg" alt="San Francisco: Bass guitars" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Mural after dark" style="--ar:0.7500;--rot:2deg;--p:17"><img src="images/life/dcmural-s.jpg" data-full="images/life/dcmural.jpg" alt="Washington DC: Mural after dark" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="After dark" data-note="Rainy night with friends" style="--ar:1.3333;--rot:-1deg;--p:18"><img src="images/life/rainynight-s.jpg" data-full="images/life/rainynight.jpg" alt="After dark: Rainy night with friends" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Walking North Beach" style="--ar:1.4990;--rot:3deg;--p:19"><img src="images/life/walk-s.jpg" data-full="images/life/walk.jpg" alt="San Francisco: Walking North Beach" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Downtown after dark" style="--ar:1.4990;--rot:-3deg;--p:20"><img src="images/life/night-s.jpg" data-full="images/life/night.jpg" alt="San Francisco: Downtown after dark" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Game night" data-note="In the stands" style="--ar:0.5618;--rot:2.5deg;--p:21"><img src="images/life/stands-s.jpg" data-full="images/life/stands.jpg" alt="Game night: In the stands" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="333 Market" style="--ar:1.4990;--rot:-1.5deg;--p:22"><img src="images/life/heart-s.jpg" data-full="images/life/heart.jpg" alt="San Francisco: 333 Market" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Salesforce Transit Center" style="--ar:1.4990;--rot:3.5deg;--p:23"><img src="images/life/transit-s.jpg" data-full="images/life/transit.jpg" alt="San Francisco: Salesforce Transit Center" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Camera in hand" style="--ar:0.7500;--rot:-2.5deg;--p:24"><img src="images/life/camera-s.jpg" data-full="images/life/camera.jpg" alt="Along the way: Camera in hand" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="ABP/AHL Fellows" style="--ar:1.4990;--rot:1.5deg;--p:25"><img src="images/life/fellows-s.jpg" data-full="images/life/fellows.jpg" alt="JPMorgan Chase: ABP/AHL Fellows" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Late walk" style="--ar:0.7500;--rot:-3.5deg;--p:26"><img src="images/life/dcwalk-s.jpg" data-full="images/life/dcwalk.jpg" alt="Washington DC: Late walk" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="The whole cohort" style="--ar:1.5800;--rot:2deg;--p:27"><img src="images/life/cohort-s.jpg" data-full="images/life/cohort.jpg" alt="JPMorgan Chase: The whole cohort" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny people" data-place="Brooklyn" data-note="Lunch with friends" style="--ar:1.4990;--rot:-1deg;--p:28"><img src="images/life/bklunch-s.jpg" data-full="images/life/bklunch.jpg" alt="Brooklyn: Lunch with friends" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Good people" style="--ar:0.7500;--rot:3deg;--p:29"><img src="images/life/goodpeople-s.jpg" data-full="images/life/goodpeople.jpg" alt="Along the way: Good people" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny" data-place="Brooklyn" data-note="Downtown" style="--ar:1.4990;--rot:-3deg;--p:30"><img src="images/life/brooklyn-s.jpg" data-full="images/life/brooklyn.jpg" alt="Brooklyn: Downtown" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny" data-place="New York" data-note="Manhattan at night" style="--ar:1.4990;--rot:2.5deg;--p:31"><img src="images/life/skyline-s.jpg" data-full="images/life/skyline.jpg" alt="New York: Manhattan at night" draggable="false"></figure>
+        </div>
+        <div class="deck-side">
+          <span class="mono muted">Camera roll</span>
+          <div class="deck-count" aria-live="polite"><b id="deck-n">01</b><span class="mono" id="deck-total">/ 32</span></div>
+          <h3 id="deck-place">San Francisco</h3>
+          <p id="deck-note">Lombard St with the crew</p>
+          <div class="deck-ctrl">
+            <button type="button" class="dbtn" id="deck-prev" aria-label="Previous photo">←</button>
+            <button type="button" class="dbtn" id="deck-next" aria-label="Next photo">→</button>
+            <button type="button" class="dbtn wide mono" id="deck-expand">Expand</button>
+          </div>
+          <div class="chips-row" role="group" aria-label="Filter photos">
+            <button type="button" class="fchip mono" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="fchip mono" data-filter="sf" aria-pressed="false">San Francisco</button>
+            <button type="button" class="fchip mono" data-filter="ny" aria-pressed="false">New York</button>
+            <button type="button" class="fchip mono" data-filter="dc" aria-pressed="false">Washington DC</button>
+            <button type="button" class="fchip mono" data-filter="people" aria-pressed="false">People</button>
+          </div>
+          <p class="mono muted deck-tip">Drag, swipe or tap the top print</p>
+        </div>
+      </div>
+
+    
+      
+    </div>
+  </section>
+
+  <section id="draw" class="draw">
+    <div class="wrap">
+      <span class="mono muted">Recruiters, teams, collaborators</span>
+      <h2>Enter<br>the draw.</h2>
+      <p>Hiring, building something, or want to talk ball? Send me a note.</p>
+      <div class="email-row">
+        <span class="email" id="email">gabe.adjei@icloud.com</span>
+        <button class="btn" id="copy-email" type="button">Copy email</button>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Gabe-Adjei">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/gabe-adjei">LinkedIn ↗</a>
+        <a href="resume.pdf">Resume ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-x mono" id="lb-x">Close</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">←</button>
+  <figure><img id="lb-img" alt=""><figcaption class="mono" id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">→</button>
+</div>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="year">2026</span> Gabe Adjei</span>
+    <span>Just a kid from Columbus, Ohio. No restocks.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
