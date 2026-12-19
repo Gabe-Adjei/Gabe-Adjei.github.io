@@ -32,11 +32,12 @@
   // iPhone: during the intro, put the real SoundCloud strip on the intro screen (moved with CSS only, so it
   // keeps playing), since a tap on its own ▶ is the one start an iPhone always allows
   const pack = document.getElementById("pack");
-  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && !started && !dead); };
+  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && !started && !dead && stage.classList.contains("needs-tap")); };
   if (SAFARI && pack) {
     const sync = () => introStrip(document.documentElement.classList.contains("pack-lock") && !pack.classList.contains("done"));
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(pack, { attributes: true, attributeFilter: ["class", "hidden"] });
+    new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ["class"] });   // a blocked start shows the hint
   }
 
   // project stories open over the page (story.js): the SoundCloud strip floats with them, in the floating player's spot
@@ -92,18 +93,21 @@
     ready(p) {
       if (p !== cur()) return;
       if (want) { asked = Date.now(); p.play(); }
+      else if (SAFARI && p.src === "soundcloud" && !p.primed) prime(p);
       render();
       // then get the other songs' players ready in the background, so skipping starts instantly
       setTimeout(() => tracks.forEach((t) => { if (!players[t.src] && !dead) { players[t.src] = t.src === "youtube" ? makeYT(t) : makeSC(t); showSlot(); } }), 1500);
     },
     play(p) {
       if (p !== cur()) return p.pause();
+      if (p.priming) return;                          // the silent Safari warm-up, not a real start
       playing = true; want = true;
       // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
       // Safari reports "playing" for an instant even when it's about to block it: only count it once it keeps going
       setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
+      if (p.priming) { p.priming = false; return; }   // Safari stopped the warm-up, as expected: ready for a one-click start
       if (p !== cur() || p.resetting) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
@@ -184,6 +188,18 @@
   // A pause puts it back, which is what turning sound off and on again used to do by hand.
   const reset = (p) => { p.resetting = true; p.pause(); clearTimeout(p.rt); p.rt = setTimeout(() => { p.resetting = false; }, 600); };
 
+  // Safari: the first play() after a page loads only gets SoundCloud ready (Safari stops it straight away);
+  // the next one plays. So on Safari we make that first attempt ourselves, silently, as soon as the player
+  // is ready, and the visitor's first click is the one that plays. (Chrome doesn't need this and doesn't get it.)
+  const prime = (p) => {
+    p.primed = true; p.priming = true; p.play();
+    setTimeout(() => {
+      if (!p.priming) return;                         // Safari stopped it: done
+      p.priming = false;                              // it kept playing (Safari set to allow sound): treat it as playing
+      if (armed && !want) { want = true; on.play(p); } else if (!want) p.pause();
+    }, 2000);
+  };
+
   // make sure the current song is loaded in its player, and playing if wanted
   const start = () => {
     if (dead) return;
@@ -211,6 +227,7 @@
 
   const play = () => {
     if (dead) return;
+    if (cur()) cur().priming = false;
     want = true; asked = Date.now(); start();
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {                  // blocked: put SoundCloud's ▶ back so the next tap (on it or anywhere) works
