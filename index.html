@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabe Adjei</title>
 <meta name="description" content="Gabe Adjei: software engineer, Ohio State CSE, Columbus, Ohio.">
@@ -47,6 +48,7 @@
     <button class="pick" type="button" data-target="#draw" style="--i:6;--team:#c9a13b" aria-label="Go to Contact"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">DM</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 07</span><span class="pname">Contact</span></span></span></span></button>
   </div>
   <span class="pack-hint mono"><span class="h-rest" id="hint-rest">Hover your name</span><span class="h-armed" id="hint-armed">Click to tear open</span><span class="h-pick">Pick a card</span></span>
+  <button class="pack-sound mono" id="pack-sound" type="button" aria-pressed="false">Open with sound 🔊</button>
   <button class="pack-skip mono" id="pack-skip" type="button">Skip</button>
 </div>
 
@@ -172,7 +174,7 @@
       </div>
       <div class="drops">
         <article class="drop">
-          <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-01</span><span class="status new mono">Available</span><b aria-hidden="true">NBA</b></div>
+          <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-01</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Full-stack + machine learning</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
@@ -180,10 +182,10 @@
           <span class="label mono" style="margin:4px 0 -4px">What I did</span>
           <ul class="did2"><li><b>Full-stack app</b><span>React front end, FastAPI back end, 14 endpoints</span></li><li><b>Fuzzy search</b><span>Finds players from partial or misspelled names</span></li><li><b>ML predictions</b><span>scikit-learn models, tested only on unseen seasons</span></li><li><b>Faster data</b><span>Rebuilt the scraper on a bulk JSON API</span></li></ul>
           <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></div>
+          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
-          <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-02</span><span class="status new mono" data-live-status="https://gabe-adjei.github.io/manna/">Live demo</span><b aria-hidden="true">GPU</b></div>
+          <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-02</span><span class="shot-meta mono"><span class="status new" data-live-status="https://gabe-adjei.github.io/manna/">Live demo</span><a href="https://gabe-adjei.github.io/manna/" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a><a href="https://github.com/Gabe-Adjei/manna">Code ↗</a></span><b aria-hidden="true">GPU</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Distributed systems</span>
           <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
@@ -191,10 +193,10 @@
           <span class="label mono" style="margin:4px 0 -4px">What I did</span>
           <ul class="did2"><li><b>Gang scheduling</b><span>Starts a job's pods all together or not at all</span></li><li><b>Fair share</b><span>Packs GPUs tightly and serves the team owed the most first</span></li><li><b>Runs in a real cluster</b><span>Leader election with sub-second failover, Prometheus metrics</span></li><li><b>Checked my own numbers</b><span>Validated the simulator against the real scheduler and fixed a bias</span></li></ul>
           <span class="chips mono">Go · Kubernetes · WebAssembly · Prometheus</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span><span><a href="https://gabe-adjei.github.io/manna/" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a> &nbsp; <a href="https://github.com/Gabe-Adjei/manna">Code ↗</a></span></div>
+          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
-          <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-03</span><span class="status new mono" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><b aria-hidden="true">TIX</b></div>
+          <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-03</span><span class="shot-meta mono"><span class="status new" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/">Try it ↗</a></span><b aria-hidden="true">TIX</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Full-stack marketplace</span>
           <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
@@ -202,7 +204,7 @@
           <span class="label mono" style="margin:4px 0 -4px">What I did</span>
           <ul class="did2"><li><b>Rotating QR tickets</b><span>A new code every 15 seconds, so screenshots don't work</span></li><li><b>Student-only resale</b><span>.edu-verified accounts, transfers by .edu email</span></li><li><b>Real payments</b><span>Stripe checkout, refunds and idempotent webhooks</span></li><li><b>Locked it down</b><span>Found and fixed a bug that minted paid tickets for free</span></li></ul>
           <span class="chips mono">React · Node.js · MongoDB · Stripe</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/">Live beta ↗</a></div>
+          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-04</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
@@ -553,6 +555,29 @@
         </div>
       </div>
 
+      <!-- On rotation: music player (js/music.js); add songs to data-tracks (SoundCloud or YouTube) -->
+      <div class="rotation" id="rotation">
+        <div class="rot-copy">
+          <span class="mono muted">On rotation</span>
+          <h3>On repeat</h3>
+          <p>Heavy On My Heart by LUCKI, instrumental. No lyrics, just the beat. What's usually playing while I code.</p>
+          <button class="btn" id="rot-load" type="button" data-tracks='[{"src":"soundcloud","url":"https://soundcloud.com/lazyclayy/lucki-heavy-on-my-heart","title":"Heavy On My Heart · LUCKI"}]' >&#9835; Press play</button>
+          <p class="mono muted rot-note">Keeps playing while you scroll. Pause it any time from the button in the corner.</p>
+        </div>
+        <div class="rot-stage" id="rot-stage">
+          <div class="deck" aria-hidden="true">
+            <div class="vinyl"><span class="vinyl-label">GA<small>Side A</small></span></div>
+            <span class="tonearm"><span class="tonearm-head"></span></span>
+            <span class="deck-led"></span><span class="deck-rpm mono">33⅓</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="verse">
+        <blockquote>“Farmers who wait for perfect weather never plant. If they watch every cloud, they never harvest.”</blockquote>
+        <figcaption><cite>Ecclesiastes 11:4</cite></figcaption>
+      </figure>
+
     
       
     </div>
@@ -604,6 +629,7 @@
 
 <script src="js/page.js"></script>
 <script src="js/main.js"></script>
+<script src="js/music.js"></script>
 
 </body>
 </html>

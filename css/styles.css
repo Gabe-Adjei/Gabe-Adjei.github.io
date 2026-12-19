@@ -733,7 +733,7 @@ section[id], #top { scroll-margin-top: 56px; }
 /* ---------- Off the court: a deck of photo prints you flick through ---------- */
 .deck-wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-bottom: 56px; }
 @media (max-width: 860px) { .deck-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-.deck { --sh: clamp(260px, 44vw, 480px); position: relative; height: calc(var(--sh) + 56px); touch-action: pan-y; border-radius: 12px; }
+.deck { --sh: clamp(260px, 44vw, 480px); position: relative; isolation: isolate; /* keeps the photo stack under the floating buttons */ height: calc(var(--sh) + 56px); touch-action: pan-y; border-radius: 12px; }
 .dcard {
   position: absolute; left: 50%; top: 50%; margin: 0; padding: 7px; box-sizing: border-box;
   width: min(calc(100% - 40px), calc(var(--sh) * var(--ar))); aspect-ratio: var(--ar); max-width: 100%;
@@ -1100,3 +1100,164 @@ html.rv-open { overflow: hidden; }
 }
 @media (hover: none) { .resume-peek { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .resume-paper { transition: none; } }
+
+/* Project cards: status and every link (Code, Demo) share the top-right corner */
+.shot .shot-meta {
+  position: absolute; top: 14px; right: 16px; z-index: 2; max-width: calc(100% - 120px);
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 14px;
+}
+.shot.has-img .shot-meta { top: 13px; }
+.shot .shot-meta .status { position: static; }
+.shot .shot-meta a, .shot .shot-meta .demo-off { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; line-height: 1.3; }
+.shot .shot-meta a:hover { color: var(--accent); }
+.shot .shot-meta .demo-off { color: var(--ink-2); border-bottom: 0; }
+
+/* ---------- On rotation: music player in Off the court ---------- */
+.rotation {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center;
+  margin-top: 56px; padding: 32px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+}
+@media (max-width: 860px) { .rotation { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 22px; } }
+.rot-copy { display: grid; gap: 10px; justify-items: start; }
+.rot-copy h3 { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1; }
+.rot-copy p { color: var(--ink-2); }
+.rot-copy .btn { margin-top: 6px; }
+.rot-note { font-size: 10.5px; }
+.rot-stage { display: grid; place-items: center; min-height: 260px; }
+.rot-stage iframe { display: block; width: 100%; height: 300px; border: 0; border-radius: 12px; overflow: hidden; background: transparent; }
+.rot-stage.is-on { place-items: stretch; }
+
+/* A record that spins once the player is loaded */
+.vinyl {
+  position: relative; width: min(260px, 70vw); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(255,255,255,.05) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle, #121211 0 2px, #1d1d1b 2px 3px),
+    #121211;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.7), inset 0 0 0 2px #2b2b29;
+  display: grid; place-items: center;
+}
+.vinyl::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 200deg, transparent 0 20%, rgba(255,255,255,.14) 25%, transparent 32% 70%, rgba(255,255,255,.08) 75%, transparent 80%);
+}
+.vinyl-label {
+  width: 34%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: var(--accent); color: #fff; font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: clamp(16px, 2.4vw, 22px); line-height: 1;
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.18);
+}
+.vinyl-label small { font-family: var(--mono); font-weight: 600; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
+.vinyl-label::after { content: ""; display: block; width: 6px; height: 6px; margin: 4px auto 0; border-radius: 50%; background: var(--bg); }
+.rotation.is-playing .vinyl { animation: spin 3.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rotation.is-playing .vinyl { animation: none; } }
+/* Once loaded, the record sits small beside the heading instead of taking the stage */
+.rot-copy .vinyl { width: 72px; box-shadow: none; }
+.rot-copy .vinyl .vinyl-label { font-size: 9px; }
+.rot-copy .vinyl .vinyl-label small, .rot-copy .vinyl .vinyl-label::after { display: none; }
+
+/* intro: start the music with the same click that opens the pack */
+.pack-sound {
+  position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); cursor: pointer; padding: 8px 14px;
+  transition: color .2s, border-color .2s, opacity .3s;
+}
+.pack-sound:hover, .pack-sound[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-2); }
+
+/* floating music control, stacked above the resume button */
+.music-mini {
+  position: fixed; left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 40; display: inline-flex; align-items: center; height: 44px; max-width: 280px; padding: 0 4px 0 0;
+  border-radius: 999px; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgb(0 0 0 / .22); transition: transform .2s ease, border-color .2s ease;
+}
+.music-mini:hover { transform: translateY(-3px); border-color: var(--accent); }
+.music-mini button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.music-mini button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 999px; }
+.mm-main { display: inline-flex; align-items: center; gap: 10px; min-width: 0; height: 100%; padding: 0 10px 0 6px; text-align: left; }
+.mm-next { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2) !important; }
+.mm-next:hover { color: var(--accent) !important; background: var(--field) !important; }
+.mm-disc { flex: none; width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0 22%, #121211 23% 26%, transparent 27%), repeating-radial-gradient(circle, #121211 0 1.5px, #262624 1.5px 2.5px); }
+.music-mini.is-playing .mm-disc { animation: spin 2.4s linear infinite; }
+.mm-text { display: grid; min-width: 0; line-height: 1.15; }
+.mm-state { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.music-mini.is-playing .mm-state { color: var(--accent); }
+.mm-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1100px) { body:has(#nav) .music-mini { left: calc(var(--rail) + 20px); } }
+@media (max-width: 520px) { .music-mini { height: 40px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); max-width: 230px; } .mm-disc { width: 28px; height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .music-mini.is-playing .mm-disc { animation: none; } }
+@media print { .music-mini { display: none !important; } }
+.rolling .pack-sound { opacity: 0; pointer-events: none; }
+
+/* Phones: one row at the bottom instead of a stack — [resume icon] [music] ........ [top] */
+@media (max-width: 520px) {
+  body:has(.music-mini) .resume-fab { width: 40px; height: 40px; padding: 0; gap: 0; justify-content: center; font-size: 0; letter-spacing: 0; }
+  body:has(.music-mini) .resume-fab svg { width: 17px; height: 17px; }
+  .music-mini { left: calc(max(20px, env(safe-area-inset-left, 0px)) + 48px); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 48px - 40px - 88px); }
+}
+
+/* each music source has its own slot; YouTube is a video, so it gets a 16:9 frame */
+.rot-slot { width: 100%; }
+.rot-slot[data-src="youtube"] iframe { height: auto; aspect-ratio: 16 / 9; }
+/* SoundCloud's slimmest official player: one thin line under the record */
+.rot-stage.is-on { place-items: center; align-content: center; gap: 22px; }
+.rot-slot[data-src="soundcloud"] { max-width: 420px; }
+.rot-slot[data-src="soundcloud"] iframe { height: 20px; border-radius: 0; opacity: .85; }
+/* Android's SoundCloud strip is drawn taller (iPhone and desktop keep the 20px one-liner) */
+html.is-android .rot-slot[data-src="soundcloud"] iframe { height: 54px; }
+
+/* ---------- Turntable: the record, a tonearm that swings on when music plays,
+   and SoundCloud's slim player set into the plinth like a display ---------- */
+.rot-stage, .rot-stage.is-on {
+  position: relative; display: grid; place-items: center; align-content: center; gap: 22px;
+  padding: 22px 22px 16px; border-radius: 16px; justify-self: center; width: fit-content; gap: 16px;
+  background: linear-gradient(160deg, #262624, #121211 70%); color: #f3f2ed;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -12px 30px rgba(0,0,0,.45), 0 24px 50px -28px rgba(0,0,0,.6);
+  min-height: 0;
+}
+.deck { position: relative; width: min(170px, 46vw); height: min(170px, 46vw); margin-right: 26px; }
+.deck .vinyl { width: 100%; box-shadow: 0 14px 30px -10px rgba(0,0,0,.8), inset 0 0 0 2px #2b2b29; }
+/* the tonearm hangs from a pivot at the top right and swings onto the outer grooves when playing */
+.tonearm {
+  position: absolute; top: -4%; right: -15%; width: 5%; height: 78%; transform-origin: 50% 6%;
+  transform: rotate(4deg); transition: transform .9s cubic-bezier(.3, .7, .2, 1);
+}
+.tonearm::before {                                   /* pivot */
+  content: ""; position: absolute; left: 50%; top: 0; width: 240%; aspect-ratio: 1; transform: translate(-50%, -30%);
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9b8b2, #6c6b66 60%, #3a3a37); box-shadow: 0 3px 8px rgba(0,0,0,.6);
+}
+.tonearm::after {                                    /* arm */
+  content: ""; position: absolute; left: 50%; top: 4%; bottom: 8%; width: 34%; transform: translateX(-50%);
+  border-radius: 99px; background: linear-gradient(90deg, #8e8d88, #d6d5cf 45%, #7a7975);
+}
+.tonearm-head {                                      /* cartridge */
+  position: absolute; left: 50%; bottom: 0; width: 150%; height: 11%; transform: translateX(-50%) rotate(-18deg);
+  border-radius: 3px; background: linear-gradient(#2a2a28, #0f0f0e); box-shadow: inset 0 0 0 1px #3d3d3a;
+}
+.tonearm-head::after { content: ""; position: absolute; left: 20%; right: 20%; top: 18%; height: 18%; border-radius: 2px; background: var(--accent); }
+.rotation.is-playing .tonearm { transform: rotate(27deg); }
+.deck-led { position: absolute; left: -9%; bottom: -2%; width: 7px; height: 7px; border-radius: 50%; background: #3a3a37; transition: background .3s, box-shadow .3s; }
+.rotation.is-playing .deck-led { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.deck-rpm { position: absolute; left: -9%; bottom: -2%; transform: translate(14px, 1px); font-size: 9px; letter-spacing: .12em; color: #8d8c86; }
+/* SoundCloud's slim player, set into the plinth like a little display */
+.rot-stage .rot-slot[data-src="soundcloud"] { width: 250px; max-width: 70vw; padding: 4px 8px; border-radius: 8px;
+  background: #f4f4f2; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 0 0 4px #0c0c0b, 0 0 0 5px #2c2c2a; }
+.rot-stage .rot-slot[data-src="soundcloud"] iframe { opacity: 1; }
+.rot-copy .vinyl { display: none; }
+@media (prefers-reduced-motion: reduce) { .tonearm { transition: none; } }
+@media (max-width: 860px) { .rotation { gap: 22px; } }
+
+/* the plinth hugs the smaller record; the record's label scales with it */
+.deck .vinyl-label { font-size: 15px; }
+.deck .vinyl-label small { font-size: 6.5px; }
+.rot-stage { min-height: 0; }
+
+/* closing verse at the end of "Off the court" */
+.verse { margin: 64px auto 0; max-width: 40rem; text-align: center; display: grid; gap: 14px; justify-items: center; }
+.verse::before { content: ""; width: 40px; height: 2px; background: var(--accent); }
+.verse blockquote { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.45; font-style: italic; color: var(--ink); text-wrap: balance; }
+.verse cite { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+/* Android: its strip draws the controls at the top and leaves empty space below; trim the empty part */
+html.is-android .rot-stage .rot-slot[data-src="soundcloud"] { height: 40px; overflow: hidden; padding: 5px 8px 0; }
