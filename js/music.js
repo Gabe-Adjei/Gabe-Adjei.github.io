@@ -32,13 +32,9 @@
   // iPhone: during the intro, put the real SoundCloud strip on the intro screen (moved with CSS only, so it
   // keeps playing), since a tap on its own ▶ is the one start an iPhone always allows
   const pack = document.getElementById("pack");
-  // shown only once Safari has actually blocked a start, so the pack tap gets its chance first
-  let blocked = false;
-  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && blocked && !started && !dead); };
-  const introOpen = () => document.documentElement.classList.contains("pack-lock") && pack && !pack.classList.contains("done");
-  const markBlocked = () => { if (blocked || started) return; blocked = true; introStrip(introOpen()); };
+  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && !started && !dead); };
   if (SAFARI && pack) {
-    const sync = () => introStrip(introOpen());
+    const sync = () => introStrip(document.documentElement.classList.contains("pack-lock") && !pack.classList.contains("done"));
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(pack, { attributes: true, attributeFilter: ["class", "hidden"] });
   }
@@ -103,21 +99,15 @@
     play(p) {
       if (p !== cur()) return p.pause();
       playing = true; want = true;
-      // Safari can report "playing" while it has actually blocked the sound (SoundCloud then sits on ❚❚ in
-      // silence until it's paused and played again). So only count it once the song has really moved on.
-      p.pos((a) => setTimeout(() => p.pos((b) => {
-        if (!playing || p !== cur()) return;
-        if (b - a > 400) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); return; }
-        playing = false; reset(p);                     // stuck: unstick it so the next tap starts it for real
-        if (!unlocked) stage.classList.add("needs-tap");
-        markBlocked(); render();
-      }), 1500));
+      // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
+      // Safari reports "playing" for an instant even when it's about to block it: only count it once it keeps going
+      setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p !== cur() || p.resetting) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
-      if (!unlocked) { if (want) { stage.classList.add("needs-tap"); markBlocked(); } render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
+      if (!unlocked) { if (want) stage.classList.add("needs-tap"); render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
       if (blocked && want && !p.retried) {            // Safari lets the second attempt through: retry once by itself
         p.retried = true; asked = Date.now();
         setTimeout(() => { if (want && p === cur()) p.play(); }, 250);
@@ -159,7 +149,6 @@
     }).catch(() => on.error(p));
     p.play = () => p.w && p.w.play();
     p.pause = () => p.w && p.w.pause();
-    p.pos = (cb) => (p.w ? p.w.getPosition((ms) => cb(+ms || 0)) : cb(0));
     p.load = (t2) => { p.track = t2; p.ready = false; p.w.load(t2.url, { ...scParams, auto_play: want, callback: () => { p.ready = true; p.w.setVolume(55); on.ready(p); } }); };
     return p;
   };
@@ -186,7 +175,6 @@
       } });
     }).catch(() => on.error(p));
     p.play = () => p.y && p.y.playVideo && p.y.playVideo();
-    p.pos = (cb) => cb(p.y && p.y.getCurrentTime ? p.y.getCurrentTime() * 1000 : 0);
     p.pause = () => p.y && p.y.pauseVideo && p.y.pauseVideo();
     p.load = (t2) => { p.track = t2; want ? p.y.loadVideoById(t2.id) : p.y.cueVideoById(t2.id); };
     return p;
@@ -227,7 +215,7 @@
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {                  // blocked: put SoundCloud's ▶ back so the next tap (on it or anywhere) works
       const p = cur();
-      if (want && !playing && p && p.ready) { reset(p); if (!unlocked) stage.classList.add("needs-tap"); markBlocked(); }
+      if (want && !playing && p && p.ready) { reset(p); if (!unlocked) stage.classList.add("needs-tap"); }
       render();
     }, 2500);
     render();
@@ -260,10 +248,6 @@
   const kick = (e) => {
     if (!armed || dead || started || playing) return;   // until the music has played once, each tap tries again
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
-    // On the intro, a tap on the pack (lifting or ripping it) or on Skip starts the music; taps on the
-    // empty background don't. Phones get the first tap, which is the most reliable start on an iPhone.
-    const intro = pack && !pack.hidden && !pack.classList.contains("done");
-    if (intro && e.type !== "keydown" && !(e.target.closest && e.target.closest("#pack-btn, #pack-skip, .pick, .rot-slot"))) return;
     play();
   };
   ["touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
@@ -274,7 +258,7 @@
   const warm = () => { if (!cur()) start(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
   addEventListener("load", () => setTimeout(() => idle(warm), 200), { once: true });
-  if (SAFARI) warm();
+  if (SAFARI) { warm(); introStrip(document.documentElement.classList.contains("pack-lock")); }
   addEventListener("pointerdown", warm, { once: true, capture: true });   // a finger or mouse going down gets it loading before the click lands
   [packBtn, btn, mainBtn].forEach((el) => el?.addEventListener("pointerenter", warm, { once: true }));
 })();
