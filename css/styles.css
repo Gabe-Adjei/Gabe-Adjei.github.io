@@ -1308,3 +1308,25 @@ html.sc-intro .rot-stage .sc-ring {
 }
 html.sc-intro .pack-sound { display: none; }
 @media (max-width: 420px) { html.sc-intro .rot-stage .rot-slot[data-src="soundcloud"] { left: max(16px, env(safe-area-inset-left, 0px)); translate: none; } }   /* the strip is the sound button here */
+
+/* project stories opened from the home page: a full-screen layer, so the music keeps going (story.js) */
+.story-layer {
+  position: fixed; inset: 0; z-index: 38; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: var(--bg); opacity: 0; transform: translateY(14px); transition: opacity .28s ease, transform .28s ease;
+}
+html.story-open .story-layer { opacity: 1; transform: none; }
+html.story-open, html.story-open body { overflow: hidden; }
+html.story-open .totop { display: none; }
+.story-layer .story-bar { top: 0; }
+@media (prefers-reduced-motion: reduce) { .story-layer { transition: opacity .2s; transform: none; } }
+
+/* while a story is open, the SoundCloud strip sits where the floating player was (and stays playing) */
+html.sc-float .music-mini { display: none; }
+html.sc-float .rot-stage .rot-slot[data-src="soundcloud"] {
+  position: fixed; z-index: 41; left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  width: 230px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .22);
+}
+@media (max-width: 520px) { html.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
+html.sc-float .rot-stage .sc-hint, html.sc-float .rot-stage .sc-ring { display: none; }
+@media (min-width: 1100px) { html.sc-float body:has(#nav) .rot-stage .rot-slot[data-src="soundcloud"] { left: calc(var(--rail) + 20px); } }
+html.is-android.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { width: 250px; height: 40px; overflow: hidden; padding: 5px 8px 0; }

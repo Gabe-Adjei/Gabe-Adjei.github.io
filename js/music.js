@@ -39,6 +39,10 @@
     new MutationObserver(sync).observe(pack, { attributes: true, attributeFilter: ["class", "hidden"] });
   }
 
+  // project stories open over the page (story.js): the SoundCloud strip floats with them, in the floating player's spot
+  document.addEventListener("story:open", () => { if (cur() && !dead) { start(); document.documentElement.classList.add("sc-float"); } });
+  document.addEventListener("story:close", () => document.documentElement.classList.remove("sc-float"));
+
   // ---- floating control, bottom-left above the resume button
   const mini = document.createElement("div");
   mini.className = "music-mini";

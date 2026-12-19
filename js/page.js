@@ -47,9 +47,9 @@
 
 // Live demos: check each one is actually up. If it isn't, swap the link for "Demo offline"
 // so nobody lands on a broken page. A link stays as it is while the check runs.
-(() => {
-  const links = [...document.querySelectorAll("[data-live]")];
-  const badges = [...document.querySelectorAll("[data-live-status]")];
+(window.checkLive = (root = document) => {
+  const links = [...root.querySelectorAll("[data-live]")];
+  const badges = [...root.querySelectorAll("[data-live-status]")];
   const urls = [...new Set([...links.map(a => a.dataset.live), ...badges.map(b => b.dataset.liveStatus)])];
   if (!urls.length || !window.fetch) return;
   const check = async url => {
@@ -74,7 +74,8 @@
     });
     badges.filter(b => b.dataset.liveStatus === url).forEach(b => { b.textContent = "Offline"; b.classList.remove("new"); b.classList.add("is-off"); });
   });
-})();
+});
+window.checkLive();
 
 // Resume: the floating button (and any [data-resume] link) opens the resume on the page, with a download button
 (() => {
