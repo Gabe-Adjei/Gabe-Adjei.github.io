@@ -108,11 +108,18 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") disarm(); });
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) arm(); });
   btn.addEventListener("blur", disarm);
-  btn.addEventListener("click", () => {
+  btn.addEventListener("click", (e) => {
     if (!screen.classList.contains("armed")) { arm(); return; }
     if (screen.classList.contains("opening")) return;
     screen.classList.add("opening");
-    setTimeout(() => { screen.classList.add("fanned"); picks[0].focus({ preventScroll: true }); }, reduce ? 0 : 900);
+    // Move focus to the first card only for keyboard users (Enter/Space gives a click with detail 0).
+    // On a click or tap, Safari would otherwise show that card lifted with a focus ring.
+    const byKeyboard = e.detail === 0;
+    setTimeout(() => {
+      screen.classList.add("fanned");
+      if (byKeyboard) picks[0].focus({ preventScroll: true });
+      else if (document.activeElement === btn) btn.blur();
+    }, reduce ? 0 : 900);
   });
   picks.forEach((el) => el.addEventListener("click", () => finish(el.dataset.target)));
   document.getElementById("pack-skip").addEventListener("click", () => finish("#top"));
