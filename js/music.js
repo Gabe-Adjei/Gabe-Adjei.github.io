@@ -104,11 +104,7 @@
       playing = true; want = true;
       // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
       // Safari reports "playing" for an instant even when it's about to block it: only count it once it keeps going
-      setTimeout(() => { if (playing && p === cur()) p.moving((ok) => {
-        if (!playing || p !== cur()) return;
-        if (ok) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); }
-        else { playing = false; reset(p); if (!unlocked) stage.classList.add("needs-tap"); render(); }   // said "playing" but isn't: next tap tries again
-      }); }, 1500);
+      setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p.priming) { p.priming = false; return; }   // Safari stopped the warm-up, as expected: ready for a one-click start
@@ -157,7 +153,6 @@
     }).catch(() => on.error(p));
     p.play = () => p.w && p.w.play();
     p.pause = () => p.w && p.w.pause();
-    p.moving = (cb) => { if (!p.w) return cb(false); p.w.getPosition((a) => setTimeout(() => p.w.getPosition((b) => cb(b > a + 100)), 600)); };
     p.load = (t2) => { p.track = t2; p.ready = false; p.w.load(t2.url, { ...scParams, auto_play: want, callback: () => { p.ready = true; p.w.setVolume(55); on.ready(p); } }); };
     return p;
   };
@@ -184,7 +179,6 @@
       } });
     }).catch(() => on.error(p));
     p.play = () => p.y && p.y.playVideo && p.y.playVideo();
-    p.moving = (cb) => cb(!!(p.y && p.y.getPlayerState && p.y.getPlayerState() === 1));
     p.pause = () => p.y && p.y.pauseVideo && p.y.pauseVideo();
     p.load = (t2) => { p.track = t2; want ? p.y.loadVideoById(t2.id) : p.y.cueVideoById(t2.id); };
     return p;
@@ -201,10 +195,8 @@
     p.primed = true; p.priming = true; p.play();
     setTimeout(() => {
       if (!p.priming) return;                         // Safari stopped it: done
-      p.priming = false;
-      p.moving((ok) => {                              // really playing (Safari set to allow sound)? then keep it; otherwise reset
-        if (ok && armed && !want) { want = true; on.play(p); } else if (!want) reset(p);
-      });
+      p.priming = false;                              // it kept playing (Safari set to allow sound): treat it as playing
+      if (armed && !want) { want = true; on.play(p); } else if (!want) p.pause();
     }, 2000);
   };
 
@@ -272,7 +264,6 @@
   // Sound on by default: the visitor's first tap / click / key press anywhere starts the music
   const kick = (e) => {
     if (!armed || dead || started || playing) return;   // until the music has played once, each tap tries again
-    if (Date.now() - asked < 1000) return;              // iPhone sends "touchend" then "click" for one tap: a second try would cancel the first
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
     play();
   };
