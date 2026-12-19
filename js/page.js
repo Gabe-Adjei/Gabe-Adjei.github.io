@@ -1,0 +1,114 @@
+// Shared by every page: back-to-top button and the light / dark switch.
+
+// Back to top: the floating button appears after about a screen and a half of scrolling.
+(() => {
+  const btn = document.querySelector(".totop");
+  if (!btn) return;
+  // at the very bottom the footer's own "Back to top" link takes over, so the two never overlap
+  const footer = document.querySelector("footer");
+  let atFooter = false;
+  const update = () => btn.classList.toggle("show", window.scrollY > window.innerHeight * 1.5 && !atFooter);
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { atFooter = e.isIntersecting; update(); }).observe(footer);
+  }
+  window.addEventListener("scroll", update, {passive: true});
+  update();
+  document.querySelectorAll(".totop, .totop-link").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top: 0, behavior: still ? "auto" : "smooth"});
+    history.replaceState(null, "", location.pathname + location.search);
+  }));
+})();
+
+// Light / dark switch. First visit follows the device; a tap is remembered.
+(() => {
+  const btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+  const paint = () => {
+    const light = current() === "light";
+    root.classList.toggle("is-light", light);
+    btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    btn.querySelector(".theme-label").textContent = light ? "Dark" : "Light";
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", light ? "#eeede8" : "#0f0f0e"));
+  };
+  btn.addEventListener("click", () => {
+    const next = current() === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+  media.addEventListener("change", paint);
+  paint();
+})();
+
+// Live demos: check each one is actually up. If it isn't, swap the link for "Demo offline"
+// so nobody lands on a broken page. A link stays as it is while the check runs.
+(() => {
+  const links = [...document.querySelectorAll("[data-live]")];
+  const badges = [...document.querySelectorAll("[data-live-status]")];
+  const urls = [...new Set([...links.map(a => a.dataset.live), ...badges.map(b => b.dataset.liveStatus)])];
+  if (!urls.length || !window.fetch) return;
+  const check = async url => {
+    const key = "live:" + url;
+    try { const seen = sessionStorage.getItem(key); if (seen) return seen === "up"; } catch (e) {}
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    let up = false;
+    try { up = (await fetch(url, { cache: "no-store", signal: ctrl.signal })).ok; } catch (e) { up = false; }
+    clearTimeout(timer);
+    try { sessionStorage.setItem(key, up ? "up" : "down"); } catch (e) {}
+    return up;
+  };
+  urls.forEach(async url => {
+    if (await check(url)) return;
+    links.filter(a => a.dataset.live === url).forEach(a => {
+      const off = document.createElement("span");
+      off.className = "demo-off" + (a.classList.contains("btn-link") ? " btn-link" : "");
+      off.textContent = "Demo offline";
+      off.title = "The live demo is down right now";
+      a.replaceWith(off);
+    });
+    badges.filter(b => b.dataset.liveStatus === url).forEach(b => { b.textContent = "Offline"; b.classList.remove("new"); b.classList.add("is-off"); });
+  });
+})();
+
+// Resume: the floating button (and any [data-resume] link) opens the resume on the page, with a download button
+(() => {
+  const base = document.currentScript ? document.currentScript.src : location.href;
+  const pdf = new URL("../resume.pdf", base).href, img = new URL("../images/resume.png", base).href;
+  const dl = 'download="Gabriel-Adjei-Resume.pdf"';
+  const icon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // floating button, always there: opens the viewer
+  const fab = document.createElement("a");
+  fab.className = "resume-fab"; fab.href = pdf; fab.dataset.resume = "";
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Resume';
+  document.body.appendChild(fab);
+
+  const d = document.createElement("dialog");
+  d.className = "resume-view"; d.setAttribute("aria-label", "Resume");
+  d.innerHTML = `<div class="rv-bar">
+      <span class="mono">Resume</span>
+      <a class="rv-btn primary" href="${pdf}" ${dl}>${icon}Download PDF</a>
+      <a class="rv-btn" href="${pdf}" target="_blank" rel="noopener">Open ↗</a>
+      <button class="rv-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="rv-page"><img alt="Gabriel Adjei's resume" width="1530" height="1980" loading="lazy" src="${img}"></div>`;
+  document.body.appendChild(d);
+  const close = () => d.close();
+  d.querySelector(".rv-close").addEventListener("click", close);
+  d.addEventListener("click", e => { if (e.target === d) close(); });      // click outside the page
+  d.addEventListener("close", () => document.documentElement.classList.remove("rv-open"));
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-resume]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || typeof d.showModal !== "function") return;   // new-tab clicks still open the PDF
+    e.preventDefault();
+    document.documentElement.classList.add("rv-open");
+    d.showModal(); d.querySelector(".rv-page").scrollTop = 0;
+  });
+})();

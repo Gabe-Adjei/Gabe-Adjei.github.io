@@ -130,7 +130,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // Scroll spy: highlight the nav link for the section in view
 (() => {
-  const links = [...document.querySelectorAll("#nav a")];
+  const links = [...document.querySelectorAll('#nav a[href^="#"]')];   // in-page sections only, not the resume link
   const targets = links.map((a) => a.getAttribute("href") === "#top" ? document.querySelector(".hero") : document.querySelector(a.getAttribute("href")));
   let current = -1, ticking = false;
   const update = () => {

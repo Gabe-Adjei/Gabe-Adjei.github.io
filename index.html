@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabe Adjei</title>
 <meta name="description" content="Gabe Adjei: software engineer, Ohio State CSE, Columbus, Ohio.">
-<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#eeede8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gabe Adjei · Software engineer">
@@ -16,6 +16,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<script>
+  // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
+  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 
 </head>
 <body>
@@ -57,8 +61,14 @@
       <a href="#stats">Stats</a>
       <a href="#life">Life</a>
       <a href="#draw">Contact</a>
+      <a href="resume.pdf" data-resume>Resume</a>
       <span class="live hide-sm">Open to offers</span>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Light / dark">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="theme-label mono">Light</span>
+    </button>
   </div>
 </header>
 
@@ -79,6 +89,7 @@
         <div class="actions">
           <a class="btn" href="#draw">Enter the draw</a>
           <a class="btn ghost" href="#projects">See projects</a>
+          <a class="btn ghost" href="resume.pdf" data-resume>Resume</a>
         </div>
       </div>
 
@@ -99,7 +110,7 @@
                     <span class="np-row"><span class="mono">Ohio State</span><span class="pos">SWE</span></span>
                   </span>
                 </span>
-                <span class="auto" aria-hidden="true"><img src="images/signature-base.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                <span class="auto" aria-hidden="true" style="--dx:.2em;--dy:-.05em;--sr:-5deg;--ss:1.1"><img src="images/signature-base.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
                 <span class="shine"></span>
               </span>
               <span class="face back">
@@ -137,7 +148,7 @@
           <div><dt>Hometown</dt><dd>Columbus, OH</dd></div>
           <div><dt>School</dt><dd>Ohio State</dd></div>
           <div><dt>Major</dt><dd>CSE</dd></div>
-          <div><dt>Degree</dt><dd>B.S. in progress</dd></div>
+          <div><dt>Graduating</dt><dd>May 2027</dd></div>
           <div><dt>Focus</dt><dd>Full-stack + ML</dd></div>
           <div><dt>Status</dt><dd>Open to roles</dd></div>
         </dl>
@@ -161,19 +172,41 @@
       </div>
       <div class="drops">
         <article class="drop">
-          <div class="shot" style="--team:#d9661c"><span class="sku mono">GA-NBA-01</span><span class="status new mono">Available</span><b aria-hidden="true">NBA</b></div>
-          <div class="drop-row"><h3>NBA Tracker</h3></div>
+          <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-01</span><span class="status new mono">Available</span><b aria-hidden="true">NBA</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Full-stack + machine learning</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
-          <dl class="kpis"><div><dd>64.9%</dd><dt>prediction accuracy</dt></div><div><dd>957K</dd><dt>games in the database</dt></div><div><dd>70h → 2m</dd><dt>data load time</dt></div></dl>
+          <dl class="kpis"><div><dd>64.9%</dd><dt>prediction accuracy</dt></div><div><dd>1.5M+</dd><dt>game records</dt></div><div><dd>70h → 2m</dd><dt>data load time</dt></div></dl>
           <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Full-stack app</b><span>React front end, FastAPI back end, 13 endpoints</span></li><li><b>Fuzzy search</b><span>Finds players from partial or misspelled names</span></li><li><b>ML predictions</b><span>scikit-learn models, tested only on unseen seasons</span></li><li><b>Faster data</b><span>Rebuilt the scraper on a bulk JSON API</span></li></ul>
+          <ul class="did2"><li><b>Full-stack app</b><span>React front end, FastAPI back end, 14 endpoints</span></li><li><b>Fuzzy search</b><span>Finds players from partial or misspelled names</span></li><li><b>ML predictions</b><span>scikit-learn models, tested only on unseen seasons</span></li><li><b>Faster data</b><span>Rebuilt the scraper on a bulk JSON API</span></li></ul>
           <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
           <div class="drop-row meta mono"><span class="muted">Side project</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></div>
         </article>
         <article class="drop">
-          <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-02</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
-          <div class="drop-row"><h3>CDC Streaming Platform</h3></div>
+          <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-02</span><span class="status new mono" data-live-status="https://gabe-adjei.github.io/manna/">Live demo</span><b aria-hidden="true">GPU</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3><span class="read mono">Read the story →</span></div>
+          <span class="role mono">Personal project · Distributed systems</span>
+          <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
+          <dl class="kpis"><div><dd>21–31%</dd><dt>less waiting than the default scheduler</dt></div><div><dd>0</dd><dt>stranded GPUs</dt></div><div><dd>~2s</dd><dt>to launch a 32-GPU job</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Gang scheduling</b><span>Starts a job's pods all together or not at all</span></li><li><b>Fair share</b><span>Packs GPUs tightly and serves the team owed the most first</span></li><li><b>Runs in a real cluster</b><span>Leader election with sub-second failover, Prometheus metrics</span></li><li><b>Checked my own numbers</b><span>Validated the simulator against the real scheduler and fixed a bias</span></li></ul>
+          <span class="chips mono">Go · Kubernetes · WebAssembly · Prometheus</span>
+          <div class="drop-row meta mono"><span class="muted">Side project</span><span><a href="https://gabe-adjei.github.io/manna/" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a> &nbsp; <a href="https://github.com/Gabe-Adjei/manna">Code ↗</a></span></div>
+        </article>
+        <article class="drop">
+          <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-03</span><span class="status new mono" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><b aria-hidden="true">TIX</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3><span class="read mono">Read the story →</span></div>
+          <span class="role mono">Personal project · Full-stack marketplace</span>
+          <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
+          <dl class="kpis"><div><dd>119</dd><dt>automated tests, all passing</dt></div><div><dd>15s</dd><dt>QR code rotation</dt></div><div><dd>5%</dd><dt>flat resale fee</dt></div></dl>
+          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
+          <ul class="did2"><li><b>Rotating QR tickets</b><span>A new code every 15 seconds, so screenshots don't work</span></li><li><b>Student-only resale</b><span>.edu-verified accounts, transfers by .edu email</span></li><li><b>Real payments</b><span>Stripe checkout, refunds and idempotent webhooks</span></li><li><b>Locked it down</b><span>Found and fixed a bug that minted paid tickets for free</span></li></ul>
+          <span class="chips mono">React · Node.js · MongoDB · Stripe</span>
+          <div class="drop-row meta mono"><span class="muted">Side project</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/">Live beta ↗</a></div>
+        </article>
+        <article class="drop">
+          <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-04</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/cdc.html">CDC Streaming Platform</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A production pipeline that captures every change in MongoDB and streams it to AWS S3.</p>
           <dl class="kpis"><div><dd>Mongo → S3</dd><dt>what it moves</dt></div><div><dd>Kubernetes</dd><dt>where it runs</dt></div><div><dd>Self-healing</dd><dt>how it's built</dt></div></dl>
@@ -183,8 +216,8 @@
           <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
         <article class="drop">
-          <div class="shot" style="--team:var(--cobalt)"><span class="sku mono">GA-SDC-03</span><span class="status  mono">Shipped</span><b aria-hidden="true">ML</b></div>
-          <div class="drop-row"><h3>Software Discovery Platform</h3></div>
+          <div class="shot" style="--team:var(--cobalt)"><span class="sku mono">GA-SDC-05</span><span class="status  mono">Shipped</span><b aria-hidden="true">ML</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/discovery.html">Software Discovery Platform</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A machine-learning platform that matches discovered software to a standard catalog for license compliance.</p>
           <dl class="kpis"><div><dd>100%</dd><dt>exact match on held-out data</dt></div><div><dd>16</dd><dt>analytics charts</dt></div><div><dd>~15K</dd><dt>lines of code</dt></div></dl>
@@ -194,8 +227,8 @@
           <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
         <article class="drop">
-          <div class="shot" style="--team:var(--ink-2)"><span class="sku mono">GA-PHB-04</span><span class="status  mono">Shipped</span><b aria-hidden="true">PHB</b></div>
-          <div class="drop-row"><h3>Phonebook App</h3></div>
+          <div class="shot" style="--team:var(--ink-2)"><span class="sku mono">GA-PHB-06</span><span class="status  mono">Shipped</span><b aria-hidden="true">PHB</b></div>
+          <div class="drop-row"><h3><a class="story-link" href="projects/phonebook.html">Phonebook App</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2025</span>
           <p>The firm's internal employee directory, used every day across the company.</p>
           <dl class="kpis"><div><dd>200K+</dd><dt>employees using it</dt></div><div><dd>20%</dd><dt>faster searches</dt></div><div><dd>+30%</dd><dt>engagement</dt></div></dl>
@@ -218,30 +251,39 @@
 
       <div class="set">
         <div class="item">
-          <button class="flip vintage" type="button" aria-pressed="false" aria-label="Just a kid card. Flip for the back." style="--team:#6b6a63">
+          <button class="flip fmt-sig" type="button" aria-pressed="false" aria-label="Just a kid card. Flip for the back." style="--team:#6b6a63">
             <span class="flip-inner">
               <span class="face front">
-                <span class="frame">
-                  <span class="gnum" aria-hidden="true">614</span>
-                  <img src="images/card-1.jpg" alt="" loading="lazy" onerror="this.remove()">
-                  <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
-                  <span class="auto" aria-hidden="true"><img src="images/signature-kid.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
-                  <span class="team-badge" aria-hidden="true">CBUS</span>
-                  
-                  <span class="side" style="--len:6"><b>ORIGIN</b></span>
-                  <span class="nameplate">
-                    <span class="chap">Just a kid</span>
-                    <span class="pname"><i>Gabe</i>Adjei</span>
-                    <span class="np-row"><span class="mono">Columbus, Ohio</span><span class="pos">KID</span></span>
+                <span class="sc">
+                  <span class="sc-photo"><span class="sc-ph" aria-hidden="true">614</span><img src="images/card-1.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                  <svg class="sc-shards" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="sc-gold" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#a87a22"/><stop offset=".35" stop-color="#e9cf7a"/><stop offset=".6" stop-color="#b8892a"/><stop offset="1" stop-color="#dcbc63"/></linearGradient></defs>
+                    <polygon fill="url(#sc-gold)" points="0,13 100,-3 100,7 0,23"/>
+                    <polygon fill="#c42a17" points="46,16.6 100,8 100,10.6 49,18.6"/>
+                    <polygon fill="url(#sc-gold)" points="0,38 12,33 9,76 0,82"/>
+                    <polygon fill="url(#sc-gold)" points="84,23 100,15 100,31"/>
+                    <polygon fill="#c42a17" points="0,86 100,80 100,89 0,95"/>
+                    <polygon fill="url(#sc-gold)" points="0,118 100,112 100,122 0,128"/>
+                    <polygon fill="#c42a17" points="30,126.2 100,122 100,124.5 33,128.5"/>
+                  </svg>
+                  <span class="sc-logo" aria-hidden="true"><b>GA</b><small>Origin · 26–27</small></span>
+                  <span class="sc-name">Gabe Adjei</span>
+                  <span class="serial r-rare" aria-label="Card 01 of 5, numbered 01/25"><small>No. 01</small>01/25</span>
+                  <span class="sc-strip mono"><span>No. 01 · Kid</span><span>Columbus, Ohio</span></span>
+                  <span class="sc-sig" aria-hidden="true">
+                    <img src="images/signature-kid.png" alt="" onerror="this.remove()">
+                    <small>Certified autograph</small>
+                    <span class="holo">GA<br>AUTH</span>
                   </span>
+                  <span class="sc-emblem" aria-hidden="true">GA</span>
+                  <span class="sc-set">Origin <i>Signatures</i></span>
                 </span>
-                
               </span>
               <span class="face back">
                 <span class="bh"><span class="no">01</span><span><b>Gabe Adjei</b><small>Kid · Columbus, Ohio</small></span></span>
                 <dl class="vit"><div><dt>Year</dt><dd>—</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
                 <span class="bb">
-                  <h4>Just a kid</h4>
+                  <h4>Just a kid from Columbus, Ohio</h4>
                   <p>Columbus raised. The city that made me, and the city I still build in. Ohio State and both internships happened right here.</p>
                   <span class="stack">Columbus · Ohio State · JPMorgan Chase</span>
                   <table class="st"><thead><tr><th>Yr</th><th>Area</th><th>State</th><th>Ceiling</th></tr></thead><tbody><tr><td>—</td><td>614</td><td>OH</td><td>∞</td></tr></tbody></table>
@@ -250,10 +292,10 @@
               </span>
             </span>
           </button>
-          <div class="drop-line mono"><span class="status ">Where it started</span><span class="muted"></span></div>
+          <div class="drop-line mono"><span class="status ">Where it started</span><span class="rarity r-rare">Rare · /25</span></div>
         </div>
         <div class="item">
-          <button class="flip chrome" type="button" aria-pressed="false" aria-label="First hackathon card. Flip for the back." style="--team:#ff3b1f">
+          <button class="flip chrome fmt-prizm" type="button" aria-pressed="false" aria-label="First hackathon card. Flip for the back." style="--team:#ff3b1f">
             <span class="flip-inner">
               <span class="face front">
                 <span class="frame">
@@ -261,7 +303,8 @@
                   <img src="images/card-2.jpg" alt="" loading="lazy" onerror="this.remove()">
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
                   <span class="team-badge" aria-hidden="true">DFG</span>
-                  <span class="auto" aria-hidden="true"><img src="images/signature-rookie.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span><span class="rc-shield" aria-hidden="true">RC</span>
+                  <span class="serial r-common" aria-label="Card 02 of 5, numbered 024/199"><small>No. 02</small>024/199</span>
+                  <span class="auto" aria-hidden="true" style="--dx:-.1em;--dy:.02em;--sr:-3deg;--ss:1.02"><img src="images/signature-rookie.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span><span class="rc-shield" aria-hidden="true">RC</span>
                   <span class="side" style="--len:6"><b>ROOKIE</b></span>
                   <span class="nameplate">
                     <span class="chap">First hackathon</span>
@@ -284,7 +327,7 @@
               </span>
             </span>
           </button>
-          <div class="drop-line mono"><span class="status ">Nov 2024</span><span class="muted">Rookie card</span></div>
+          <div class="drop-line mono"><span class="status ">Nov 2024</span><span class="rarity r-common">Uncommon · /199</span></div>
         </div>
         <div class="item">
           <button class="flip chrome relic" type="button" aria-pressed="false" aria-label="First internship card. Flip for the back." style="--team:#151514">
@@ -294,10 +337,11 @@
                   <span class="gnum" aria-hidden="true">'25</span>
                   <img src="images/card-3.jpg" alt="" loading="lazy" onerror="this.remove()">
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
-                  <span class="auto" aria-hidden="true"><img src="images/signature-relic.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="auto" aria-hidden="true" style="--dx:.1em;--dy:-.2em;--sr:-15deg;--ss:.92"><img src="images/signature-relic.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
                   <span class="team-badge" aria-hidden="true">JPMC</span>
                   
                   <span class="side" style="--len:9"><b>CALLED UP</b></span>
+                  <span class="serial r-rare" aria-label="Card 03 of 5, numbered 25/25"><small>No. 03</small>25/25</span>
                   <span class="nameplate">
                     <span class="patch" aria-label="Quarter-zip relic swatch"><img src="images/patch-3.jpg" alt=""><small>Quarter-zip relic</small></span>
                     <span class="chap">First internship</span>
@@ -321,20 +365,21 @@
               </span>
             </span>
           </button>
-          <div class="drop-line mono"><span class="status ">Summer 2025</span><span class="muted">Internal</span></div>
+          <div class="drop-line mono"><span class="status ">Summer 2025</span><span class="rarity r-rare">Rare · /25</span></div>
         </div>
         <div class="item">
-          <button class="flip" type="button" aria-pressed="false" aria-label="Return internship card. Flip for the back." style="--team:#2a44ff">
+          <button class="flip fmt-optic" type="button" aria-pressed="false" aria-label="Return internship card. Flip for the back." style="--team:#2a44ff">
             <span class="flip-inner">
               <span class="face front">
                 <span class="frame">
                   <span class="gnum" aria-hidden="true">'26</span>
                   <img src="images/card-4.jpg" alt="" loading="lazy" onerror="this.remove()">
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
-                  <span class="auto" aria-hidden="true"><img src="images/signature-return.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="auto" aria-hidden="true" style="--dx:.3em;--dy:-.7em;--sr:-7deg;--ss:1.2"><img src="images/signature-return.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
                   <span class="team-badge" aria-hidden="true">JPMC</span>
                   
                   <span class="side" style="--len:11"><b>RUN IT BACK</b></span>
+                  <span class="serial r-common" aria-label="Card 04 of 5, numbered 026/199"><small>No. 04</small>026/199</span>
                   <span class="nameplate">
                     <span class="chap">Return internship</span>
                     <span class="pname"><i>Gabe</i>Adjei</span>
@@ -356,10 +401,10 @@
               </span>
             </span>
           </button>
-          <div class="drop-line mono"><span class="status ">Summer 2026</span><span class="muted">Internal</span></div>
+          <div class="drop-line mono"><span class="status ">Summer 2026</span><span class="rarity r-common">Uncommon · /199</span></div>
         </div>
         <div class="item">
-          <button class="flip" type="button" aria-pressed="false" aria-label="Going pro card. Flip for the back." style="--team:#8c8a82">
+          <button class="flip fmt-onyx" type="button" aria-pressed="false" aria-label="Going pro card. Flip for the back." style="--team:#8c8a82">
             <span class="flip-inner">
               <span class="face front">
                 <span class="frame">
@@ -367,6 +412,7 @@
                   
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
                   <span class="team-badge" aria-hidden="true">OSU</span>
+                  <span class="serial r-1of1" aria-label="Card 05 of 5, numbered 1/1"><small>No. 05</small>1/1</span>
                   <span class="sealed-tag">Dropping soon</span>
                   <span class="side" style="--len:6"><b>SEALED</b></span>
                   <span class="nameplate">
@@ -379,18 +425,18 @@
               </span>
               <span class="face back">
                 <span class="bh"><span class="no">05</span><span><b>Gabe Adjei</b><small>SWE · Ohio State · B.S. CSE</small></span></span>
-                <dl class="vit"><div><dt>Year</dt><dd>TBA</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
+                <dl class="vit"><div><dt>Year</dt><dd>2027</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
                 <span class="bb">
                   <h4>Going pro</h4>
                   <p>Graduating with a B.S. in Computer Science &amp; Engineering and looking for a new-grad software engineering role. Draft night is coming.</p>
                   <span class="stack">Open to full-time SWE roles</span>
-                  <table class="st"><thead><tr><th>Yr</th><th>GPA</th><th>Degree</th><th>Status</th></tr></thead><tbody><tr><td>TBA</td><td>3.5</td><td>B.S.</td><td>Open</td></tr></tbody></table>
+                  <table class="st"><thead><tr><th>Yr</th><th>GPA</th><th>Degree</th><th>Status</th></tr></thead><tbody><tr><td>'27</td><td>3.5</td><td>B.S.</td><td>Open</td></tr></tbody></table>
                 </span>
                 <span class="fine"><span>© 2026 GA Cards</span><span>Card 05 of 05</span></span>
               </span>
             </span>
           </button>
-          <div class="drop-line mono"><span class="status new">Dropping soon</span><a href="#draw">Notify me</a></div>
+          <div class="drop-line mono"><a class="status new" href="#draw">Dropping soon · Notify me</a><span class="rarity r-1of1">Very rare · 1/1</span></div>
         </div>
       </div>
     </div>
@@ -524,8 +570,16 @@
       <div class="socials">
         <a href="https://github.com/Gabe-Adjei">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/gabe-adjei">LinkedIn ↗</a>
-        <a href="resume.pdf">Resume ↗</a>
       </div>
+      <aside class="resume-card" aria-label="Resume">
+        <a class="resume-paper" href="resume.pdf" data-resume aria-label="View resume">
+          <img src="images/resume.png" alt="Preview of Gabriel Adjei's resume" width="1530" height="1980" loading="lazy">
+          <span class="resume-peek mono">View resume</span>
+        </a>
+        <div class="resume-actions">
+          <a class="btn ghost" href="resume.pdf" download="Gabriel-Adjei-Resume.pdf">Download PDF</a>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
@@ -542,9 +596,13 @@
   <div class="wrap mono">
     <span>© <span id="year">2026</span> Gabe Adjei</span>
     <span>Just a kid from Columbus, Ohio. No restocks.</span>
+    <a class="totop-link" href="#top">Back to top ↑</a>
   </div>
 </footer>
 
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script src="js/page.js"></script>
 <script src="js/main.js"></script>
 
 </body>
