@@ -23,9 +23,21 @@
   // iPhone/iPad: if Safari still blocks the start, a hint points at SoundCloud's own ▶ (that always works).
   const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let unlocked = !IOS;
+  // Safari (iPhone and Mac) is the browser that blocks starting SoundCloud from the page, so it gets the ▶ on the intro
+  const SAFARI = IOS || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(navigator.userAgent));
   const savePref = (on) => { armed = on; try { localStorage.setItem("music", on ? "on" : "off"); } catch (e) {} };
   const players = {};                       // one player per source, created when first needed
   const cur = () => players[tracks[i].src];
+
+  // iPhone: during the intro, put the real SoundCloud strip on the intro screen (moved with CSS only, so it
+  // keeps playing), since a tap on its own ▶ is the one start an iPhone always allows
+  const pack = document.getElementById("pack");
+  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && !started && !dead); };
+  if (SAFARI && pack) {
+    const sync = () => introStrip(document.documentElement.classList.contains("pack-lock") && !pack.classList.contains("done"));
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(sync).observe(pack, { attributes: true, attributeFilter: ["class", "hidden"] });
+  }
 
   // ---- floating control, bottom-left above the resume button
   const mini = document.createElement("div");
@@ -84,8 +96,8 @@
       if (p !== cur()) return p.pause();
       playing = true; want = true;
       // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
-      if (!unlocked) setTimeout(() => { if (playing) { unlocked = true; started = true; stage.classList.remove("needs-tap"); render(); } }, 1500);
-      else started = true;
+      // Safari reports "playing" for an instant even when it's about to block it: only count it once it keeps going
+      setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p !== cur()) return;
@@ -117,7 +129,7 @@
     frame.src = `https://w.soundcloud.com/player/?${new URLSearchParams({ ...scParams, url: t.url })}`;
     frame.title = "Music player"; frame.allow = "autoplay; encrypted-media";
     slot("soundcloud").replaceChildren(frame);
-    if (IOS) slot("soundcloud").insertAdjacentHTML("beforeend", '<span class="sc-hint" aria-hidden="true">Tap ▶ to start the music</span><span class="sc-ring" aria-hidden="true"></span>');
+    if (SAFARI) slot("soundcloud").insertAdjacentHTML("beforeend", '<span class="sc-hint" aria-hidden="true">Tap ▶ for music</span><span class="sc-ring" aria-hidden="true"></span>');
     const giveUp = setTimeout(() => { if (!p.ready) on.error(p); }, 20000);
     loadScript("https://w.soundcloud.com/player/api.js", () => window.SC && SC.Widget).then(() => {
       const w = (p.w = SC.Widget(frame)), E = SC.Widget.Events;
@@ -234,6 +246,7 @@
   const warm = () => { if (!cur()) start(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
   addEventListener("load", () => setTimeout(() => idle(warm), 200), { once: true });
+  if (SAFARI) { warm(); introStrip(document.documentElement.classList.contains("pack-lock")); }
   addEventListener("pointerdown", warm, { once: true, capture: true });   // a finger or mouse going down gets it loading before the click lands
   [packBtn, btn, mainBtn].forEach((el) => el?.addEventListener("pointerenter", warm, { once: true }));
 })();
