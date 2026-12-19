@@ -100,7 +100,7 @@
       setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
-      if (p !== cur()) return;
+      if (p !== cur() || p.resetting) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
       if (!unlocked) { if (want) stage.classList.add("needs-tap"); render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
@@ -176,6 +176,10 @@
     return p;
   };
 
+  // After a blocked start, SoundCloud thinks it's playing (its ▶ turns into ❚❚ and play() does nothing).
+  // A pause puts it back, which is what turning sound off and on again used to do by hand.
+  const reset = (p) => { p.resetting = true; p.pause(); clearTimeout(p.rt); p.rt = setTimeout(() => { p.resetting = false; }, 600); };
+
   // make sure the current song is loaded in its player, and playing if wanted
   const start = () => {
     if (dead) return;
@@ -184,7 +188,7 @@
     let p = players[t.src];
     if (!p) p = players[t.src] = t.src === "youtube" ? makeYT(t) : makeSC(t);
     else if (p.track !== t && p.ready) p.load(t);
-    else if (p.ready && want) { asked = Date.now(); p.play(); }
+    else if (p.ready && want) { asked = Date.now(); if (!playing) reset(p); p.play(); }
     showSlot();
   };
 
@@ -205,7 +209,11 @@
     if (dead) return;
     want = true; asked = Date.now(); start();
     clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { if (!unlocked && want && !playing) stage.classList.add("needs-tap"); render(); }, 2500);   // blocked: say so
+    tapTimer = setTimeout(() => {                  // blocked: put SoundCloud's ▶ back so the next tap (on it or anywhere) works
+      const p = cur();
+      if (want && !playing && p && p.ready) { reset(p); if (!unlocked) stage.classList.add("needs-tap"); }
+      render();
+    }, 2500);
     render();
   };
   const pause = () => { want = false; const p = cur(); if (p && p.ready) p.pause(); render(); };
