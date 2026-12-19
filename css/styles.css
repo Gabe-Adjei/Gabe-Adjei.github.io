@@ -1261,3 +1261,10 @@ html.is-android .rot-slot[data-src="soundcloud"] iframe { height: 54px; }
 .verse cite { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 /* Android: its strip draws the controls at the top and leaves empty space below; trim the empty part */
 html.is-android .rot-stage .rot-slot[data-src="soundcloud"] { height: 40px; overflow: hidden; padding: 5px 8px 0; }
+
+/* Safari draws parts of a card's front through its back when flipped (it ignores backface-visibility
+   for layered children). Switch each face off once the card turns past halfway. */
+.flip .front { transition: visibility 0s .12s; }
+.flip.is-flipped .front { visibility: hidden; }
+.flip .back { visibility: hidden; transition: visibility 0s .12s; }
+.flip.is-flipped .back { visibility: visible; }
