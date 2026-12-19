@@ -276,7 +276,9 @@
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
     play();
   };
-  ["touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
+  // Safari on iPhone only accepts a "click" for sound (like the buttons use); everywhere else, including Chrome on iPhone, stays as it was
+  const IOS_SAFARI = IOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+  (IOS_SAFARI ? ["click", "keydown"] : ["touchend", "click", "keydown"]).forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
   render();
 
   // Load the first song's player quietly once the page has settled, so the first click can start
