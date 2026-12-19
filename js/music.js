@@ -15,13 +15,12 @@
   try { tracks = JSON.parse(btn.dataset.tracks || "[]").filter((t) => t && (t.url || t.id)); } catch (e) {}
   if (!tracks.length) { box.hidden = true; return; }
 
-  let i = 0, want = false, playing = false, asked = 0, tapTimer = 0, dead = false;
+  let i = 0, want = false, playing = false, asked = 0, tapTimer = 0, dead = false, started = false;
   // Sound is on by default. Browsers only allow sound after the visitor's first tap, click or key press,
   // so "armed" means: start on that first touch. Turning it off is remembered for the next visit.
   let armed = true;
   try { armed = localStorage.getItem("music") !== "off"; } catch (e) {}
-  // iPhone/iPad: SoundCloud only starts from a tap on its own ▶ (Apple blocks other buttons from starting it).
-  // Until that first tap we point visitors at it; after it, our buttons control the music as usual.
+  // iPhone/iPad: if Safari still blocks the start, a hint points at SoundCloud's own ▶ (that always works).
   const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let unlocked = !IOS;
   const savePref = (on) => { armed = on; try { localStorage.setItem("music", on ? "on" : "off"); } catch (e) {} };
@@ -39,7 +38,7 @@
   const render = () => {
     if (dead) return;
     const tap = want && !playing && cur() && cur().ready;     // asked to play but the browser held it back
-    const label = playing ? "Now playing" : !unlocked ? (stage.classList.contains("needs-tap") ? "Tap ▶ on the player" : "Tap to start") : tap ? "Tap to play" : "Play music";
+    const label = playing ? "Now playing" : !unlocked && stage.classList.contains("needs-tap") ? "Tap ▶ on the player" : tap ? "Tap to play" : "Play music";
     mini.querySelector(".mm-state").textContent = label;
     mini.querySelector(".mm-title").textContent = tracks[i].title;
     mainBtn.setAttribute("aria-label", `${playing ? "Pause" : "Play"} music: ${tracks[i].title}`);
@@ -85,13 +84,14 @@
       if (p !== cur()) return p.pause();
       playing = true; want = true;
       // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
-      if (!unlocked) setTimeout(() => { if (playing) { unlocked = true; stage.classList.remove("needs-tap"); render(); } }, 1500);
+      if (!unlocked) setTimeout(() => { if (playing) { unlocked = true; started = true; stage.classList.remove("needs-tap"); render(); } }, 1500);
+      else started = true;
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p !== cur()) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
-      if (!unlocked) { if (want) guide(); render(); return; }   // iPhone blocked it: keep pointing at SoundCloud's ▶
+      if (!unlocked) { if (want) stage.classList.add("needs-tap"); render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
       if (blocked && want && !p.retried) {            // Safari lets the second attempt through: retry once by itself
         p.retried = true; asked = Date.now();
         setTimeout(() => { if (want && p === cur()) p.play(); }, 250);
@@ -191,9 +191,9 @@
 
   const play = () => {
     if (dead) return;
-    if (!unlocked) { want = true; asked = Date.now(); const p = cur(); if (p && p.ready) p.play(); guide(); return; }
     want = true; asked = Date.now(); start();
-    clearTimeout(tapTimer); tapTimer = setTimeout(render, 2500);   // if a phone blocked it, the button says "Tap to play"
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { if (!unlocked && want && !playing) stage.classList.add("needs-tap"); render(); }, 2500);   // blocked: say so
     render();
   };
   const pause = () => { want = false; const p = cur(); if (p && p.ready) p.pause(); render(); };
@@ -214,24 +214,26 @@
     start(); render();
   }
 
-  mainBtn.addEventListener("click", toggle);
+  const press = () => { const hinted = !unlocked && stage.classList.contains("needs-tap") && !playing; toggle(); if (hinted && want) guide(); };
+  mainBtn.addEventListener("click", press);
   nextBtn.addEventListener("click", next);
-  btn.addEventListener("click", toggle);
+  btn.addEventListener("click", press);
   packBtn?.addEventListener("click", (e) => { e.stopPropagation(); (want || armed) ? userPause() : userPlay(); });
 
   // Sound on by default: the visitor's first tap / click / key press anywhere starts the music
   const kick = (e) => {
-    if (!armed || want || dead || !unlocked) return;   // iPhone can't start it this way; the floating player says "Tap to start"
+    if (!armed || dead || started || playing) return;   // until the music has played once, each tap tries again
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
     play();
   };
-  ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
+  ["touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
   render();
 
   // Load the first song's player quietly once the page has settled, so the first click can start
   // the sound straight away (Safari blocks sound if the player is still loading when you click).
   const warm = () => { if (!cur()) start(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
-  addEventListener("load", () => setTimeout(() => idle(warm), 1500), { once: true });
+  addEventListener("load", () => setTimeout(() => idle(warm), 200), { once: true });
+  addEventListener("pointerdown", warm, { once: true, capture: true });   // a finger or mouse going down gets it loading before the click lands
   [packBtn, btn, mainBtn].forEach((el) => el?.addEventListener("pointerenter", warm, { once: true }));
 })();
