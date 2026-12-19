@@ -20,6 +20,10 @@
   // so "armed" means: start on that first touch. Turning it off is remembered for the next visit.
   let armed = true;
   try { armed = localStorage.getItem("music") !== "off"; } catch (e) {}
+  // iPhone/iPad: SoundCloud only starts from a tap on its own ▶ (Apple blocks other buttons from starting it).
+  // Until that first tap we point visitors at it; after it, our buttons control the music as usual.
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let unlocked = !IOS;
   const savePref = (on) => { armed = on; try { localStorage.setItem("music", on ? "on" : "off"); } catch (e) {} };
   const players = {};                       // one player per source, created when first needed
   const cur = () => players[tracks[i].src];
@@ -35,7 +39,8 @@
   const render = () => {
     if (dead) return;
     const tap = want && !playing && cur() && cur().ready;     // asked to play but the browser held it back
-    mini.querySelector(".mm-state").textContent = playing ? "Now playing" : tap ? "Tap to play" : "Play music";
+    const label = playing ? "Now playing" : !unlocked ? (stage.classList.contains("needs-tap") ? "Tap ▶ on the player" : "Tap to start") : tap ? "Tap to play" : "Play music";
+    mini.querySelector(".mm-state").textContent = label;
     mini.querySelector(".mm-title").textContent = tracks[i].title;
     mainBtn.setAttribute("aria-label", `${playing ? "Pause" : "Play"} music: ${tracks[i].title}`);
     nextBtn.hidden = tracks.length < 2;
@@ -76,11 +81,17 @@
       // then get the other songs' players ready in the background, so skipping starts instantly
       setTimeout(() => tracks.forEach((t) => { if (!players[t.src] && !dead) { players[t.src] = t.src === "youtube" ? makeYT(t) : makeSC(t); showSlot(); } }), 1500);
     },
-    play(p) { if (p !== cur()) return p.pause(); playing = true; want = true; render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
+    play(p) {
+      if (p !== cur()) return p.pause();
+      playing = true; want = true;
+      // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
+      if (!unlocked) setTimeout(() => { if (playing) { unlocked = true; stage.classList.remove("needs-tap"); render(); } }, 1500);
+      render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p !== cur()) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
+      if (!unlocked) { if (want) guide(); render(); return; }   // iPhone blocked it: keep pointing at SoundCloud's ▶
       if (blocked && want && !p.retried) {            // Safari lets the second attempt through: retry once by itself
         p.retried = true; asked = Date.now();
         setTimeout(() => { if (want && p === cur()) p.play(); }, 250);
@@ -106,6 +117,7 @@
     frame.src = `https://w.soundcloud.com/player/?${new URLSearchParams({ ...scParams, url: t.url })}`;
     frame.title = "Music player"; frame.allow = "autoplay; encrypted-media";
     slot("soundcloud").replaceChildren(frame);
+    if (IOS) slot("soundcloud").insertAdjacentHTML("beforeend", '<span class="sc-hint" aria-hidden="true">Tap ▶ to start the music</span><span class="sc-ring" aria-hidden="true"></span>');
     const giveUp = setTimeout(() => { if (!p.ready) on.error(p); }, 20000);
     loadScript("https://w.soundcloud.com/player/api.js", () => window.SC && SC.Widget).then(() => {
       const w = (p.w = SC.Widget(frame)), E = SC.Widget.Events;
@@ -164,8 +176,22 @@
     showSlot();
   };
 
+  // iPhone, before the first tap on SoundCloud's ▶: bring the record player into view and point at the ▶
+  const guide = () => {
+    start();
+    stage.classList.add("needs-tap");
+    const pack = document.getElementById("pack");
+    const packOpen = pack && !pack.hidden && !pack.classList.contains("done");
+    if (!packOpen) {
+      const r = stage.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top - Math.max(80, (innerHeight - r.height) / 2), behavior: "smooth" });
+    }
+    render();
+  };
+
   const play = () => {
     if (dead) return;
+    if (!unlocked) { want = true; asked = Date.now(); const p = cur(); if (p && p.ready) p.play(); guide(); return; }
     want = true; asked = Date.now(); start();
     clearTimeout(tapTimer); tapTimer = setTimeout(render, 2500);   // if a phone blocked it, the button says "Tap to play"
     render();
@@ -195,7 +221,7 @@
 
   // Sound on by default: the visitor's first tap / click / key press anywhere starts the music
   const kick = (e) => {
-    if (!armed || want || dead) return;
+    if (!armed || want || dead || !unlocked) return;   // iPhone can't start it this way; the floating player says "Tap to start"
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
     play();
   };
