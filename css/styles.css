@@ -753,6 +753,7 @@ section[id], #top { scroll-margin-top: 56px; }
 .dcard.fly-r { transform: translate(-50%, -50%) translate(115%, -6%) rotate(15deg); }
 .dcard.fly-l { transform: translate(-50%, -50%) translate(-115%, -6%) rotate(-15deg); }
 .dcard.drag { transition: none; cursor: grabbing; }
+.dcard { touch-action: none; }   /* on phones, a finger on the photo drags it every way instead of scrolling */
 .deck-side { display: grid; gap: 14px; align-content: center; min-width: 0; }
 .deck-count { display: flex; align-items: baseline; gap: 10px; }
 .deck-count b { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(3rem, 6vw, 4.6rem); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }

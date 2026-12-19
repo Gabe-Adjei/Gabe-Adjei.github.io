@@ -204,26 +204,41 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (e.key === "ArrowRight") { e.preventDefault(); next(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
   });
 
-  // Drag / swipe / tap the top print
+  // Drag / swipe / tap the top print: it follows the finger or mouse in any direction,
+  // and a throw sends it off that way to the back of the pile
   let drag = null;
   deck.addEventListener("pointerdown", (e) => {
     const c = e.target.closest(".dcard");
     if (!c || c !== order[0] || busy) return;
-    drag = { c, x: e.clientX, dx: 0 }; c.setPointerCapture(e.pointerId);
+    drag = { c, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; c.setPointerCapture(e.pointerId);
   });
   deck.addEventListener("pointermove", (e) => {
     if (!drag) return;
-    drag.dx = e.clientX - drag.x;
-    if (Math.abs(drag.dx) > 4) {
+    drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+    if (Math.hypot(drag.dx, drag.dy) > 4) {
       drag.c.classList.add("drag");
-      drag.c.style.transform = `translate(-50%, -50%) translate(${drag.dx}px, 0) rotate(${drag.dx / 18}deg)`;
+      drag.c.style.transform = `translate(-50%, -50%) translate(${drag.dx}px, ${drag.dy}px) rotate(${drag.dx / 18}deg)`;
     }
   });
+  const throwCard = (c, dx, dy) => {                // carry on in the direction it was thrown, then go to the back
+    busy = true;
+    const d = Math.hypot(dx, dy) || 1, far = Math.max(innerWidth, innerHeight) * 0.9;
+    c.style.transition = "transform .3s cubic-bezier(.3, .6, .4, 1), opacity .3s ease";
+    c.style.transform = `translate(-50%, -50%) translate(${dx / d * far}px, ${dy / d * far}px) rotate(${dx / 8}deg)`;
+    c.style.opacity = 0;
+    setTimeout(() => {
+      c.style.transition = "none"; c.style.transform = "";
+      order.push(order.shift()); render();
+      void c.offsetWidth; c.style.transition = ""; busy = false;
+    }, 300);
+  };
   const end = () => {
     if (!drag) return;
-    const { c, dx } = drag; drag = null;
-    c.classList.remove("drag"); c.style.transform = "";
-    if (Math.abs(dx) > 70) next(dx > 0 ? 1 : -1); else if (Math.abs(dx) < 6) next(1);
+    const { c, dx, dy } = drag; drag = null;
+    c.classList.remove("drag");
+    const d = Math.hypot(dx, dy);
+    if (d > 70 && order.length > 1) throwCard(c, dx, dy);
+    else { c.style.transform = ""; if (d < 6) next(1); }
   };
   deck.addEventListener("pointerup", end);
   deck.addEventListener("pointercancel", () => { if (drag) { drag.c.classList.remove("drag"); drag.c.style.transform = ""; drag = null; } });
