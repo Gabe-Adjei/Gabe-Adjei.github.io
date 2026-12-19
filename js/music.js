@@ -32,9 +32,13 @@
   // iPhone: during the intro, put the real SoundCloud strip on the intro screen (moved with CSS only, so it
   // keeps playing), since a tap on its own ▶ is the one start an iPhone always allows
   const pack = document.getElementById("pack");
-  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && !started && !dead); };
+  // shown only once Safari has actually blocked a start, so the pack tap gets its chance first
+  let blocked = false;
+  const introStrip = (show) => { if (SAFARI) document.documentElement.classList.toggle("sc-intro", show && blocked && !started && !dead); };
+  const introOpen = () => document.documentElement.classList.contains("pack-lock") && pack && !pack.classList.contains("done");
+  const markBlocked = () => { if (blocked || started) return; blocked = true; introStrip(introOpen()); };
   if (SAFARI && pack) {
-    const sync = () => introStrip(document.documentElement.classList.contains("pack-lock") && !pack.classList.contains("done"));
+    const sync = () => introStrip(introOpen());
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(pack, { attributes: true, attributeFilter: ["class", "hidden"] });
   }
@@ -107,7 +111,7 @@
       if (p !== cur() || p.resetting) return;
       playing = false;
       const blocked = Date.now() - asked <= 1500;     // a pause right after asking = the browser (Safari) stopped it
-      if (!unlocked) { if (want) stage.classList.add("needs-tap"); render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
+      if (!unlocked) { if (want) { stage.classList.add("needs-tap"); markBlocked(); } render(); return; }   // iPhone blocked it: point at SoundCloud's ▶ (the next tap anywhere tries again)
       if (blocked && want && !p.retried) {            // Safari lets the second attempt through: retry once by itself
         p.retried = true; asked = Date.now();
         setTimeout(() => { if (want && p === cur()) p.play(); }, 250);
@@ -215,7 +219,7 @@
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {                  // blocked: put SoundCloud's ▶ back so the next tap (on it or anywhere) works
       const p = cur();
-      if (want && !playing && p && p.ready) { reset(p); if (!unlocked) stage.classList.add("needs-tap"); }
+      if (want && !playing && p && p.ready) { reset(p); if (!unlocked) stage.classList.add("needs-tap"); markBlocked(); }
       render();
     }, 2500);
     render();
@@ -248,6 +252,10 @@
   const kick = (e) => {
     if (!armed || dead || started || playing) return;   // until the music has played once, each tap tries again
     if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
+    // On the intro, a tap on the pack (lifting or ripping it) or on Skip starts the music; taps on the
+    // empty background don't. Phones get the first tap, which is the most reliable start on an iPhone.
+    const intro = pack && !pack.hidden && !pack.classList.contains("done");
+    if (intro && e.type !== "keydown" && !(e.target.closest && e.target.closest("#pack-btn, #pack-skip, .pick, .rot-slot"))) return;
     play();
   };
   ["touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
@@ -258,7 +266,7 @@
   const warm = () => { if (!cur()) start(); };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
   addEventListener("load", () => setTimeout(() => idle(warm), 200), { once: true });
-  if (SAFARI) { warm(); introStrip(document.documentElement.classList.contains("pack-lock")); }
+  if (SAFARI) warm();
   addEventListener("pointerdown", warm, { once: true, capture: true });   // a finger or mouse going down gets it loading before the click lands
   [packBtn, btn, mainBtn].forEach((el) => el?.addEventListener("pointerenter", warm, { once: true }));
 })();
