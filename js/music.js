@@ -16,6 +16,11 @@
   if (!tracks.length) { box.hidden = true; return; }
 
   let i = 0, want = false, playing = false, asked = 0, tapTimer = 0, dead = false;
+  // Sound is on by default. Browsers only allow sound after the visitor's first tap, click or key press,
+  // so "armed" means: start on that first touch. Turning it off is remembered for the next visit.
+  let armed = true;
+  try { armed = localStorage.getItem("music") !== "off"; } catch (e) {}
+  const savePref = (on) => { armed = on; try { localStorage.setItem("music", on ? "on" : "off"); } catch (e) {} };
   const players = {};                       // one player per source, created when first needed
   const cur = () => players[tracks[i].src];
 
@@ -37,7 +42,7 @@
     mini.classList.toggle("is-playing", playing);
     box.classList.toggle("is-playing", playing);
     btn.innerHTML = playing ? "❚❚&nbsp; Pause" : "&#9835; Press play";
-    if (packBtn) { packBtn.setAttribute("aria-pressed", String(want)); packBtn.textContent = want ? "Sound on ♪" : "Open with sound 🔊"; }
+    if (packBtn) { const on = want || armed; packBtn.setAttribute("aria-pressed", String(on)); packBtn.textContent = on ? "Sound on ♪" : "Sound off"; packBtn.setAttribute("aria-label", on ? "Sound is on. Turn it off" : "Sound is off. Turn it on"); }
   };
 
   const fail = () => {                      // nothing can play: hide the music quietly
@@ -166,7 +171,9 @@
     render();
   };
   const pause = () => { want = false; const p = cur(); if (p && p.ready) p.pause(); render(); };
-  const toggle = () => (want && (playing || !(cur() && cur().ready)) ? pause() : play());
+  const userPlay = () => { savePref(true); play(); };
+  const userPause = () => { savePref(false); pause(); };
+  const toggle = () => (want && (playing || !(cur() && cur().ready)) ? userPause() : userPlay());
   function next() {
     if (tracks.length < 2) {                // one song: start it again (a short pause lets the player settle after it ends)
       const p = cur(); if (!p || !p.ready) return;
@@ -184,7 +191,15 @@
   mainBtn.addEventListener("click", toggle);
   nextBtn.addEventListener("click", next);
   btn.addEventListener("click", toggle);
-  packBtn?.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+  packBtn?.addEventListener("click", (e) => { e.stopPropagation(); (want || armed) ? userPause() : userPlay(); });
+
+  // Sound on by default: the visitor's first tap / click / key press anywhere starts the music
+  const kick = (e) => {
+    if (!armed || want || dead) return;
+    if (e.target && e.target.closest && e.target.closest("#pack-sound, .music-mini, #rot-load")) return;   // those buttons decide for themselves
+    play();
+  };
+  ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
   render();
 
   // Load the first song's player quietly once the page has settled, so the first click can start

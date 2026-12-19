@@ -124,8 +124,13 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 }
 .flip-inner {
   display: block; position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .8, .2, 1);
-  transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--turn, 0deg)));
+  transform-style: preserve-3d;
+  /* the flip and the pointer tilt animate separately: the flip is smooth in-and-out (exactly edge-on at .35s),
+     the tilt follows the mouse quickly */
+  rotate: y var(--turn, 0deg);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: rotate .7s cubic-bezier(.65, 0, .35, 1), transform .2s ease-out;
+  will-change: transform, rotate;   /* ready to animate before the first flip, so it doesn't stutter */
 }
 .flip.is-flipped { --turn: 180deg; }
 .face {
@@ -1263,8 +1268,8 @@ html.is-android .rot-slot[data-src="soundcloud"] iframe { height: 54px; }
 html.is-android .rot-stage .rot-slot[data-src="soundcloud"] { height: 40px; overflow: hidden; padding: 5px 8px 0; }
 
 /* Safari draws parts of a card's front through its back when flipped (it ignores backface-visibility
-   for layered children). Switch each face off once the card turns past halfway. */
-.flip .front { transition: visibility 0s .12s; }
+   for layered children). Switch each face over exactly when the card is edge-on (halfway through the .7s flip). */
+.flip .front { transition: visibility 0s .35s; }
 .flip.is-flipped .front { visibility: hidden; }
-.flip .back { visibility: hidden; transition: visibility 0s .12s; }
+.flip .back { visibility: hidden; transition: visibility 0s .35s; }
 .flip.is-flipped .back { visibility: visible; }

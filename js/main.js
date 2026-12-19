@@ -30,7 +30,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (e.pointerType !== "mouse") return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      inner.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+      const back = card.classList.contains("is-flipped") ? -1 : 1;   // keep the tilt pointing the right way on the back
+      inner.style.setProperty("--rx", ((0.5 - y) * 8 * back).toFixed(2) + "deg");
       inner.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
       card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
     });
