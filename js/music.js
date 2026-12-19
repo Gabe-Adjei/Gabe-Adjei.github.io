@@ -103,9 +103,15 @@
     play(p) {
       if (p !== cur()) return p.pause();
       playing = true; want = true;
-      // iPhone reports "playing" for an instant even when it's about to block it: only count it once it keeps going
-      // Safari reports "playing" for an instant even when it's about to block it: only count it once it keeps going
-      setTimeout(() => { if (playing && p === cur()) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); } }, 1500);
+      // Safari can report "playing" while it has actually blocked the sound (SoundCloud then sits on ❚❚ in
+      // silence until it's paused and played again). So only count it once the song has really moved on.
+      p.pos((a) => setTimeout(() => p.pos((b) => {
+        if (!playing || p !== cur()) return;
+        if (b - a > 400) { started = true; unlocked = true; stage.classList.remove("needs-tap"); introStrip(false); render(); return; }
+        playing = false; reset(p);                     // stuck: unstick it so the next tap starts it for real
+        if (!unlocked) stage.classList.add("needs-tap");
+        markBlocked(); render();
+      }), 1500));
       render(); setTimeout(() => { if (playing) p.retried = false; }, 2000); },
     pause(p) {
       if (p !== cur() || p.resetting) return;
@@ -153,6 +159,7 @@
     }).catch(() => on.error(p));
     p.play = () => p.w && p.w.play();
     p.pause = () => p.w && p.w.pause();
+    p.pos = (cb) => (p.w ? p.w.getPosition((ms) => cb(+ms || 0)) : cb(0));
     p.load = (t2) => { p.track = t2; p.ready = false; p.w.load(t2.url, { ...scParams, auto_play: want, callback: () => { p.ready = true; p.w.setVolume(55); on.ready(p); } }); };
     return p;
   };
@@ -179,6 +186,7 @@
       } });
     }).catch(() => on.error(p));
     p.play = () => p.y && p.y.playVideo && p.y.playVideo();
+    p.pos = (cb) => cb(p.y && p.y.getCurrentTime ? p.y.getCurrentTime() * 1000 : 0);
     p.pause = () => p.y && p.y.pauseVideo && p.y.pauseVideo();
     p.load = (t2) => { p.track = t2; want ? p.y.loadVideoById(t2.id) : p.y.cueVideoById(t2.id); };
     return p;
