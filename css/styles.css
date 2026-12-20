@@ -491,7 +491,7 @@ section[id], #top { scroll-margin-top: 56px; }
 @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
 .about-copy { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .about-copy h2 { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: .95; letter-spacing: -.025em; margin-bottom: 10px; }
-.about-copy .lede { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; }
+.about-copy .lede { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; text-wrap: balance; }
 .about-copy p { max-width: 36rem; font-size: 17px; color: var(--ink-2); }
 .vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 40px; border-top: 1px solid var(--ink); }
 .vitals div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -769,7 +769,7 @@ section[id], #top { scroll-margin-top: 56px; }
 #life { overflow-x: clip; }
 #life .head { margin-bottom: 24px; }
 .offcourt { display: grid; gap: 14px; max-width: 46rem; margin-bottom: 40px; }
-.offcourt .lede { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; }
+.offcourt .lede { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; text-wrap: balance; }
 .offcourt p:not(.lede) { color: var(--ink-2); font-size: 17px; }
 .likes { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
 .likes li { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
