@@ -302,7 +302,11 @@ document.querySelectorAll("[data-slider]").forEach((track) => {
 });
 
 // photo deck tip: touch screens swipe and tap, computers drag and click
-if (matchMedia("(hover: none)").matches) { const t = document.getElementById("deck-tip"); if (t) t.textContent = "Swipe for the next photo, tap to expand."; }
+if (matchMedia("(hover: none)").matches) {
+  for (const [id, text] of [["deck-tip", "Swipe for the next photo, tap to expand."], ["flip-tip", "Tap card to flip"], ["career-tip", "Tap any card for the back."]]) {
+    const t = document.getElementById(id); if (t) t.textContent = text;
+  }
+}
 
 // Off the court tabs: Photos | Music. Hidden panels move off-screen (not display:none) so the music player keeps playing.
 (() => {

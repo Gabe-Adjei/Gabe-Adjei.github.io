@@ -1,25 +1,12 @@
-// Shared by every page: back-to-top button and the light / dark switch.
+// Shared by every page: back-to-top link and the light / dark switch.
 
-// Back to top: the floating button appears after about a screen and a half of scrolling.
-(() => {
-  const btn = document.querySelector(".totop");
-  if (!btn) return;
-  // at the very bottom the footer's own "Back to top" link takes over, so the two never overlap
-  const footer = document.querySelector("footer");
-  let atFooter = false;
-  const update = () => btn.classList.toggle("show", window.scrollY > window.innerHeight * 1.5 && !atFooter);
-  if (footer && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { atFooter = e.isIntersecting; update(); }).observe(footer);
-  }
-  window.addEventListener("scroll", update, {passive: true});
-  update();
-  document.querySelectorAll(".totop, .totop-link").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({top: 0, behavior: still ? "auto" : "smooth"});
-    history.replaceState(null, "", location.pathname + location.search);
-  }));
-})();
+// Back to top: the footer link scrolls up smoothly and keeps the address clean.
+document.querySelectorAll(".totop-link").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top: 0, behavior: still ? "auto" : "smooth"});
+  history.replaceState(null, "", location.pathname + location.search);
+}));
 
 // Light / dark switch. First visit follows the device; a tap is remembered.
 (() => {
