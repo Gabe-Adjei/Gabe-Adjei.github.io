@@ -1486,3 +1486,7 @@ body:has(#nav) .resume-fab { display: none; }
 .drop .tchips li { padding: 5px 9px; border-radius: 6px; background: var(--field); color: var(--ink); font-size: 10.5px; }
 .drop .tchips .more-n { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
 .drop .chips .more-n { color: var(--ink-2); opacity: .75; }
+/* project cards: no grey tap flash on phones, the card itself grows into the story */
+.drop, .drop .story-link { -webkit-tap-highlight-color: transparent; }
+.story-layer h1[tabindex="-1"]:focus { outline: none; }
+.story-layer { will-change: clip-path; }
