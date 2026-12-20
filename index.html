@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261219e">
+<link rel="stylesheet" href="css/styles.css?v=20261220a">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -42,10 +42,9 @@
     <button class="pick" type="button" data-target="#top" style="--i:0;--team:#ff3b1f" aria-label="Go to Home"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">614</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 01</span><span class="pname">Home</span></span></span></span></button>
     <button class="pick" type="button" data-target="#about" style="--i:1;--team:#6b6a63" aria-label="Go to About me"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">GA</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 02</span><span class="pname">About me</span></span></span></span></button>
     <button class="pick" type="button" data-target="#projects" style="--i:2;--team:#d9661c" aria-label="Go to Projects"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">NBA</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 03</span><span class="pname">Projects</span></span></span></span></button>
-    <button class="pick" type="button" data-target="#set" style="--i:3;--team:#151514" aria-label="Go to Journey"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">'24</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 04</span><span class="pname">Journey</span></span></span></span></button>
-    <button class="pick" type="button" data-target="#stats" style="--i:4;--team:#2a44ff" aria-label="Go to Stats"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">3.5</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 05</span><span class="pname">Stats</span></span></span></span></button>
-    <button class="pick" type="button" data-target="#life" style="--i:5;--team:#3f7a58" aria-label="Go to Life"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">LIFE</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 06</span><span class="pname">Life</span></span></span></span></button>
-    <button class="pick" type="button" data-target="#draw" style="--i:6;--team:#c9a13b" aria-label="Go to Contact"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">DM</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 07</span><span class="pname">Contact</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#set" style="--i:3;--team:#151514" aria-label="Go to Career"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">'24</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 04</span><span class="pname">Career</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#life" style="--i:4;--team:#3f7a58" aria-label="Go to Life"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">LIFE</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 05</span><span class="pname">Life</span></span></span></span></button>
+    <button class="pick" type="button" data-target="#draw" style="--i:5;--team:#c9a13b" aria-label="Go to Contact"><span class="mini"><span class="frame"><span class="side" style="--len:10"><b>GABE ADJEI</b></span><span class="gnum" aria-hidden="true">DM</span><span class="brand" aria-hidden="true">GA<small>26–27</small></span><span class="nameplate"><span class="chap">No. 06</span><span class="pname">Contact</span></span></span></span></button>
   </div>
   <span class="pack-hint mono"><span class="h-rest" id="hint-rest">Hover your name</span><span class="h-armed" id="hint-armed">Click to tear open</span><span class="h-pick">Pick a card</span></span>
   <button class="pack-sound mono" id="pack-sound" type="button" aria-pressed="true">Sound on ♪</button>
@@ -59,8 +58,7 @@
       <a href="#top">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#set">Journey</a>
-      <a href="#stats">Stats</a>
+      <a href="#set">Career</a>
       <a href="#life">Life</a>
       <a href="#draw">Contact</a>
       <a href="resume.pdf" data-resume>Resume</a>
@@ -87,6 +85,7 @@
           <div><dt>Colorway</dt><dd><span class="swatches"><i style="background:#ffffff"></i><i style="background:#111110"></i><i style="background:#ff3b1f"></i></span></dd></div>
           <div><dt>Fit</dt><dd>Full-stack + ML</dd></div>
           <div><dt>Release</dt><dd>Coming soon</dd></div>
+          <div><dt>Graduating</dt><dd>May 2027</dd></div>
         </dl>
         <div class="actions">
           <a class="btn" href="#draw">Enter the draw</a>
@@ -138,22 +137,17 @@
       <div class="about-copy">
         <h2>About me</h2>
         <p class="lede">I'm Gabe, a software engineer from Columbus who loves solving problems and building things that matter.</p>
-        <div class="whys">
+        <details class="more">
+          <summary class="mono">More about me</summary>
+          <div class="whys">
           <div><span class="mono">Problem solving</span><p>The best part of coding for me is the puzzle. I like taking a messy problem, breaking it into pieces, and working through it until it clicks. That moment when something finally works never gets old.</p></div>
           <div><span class="mono">Building with meaning</span><p>I want what I make to be useful. Code is the tool I use to turn an idea into something people can actually use, and making someone's day a little easier is what makes it worth it.</p></div>
           <div><span class="mono">Always learning</span><p>I'm always picking up something new, whether it's a language, a framework, or how a system works under the hood. Tech moves fast, and I enjoy keeping up with it and getting better every time I build.</p></div>
           <div><span class="mono">Bringing people with me</span><p>I didn't get here alone. ColorStack, MLT, SEO, NSBE and the Ghanaian Student Association opened doors for me, and I want to hold them open for whoever comes next, starting in Columbus.</p></div>
         </div>
+        </details>
       </div>
       <div>
-        <dl class="vitals">
-          <div><dt>Hometown</dt><dd>Columbus, OH</dd></div>
-          <div><dt>School</dt><dd>Ohio State</dd></div>
-          <div><dt>Major</dt><dd>CSE</dd></div>
-          <div><dt>Graduating</dt><dd>May 2027</dd></div>
-          <div><dt>Focus</dt><dd>Full-stack + ML</dd></div>
-          <div><dt>Status</dt><dd>Open to roles</dd></div>
-        </dl>
         <span class="label mono">Teams I rep</span>
           <ul class="teams">
             <li><span>Ghanaian Student Association</span><span>External Affairs Chair</span></li>
@@ -170,17 +164,14 @@
     <div class="wrap">
       <div class="head">
         <h2>Projects</h2>
-        <p>What I built, how I built it and what it changed, at JPMorgan Chase and on my own.</p>
+        <div class="slide-ctrl"><span class="slide-n mono" aria-live="polite">01 / 06</span><button type="button" class="dbtn" data-slide="-1" aria-label="Previous project">←</button><button type="button" class="dbtn" data-slide="1" aria-label="Next project">→</button></div>
       </div>
-      <div class="drops">
+      <div class="drops" data-slider tabindex="0" aria-label="Projects, scroll sideways">
         <article class="drop">
           <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-01</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Full-stack + machine learning</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
-          <dl class="kpis"><div><dd>64.9%</dd><dt>prediction accuracy</dt></div><div><dd>1.5M+</dd><dt>game records</dt></div><div><dd>70h → 2m</dd><dt>data load time</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Full-stack app</b><span>React front end, FastAPI back end, 14 endpoints</span></li><li><b>Fuzzy search</b><span>Finds players from partial or misspelled names</span></li><li><b>ML predictions</b><span>scikit-learn models, tested only on unseen seasons</span></li><li><b>Faster data</b><span>Rebuilt the scraper on a bulk JSON API</span></li></ul>
           <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
           <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
@@ -189,9 +180,6 @@
           <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Distributed systems</span>
           <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
-          <dl class="kpis"><div><dd>21–31%</dd><dt>less waiting than the default scheduler</dt></div><div><dd>0</dd><dt>stranded GPUs</dt></div><div><dd>~2s</dd><dt>to launch a 32-GPU job</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Gang scheduling</b><span>Starts a job's pods all together or not at all</span></li><li><b>Fair share</b><span>Packs GPUs tightly and serves the team owed the most first</span></li><li><b>Runs in a real cluster</b><span>Leader election with sub-second failover, Prometheus metrics</span></li><li><b>Checked my own numbers</b><span>Validated the simulator against the real scheduler and fixed a bias</span></li></ul>
           <span class="chips mono">Go · Kubernetes · WebAssembly · Prometheus</span>
           <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
@@ -200,9 +188,6 @@
           <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Personal project · Full-stack marketplace</span>
           <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
-          <dl class="kpis"><div><dd>119</dd><dt>automated tests, all passing</dt></div><div><dd>15s</dd><dt>QR code rotation</dt></div><div><dd>5%</dd><dt>flat resale fee</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Rotating QR tickets</b><span>A new code every 15 seconds, so screenshots don't work</span></li><li><b>Student-only resale</b><span>.edu-verified accounts, transfers by .edu email</span></li><li><b>Real payments</b><span>Stripe checkout, refunds and idempotent webhooks</span></li><li><b>Locked it down</b><span>Found and fixed a bug that minted paid tickets for free</span></li></ul>
           <span class="chips mono">React · Node.js · MongoDB · Stripe</span>
           <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
@@ -211,9 +196,6 @@
           <div class="drop-row"><h3><a class="story-link" href="projects/cdc.html">CDC Streaming Platform</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A production pipeline that captures every change in MongoDB and streams it to AWS S3.</p>
-          <dl class="kpis"><div><dd>Mongo → S3</dd><dt>what it moves</dt></div><div><dd>Kubernetes</dd><dt>where it runs</dt></div><div><dd>Self-healing</dd><dt>how it's built</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Architected the pipeline</b><span>Change-data-capture on managed Kubernetes</span></li><li><b>Redesigned the driver</b><span>From one monolith to a distributed service</span></li><li><b>Caught a data-loss risk</b><span>Found and fixed a silent networking failure</span></li><li><b>Rolled out safely</b><span>Feature flags, shadow traffic and GitOps</span></li></ul>
           <span class="chips mono">Python · Kubernetes · AWS S3 · GitOps</span>
           <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
@@ -222,9 +204,6 @@
           <div class="drop-row"><h3><a class="story-link" href="projects/discovery.html">Software Discovery Platform</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A machine-learning platform that matches discovered software to a standard catalog for license compliance.</p>
-          <dl class="kpis"><div><dd>100%</dd><dt>exact match on held-out data</dt></div><div><dd>16</dd><dt>analytics charts</dt></div><div><dd>~15K</dd><dt>lines of code</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Built it end to end</b><span>Python and FastAPI back end, React and TypeScript front end</span></li><li><b>Trained the classifier</b><span>Matches discovered software to catalog entries</span></li><li><b>Replaced manual work</b><span>No more reconciling software by hand</span></li><li><b>Review app</b><span>Analysts check predictions themselves</span></li></ul>
           <span class="chips mono">Python · FastAPI · React · TypeScript</span>
           <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
@@ -233,9 +212,6 @@
           <div class="drop-row"><h3><a class="story-link" href="projects/phonebook.html">Phonebook App</a></h3><span class="read mono">Read the story →</span></div>
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2025</span>
           <p>The firm's internal employee directory, used every day across the company.</p>
-          <dl class="kpis"><div><dd>200K+</dd><dt>employees using it</dt></div><div><dd>20%</dd><dt>faster searches</dt></div><div><dd>+30%</dd><dt>engagement</dt></div></dl>
-          <span class="label mono" style="margin:4px 0 -4px">What I did</span>
-          <ul class="did2"><li><b>Org charts</b><span>Built for the internal phonebook</span></li><li><b>Search redesign</b><span>Multi-criteria filters to narrow results</span></li><li><b>Fuzzy matching</b><span>Search that tolerates typos</span></li><li><b>95% test coverage</b><span>Unit tests across the work I shipped</span></li></ul>
           <span class="chips mono">React · TypeScript · Spring Boot</span>
           <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2025</span></div>
         </article>
@@ -247,11 +223,12 @@
   <section id="set">
     <div class="wrap">
       <div class="head">
-        <h2>The journey</h2>
+        <h2>Career</h2>
         <p>My career so far, one card per chapter. Tap any card for the back.</p>
+        <div class="slide-ctrl phone-only"><span class="slide-n mono" aria-live="polite">01 / 05</span><button type="button" class="dbtn" data-slide="-1" aria-label="Previous card">←</button><button type="button" class="dbtn" data-slide="1" aria-label="Next card">→</button></div>
       </div>
 
-      <div class="set">
+      <div class="set" data-slider="phone" tabindex="0" aria-label="Career cards">
         <div class="item">
           <button class="flip fmt-sig" type="button" aria-pressed="false" aria-label="Just a kid card. Flip for the back." style="--team:#6b6a63">
             <span class="flip-inner">
@@ -441,17 +418,9 @@
           <div class="drop-line mono"><a class="status new" href="#draw">Dropping soon · Notify me</a><span class="rarity r-1of1">Very rare · 1/1</span></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="stats">
-    <div class="wrap">
-      <div class="head">
-        <h2>Career stats</h2>
-        <p>The back of the card: seasons, teams and the numbers that came with them.</p>
-      </div>
-
-      <div class="stats-wrap">
+      <details class="more career-more">
+        <summary class="mono">Career stats &amp; skills</summary>
+        <div class="stats-wrap">
         <div class="table-scroll">
           <table>
             <thead><tr><th>Season</th><th>Team</th><th>Play</th><th>Key stat</th></tr></thead>
@@ -481,6 +450,7 @@
           
         </div>
       </div>
+      </details>
     </div>
   </section>
 
@@ -491,10 +461,13 @@
       </div>
       <div class="offcourt">
         <p class="lede">When I'm not building projects or at an internship, I'm usually traveling, trying new food or playing basketball.</p>
-        <p>Traveling is my favorite way to reset. I like landing in a new city, walking it with my camera and seeing what it's known for. Trying new food is half the reason I go, whether it's the spot everyone recommends or one I just happened to walk past.</p>
+        <details class="more">
+          <summary class="mono">Read more</summary>
+          <p>Traveling is my favorite way to reset. I like landing in a new city, walking it with my camera and seeing what it's known for. Trying new food is half the reason I go, whether it's the spot everyone recommends or one I just happened to walk past.</p>
         <p>Basketball is my constant. I play whenever I can get a run in, and I watch just as much.</p>
         <p>Music is on in the background of almost everything I do. I go to concerts whenever I can, because hearing a song live after having it on repeat is hard to beat.</p>
         <p>When I'm staying in, my favorite show is Power. I also collect shoes, so I'm usually keeping an eye on the next release.</p>
+        </details>
         <ul class="likes mono" aria-label="Interests">
           <li>Travel</li><li>New food</li><li>Basketball</li><li>Concerts</li><li>Music</li><li>Power</li><li>Sneakers</li>
         </ul>
@@ -627,10 +600,10 @@
 
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-<script src="js/page.js?v=20261219e"></script>
-<script src="js/main.js?v=20261219e"></script>
-<script src="js/music.js?v=20261219e"></script>
-<script src="js/story.js?v=20261219e"></script>
+<script src="js/page.js?v=20261220a"></script>
+<script src="js/main.js?v=20261220a"></script>
+<script src="js/music.js?v=20261220a"></script>
+<script src="js/story.js?v=20261220a"></script>
 
 </body>
 </html>

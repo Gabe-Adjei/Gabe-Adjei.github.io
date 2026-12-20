@@ -269,3 +269,34 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
   render();
 })();
+
+// Sideways sliders (projects, and career cards on phones): the arrows move one card,
+// and the counter shows which cards are in view
+document.querySelectorAll("[data-slider]").forEach((track) => {
+  const ctrl = track.closest("section")?.querySelector(".slide-ctrl");
+  const items = [...track.children];
+  if (!ctrl || items.length < 2) return;
+  const nEl = ctrl.querySelector(".slide-n");
+  const prevBtn = ctrl.querySelector('[data-slide="-1"]'), nextBtn = ctrl.querySelector('[data-slide="1"]');
+  const pad = (n) => String(n).padStart(2, "0");
+  const step = () => items[1].offsetLeft - items[0].offsetLeft || track.clientWidth;
+  const update = () => {
+    const s = step(), shown = Math.max(1, Math.floor((track.clientWidth + 8) / s));
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const first = atEnd ? items.length - shown : Math.round(track.scrollLeft / s);   // at the end, count back from the last card
+    const last = Math.min(items.length, first + shown);
+    nEl.textContent = (shown > 1 ? `${pad(first + 1)}–${pad(last)}` : pad(first + 1)) + " / " + pad(items.length);
+    prevBtn.disabled = track.scrollLeft < 4;
+    nextBtn.disabled = atEnd;
+  };
+  const go = (d) => track.scrollBy({ left: d * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  [prevBtn, nextBtn].forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.slide))));
+  track.addEventListener("keydown", (e) => {
+    if (e.target !== track) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update);
+  update();
+});
