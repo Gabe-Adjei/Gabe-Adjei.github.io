@@ -1381,3 +1381,7 @@ html.is-android.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { width: 25
 .career-more { margin-top: 44px; }
 @keyframes more-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .more[open] > :not(summary) { animation: none; } }
+
+/* Size run: the key sits under the heading, before the rows */
+.legend.legend-top { margin: -6px 0 16px; line-height: 1.6; }
+.label.label-strong { color: var(--ink); font-weight: 700; }

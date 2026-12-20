@@ -238,7 +238,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     c.classList.remove("drag");
     const d = Math.hypot(dx, dy);
     if (d > 70 && order.length > 1) throwCard(c, dx, dy);
-    else { c.style.transform = ""; if (d < 6) next(1); }
+    else { c.style.transform = ""; if (d < 6) document.getElementById("deck-expand").click(); }   // a tap opens the photo full size
   };
   deck.addEventListener("pointerup", end);
   deck.addEventListener("pointercancel", () => { if (drag) { drag.c.classList.remove("drag"); drag.c.style.transform = ""; drag = null; } });
