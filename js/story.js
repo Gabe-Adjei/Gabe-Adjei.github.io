@@ -55,18 +55,32 @@
   const onScreen = (r) => r.width > 40 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   const EASE = "cubic-bezier(.45,.05,.25,1)";
   const clearInline = () => { layer.style.transition = layer.style.opacity = layer.style.transform = ""; };
-  // the picture flies from one spot to the other (card <-> story); both originals hide while the copy is in the air
-  const fly = (fromEl, toEl, dur) => {
-    const a = fromEl.getBoundingClientRect(), z = toEl.getBoundingClientRect();
-    const box = (r) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
-    const c = toEl.cloneNode(true);
-    c.classList.add("shot-fly"); c.setAttribute("aria-hidden", "true");
-    Object.assign(c.style, box(z), { position: "fixed", margin: "0", zIndex: "39", pointerEvents: "none" });
-    document.body.appendChild(c);
-    fromEl.style.visibility = toEl.style.visibility = "hidden";
-    const done = () => { c.remove(); fromEl.style.visibility = toEl.style.visibility = ""; };
-    const anim = c.animate ? c.animate([box(a), box(z)], { duration: dur, easing: EASE }) : null;
-    return anim ? anim.finished.then(done, done) : Promise.resolve(done());
+  // container transform: the story page and a copy of the card share one frame (a clip) that grows from the card to the full screen;
+  // inside it the card fades out as the story fades in, so it reads as the card itself opening up
+  const SMOOTH = "cubic-bezier(.4,0,.2,1)";    // even ease-in-out: no jump at the start, no crawl at the end
+  const morph = (card, opening, dur) => {
+    const r = card.getBoundingClientRect();
+    const small = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 14px)`, big = "inset(0px 0px 0px 0px round 0px)";
+    const fwd = (a, b) => (opening ? [a, b] : [b, a]);
+    const w = document.createElement("div"); w.className = "story-morph"; w.setAttribute("aria-hidden", "true");
+    const m = document.createElement("div"); m.className = "story-morph-panel"; w.appendChild(m);
+    const c = card.cloneNode(true); c.inert = true; c.style.width = r.width + "px"; m.appendChild(c);
+    document.body.insertBefore(w, layer);
+    card.style.visibility = "hidden";
+    const opt = { duration: dur, easing: SMOOTH, fill: "forwards" };
+    // the frame, and the content inside it pinned to the frame's top-left corner, so nothing is left behind
+    const pin = fwd({ transform: `translate(${r.left}px, ${r.top}px)` }, { transform: "translate(0px, 0px)" });
+    const clip = fwd({ clipPath: small }, { clipPath: big });
+    const anims = [m.animate(clip, opt), layer.animate(clip, opt), c.animate(pin, opt), ...[...layer.children].map((k) => k.animate(pin, opt))];
+    const out = fwd({ opacity: 1 }, { opacity: 0 }), inn = fwd({ opacity: 0 }, { opacity: 1 });
+    if (opening) {
+      anims.push(c.animate(out, { duration: dur * .4, easing: "ease-out", fill: "forwards" }));
+      anims.push(layer.animate(inn, { duration: dur * .5, delay: dur * .2, easing: "ease-in-out", fill: "both" }));
+    } else {
+      anims.push(layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * .45, easing: "ease-in", fill: "forwards" }));
+      anims.push(c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * .5, delay: dur * .3, easing: "ease-out", fill: "both" }));
+    }
+    return anims[0].finished.catch(() => {}).then(() => ({ done: () => { w.remove(); card.style.visibility = ""; anims.forEach((x) => x.cancel()); } }));
   };
 
   const open = async (url, push, from) => {
@@ -100,13 +114,10 @@
     const r = from && from.getBoundingClientRect();
     const expanding = !!(fresh && r && onScreen(r) && !calm.matches);
     if (expanding) {
-      // the card's picture grows into the story's picture; the home page fades away and the story fades in around it
-      layer.style.transition = "none"; layer.style.opacity = "0"; layer.style.transform = "none";
-      layer.hidden = false; root.classList.add("story-open"); layer.scrollTop = 0; layer.offsetWidth;
-      const from0 = from.querySelector(".shot"), to0 = layer.querySelector("main .shot");
-      if (from0 && to0) fly(from0, to0, 720);
-      layer.style.transition = "opacity .36s ease .26s"; layer.style.opacity = "1";
-      setTimeout(() => { if (current === url.pathname) clearInline(); }, 760);
+      // the card itself grows to fill the screen over the still home page, then the story fades in on top of it
+      backdrop.style.transition = "none"; backdrop.style.opacity = "0";
+      clearInline(); layer.hidden = false; root.classList.add("story-open"); layer.scrollTop = 0;
+      morph(from, true, 680).then(({ done }) => { done(); backdrop.style.transition = backdrop.style.opacity = ""; });
     } else {
       if (layer.hidden) { layer.hidden = false; layer.offsetWidth; }
       if (!fresh && !calm.matches) [...layer.children].forEach((c) => c.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }));
@@ -130,13 +141,11 @@
     const card = cardFor(was), r = card && card.getBoundingClientRect();
     let wait = 300;
     if (r && onScreen(r) && !calm.matches) {
-      // the story's picture flies back into its card while the story fades out and the home page fades back in
-      const from0 = layer.querySelector("main .shot"), to0 = card.querySelector(".shot");
-      if (from0 && to0 && onScreen(from0.getBoundingClientRect())) fly(from0, to0, 600);
-      layer.style.transition = "none"; layer.style.opacity = "1"; layer.style.transform = "none";
-      root.classList.remove("story-open"); layer.offsetWidth;
-      layer.style.transition = "opacity .18s ease"; layer.style.opacity = "0";
-      wait = 640;
+      // the same frame shrinks back into the card's spot: the story fades out inside it as the card fades back in
+      backdrop.style.transition = "none"; backdrop.style.opacity = "0";
+      clearInline(); root.classList.remove("story-open");
+      morph(card, false, 580).then(({ done }) => { if (!current) { layer.hidden = true; layer.replaceChildren(); } done(); backdrop.style.transition = backdrop.style.opacity = ""; });
+      wait = 700;
     } else root.classList.remove("story-open");
     document.title = homeTitle;
     document.dispatchEvent(new CustomEvent("story:close"));
