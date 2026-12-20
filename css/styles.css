@@ -1438,3 +1438,15 @@ body:has(#nav) .resume-fab { display: none; }
 .drops[data-slider] .drop { display: flex; flex-direction: column; gap: 16px; }
 .drops[data-slider] .drop-row { display: contents; }
 .drops[data-slider] .drop .read { order: 9; margin-top: auto; align-self: flex-start; }
+
+/* touch screens: the small Demo / Code / Try it links get a ~44px tall invisible tap area (they look the same) */
+@media (hover: none) {
+  .shot .shot-meta a, .shot .shot-meta .demo-off { position: relative; }
+  .shot .shot-meta a::before { content: ""; position: absolute; inset: -14px -5px; }
+}
+/* phones/tablets: the scrolling top menu fades out at whichever edge has more items, instead of cutting words */
+@media (max-width: 1099px) {
+  .nav.fade-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+  .nav.fade-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+  .nav.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+}

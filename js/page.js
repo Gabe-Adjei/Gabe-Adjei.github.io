@@ -128,3 +128,17 @@ window.checkLive();
   if (acts && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; set(); }).observe(acts);
   mq.addEventListener?.("change", set);
 })();
+
+// Scrolling top menu (phones/tablets): mark which edges have more items so they can fade
+(() => {
+  const nav = document.getElementById("nav");
+  if (!nav) return;
+  const set = () => {
+    const more = nav.scrollWidth > nav.clientWidth + 2;
+    nav.classList.toggle("fade-l", more && nav.scrollLeft > 2);
+    nav.classList.toggle("fade-r", more && nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+  };
+  nav.addEventListener("scroll", set, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
