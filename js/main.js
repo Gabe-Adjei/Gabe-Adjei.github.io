@@ -182,7 +182,10 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const top = order[0]; if (!top) return;
     nEl.textContent = String(list.indexOf(top) + 1).padStart(2, "0");
     totalEl.textContent = "/ " + list.length;
-    placeEl.textContent = top.dataset.place; noteEl.textContent = top.dataset.note;
+    placeEl.textContent = top.dataset.place || ""; noteEl.textContent = top.dataset.note || "";
+    // a photo can go without a caption; its space stays, so the arrows do not jump while flipping through
+    placeEl.style.visibility = placeEl.textContent ? "" : "hidden"; noteEl.style.visibility = noteEl.textContent ? "" : "hidden";
+    if (!placeEl.textContent) placeEl.textContent = "\u00a0"; if (!noteEl.textContent) noteEl.textContent = "\u00a0";
     if (!lb.hidden) showLb();
   };
   const next = (dir = 1) => {
@@ -255,7 +258,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const showLb = () => {
     const top = order[0], im = top.querySelector("img");
     lbImg.src = im.dataset.full || im.src; lbImg.alt = im.alt;
-    lbCap.textContent = top.dataset.place + " · " + top.dataset.note + "  ·  " + (list.indexOf(top) + 1) + " / " + list.length;
+    lbCap.textContent = [top.dataset.place, top.dataset.note].filter(Boolean).join(" · ") + (top.dataset.place || top.dataset.note ? "  ·  " : "") + (list.indexOf(top) + 1) + " / " + list.length;
   };
   const closeLb = () => { lb.hidden = true; lbImg.removeAttribute("src"); document.getElementById("deck-expand").focus(); };
   document.getElementById("deck-expand").addEventListener("click", () => { lb.hidden = false; showLb(); document.getElementById("lb-x").focus(); });
