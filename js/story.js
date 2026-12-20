@@ -81,6 +81,7 @@
       layer.hidden = false; root.classList.add("story-open"); layer.offsetWidth;
       layer.style.transition = `clip-path .75s ${EASE}`;
       layer.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+      [...layer.children].forEach((c) => c.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 140, easing: "ease-out", fill: "backwards" }));
       setTimeout(() => { if (current === url.pathname) clearInline(); }, 820);
     } else {
       if (layer.hidden) { layer.hidden = false; layer.offsetWidth; }
@@ -108,6 +109,7 @@
       root.classList.remove("story-open"); layer.offsetWidth;
       layer.style.transition = `clip-path .6s ${EASE}, opacity .2s ease .45s`;
       layer.style.clipPath = insetOf(r); layer.style.opacity = "0";
+      [...layer.children].forEach((c) => c.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }));
       wait = 700;
     } else root.classList.remove("story-open");
     document.title = homeTitle;
