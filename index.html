@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261221a">
+<link rel="stylesheet" href="css/styles.css?v=20261221g">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -457,15 +457,13 @@
       </div>
       <div class="offcourt">
         <p class="lede">When I'm not building projects or at an internship, I'm usually traveling, trying new food or playing basketball.</p>
-        <details class="more">
-          <summary class="mono">Read more</summary>
-          <p>Traveling is my favorite way to reset. I like landing in a new city, walking it with my camera and seeing what it's known for. Trying new food is half the reason I go, whether it's the spot everyone recommends or one I just happened to walk past.</p>
-        <p>Basketball is my constant. I play whenever I can get a run in, and I watch just as much.</p>
-        <p>Music is on in the background of almost everything I do. I go to concerts whenever I can, because hearing a song live after having it on repeat is hard to beat.</p>
-        <p>When I'm staying in, my favorite show is Power. I also collect shoes, so I'm usually keeping an eye on the next release.</p>
-        </details>
       </div>
-      <div class="deck-wrap">
+      <div class="life-tabs" role="tablist" aria-label="Off the court">
+        <button type="button" role="tab" id="tab-photos" aria-controls="tp-photos" aria-selected="true">Photos</button>
+        <button type="button" role="tab" id="tab-music" aria-controls="rotation" aria-selected="false" tabindex="-1">Music</button>
+      </div>
+      <div class="life-panels">
+      <div class="deck-wrap tab-panel" id="tp-photos" role="tabpanel" aria-labelledby="tab-photos">
         <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="photo deck" aria-label="Photo deck. Use the left and right arrow keys to flip through.">
           <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lombard St with the crew" style="--ar:1.4990;--rot:-3deg;--p:0"><img src="images/life/crew-s.jpg" data-full="images/life/crew.jpg" alt="San Francisco: Lombard St with the crew" draggable="false"></figure>
           <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Golden Gate at sunset" style="--ar:1.3333;--rot:2.5deg;--p:1"><img src="images/life/goldengate-s.jpg" data-full="images/life/goldengate.jpg" alt="San Francisco: Golden Gate at sunset" draggable="false"></figure>
@@ -521,7 +519,7 @@
       </div>
 
       <!-- On rotation: music player (js/music.js); add songs to data-tracks (SoundCloud or YouTube) -->
-      <div class="rotation" id="rotation">
+      <div class="rotation tab-panel tab-off" id="rotation" role="tabpanel" aria-labelledby="tab-music">
         <div class="rot-copy">
           <span class="setline"><b>Bonus</b>The soundtrack</span>
           <h3>On repeat</h3>
@@ -536,6 +534,7 @@
             <span class="deck-led"></span><span class="deck-rpm mono">33⅓</span>
           </div>
         </div>
+      </div>
       </div>
 
       <figure class="verse">
@@ -592,10 +591,10 @@
 
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-<script src="js/page.js?v=20261221a"></script>
-<script src="js/main.js?v=20261221a"></script>
-<script src="js/music.js?v=20261221a"></script>
-<script src="js/story.js?v=20261221a"></script>
+<script src="js/page.js?v=20261221g"></script>
+<script src="js/main.js?v=20261221g"></script>
+<script src="js/music.js?v=20261221g"></script>
+<script src="js/story.js?v=20261221g"></script>
 
 </body>
 </html>

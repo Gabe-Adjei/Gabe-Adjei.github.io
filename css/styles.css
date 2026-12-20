@@ -1459,3 +1459,19 @@ body:has(#nav) .resume-fab { display: none; }
 }
 /* touch screens: photo filter chips tall enough for thumbs */
 @media (hover: none) { .fchip { min-height: 40px; padding: 8px 14px; } }
+
+/* Off the court: Photos | Music tabs (the hidden panel stays loaded off-screen, so music keeps playing) */
+.life-tabs { display: flex; gap: 28px; margin: 0 0 32px; border-bottom: 1px solid var(--line); }
+.life-tabs [role="tab"] {
+  background: none; border: 0; padding: 0 0 12px; margin-bottom: -1px; cursor: pointer; color: var(--ink-2);
+  font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 15px; letter-spacing: .02em; text-transform: uppercase;
+  border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease;
+}
+.life-tabs [role="tab"]:hover { color: var(--ink); }
+.life-tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.life-tabs [role="tab"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: none) { .life-tabs [role="tab"] { min-height: 44px; } }
+.life-panels { position: relative; }
+.life-panels > .tab-panel.tab-off { position: absolute; top: 0; left: -10000px; width: 100%; }
+.life-panels > .rotation { margin-top: 0; }
+.life-panels, .verse { overflow-anchor: none; }

@@ -303,3 +303,34 @@ document.querySelectorAll("[data-slider]").forEach((track) => {
 
 // photo deck tip: touch screens swipe and tap, computers drag and click
 if (matchMedia("(hover: none)").matches) { const t = document.getElementById("deck-tip"); if (t) t.textContent = "Swipe for the next photo, tap to expand."; }
+
+// Off the court tabs: Photos | Music. Hidden panels move off-screen (not display:none) so the music player keeps playing.
+(() => {
+  const tabs = [...document.querySelectorAll('.life-tabs [role="tab"]')];
+  if (!tabs.length) return;
+  const bar = document.querySelector(".life-tabs");
+  const show = (tab, focus) => {
+    const y0 = bar.getBoundingClientRect().top;          // keep the tabs where they are on screen when the panel height changes
+    tabs.forEach(t => {
+      const on = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      panel.classList.toggle("tab-off", !on);
+      if (panel.id === "tp-photos") panel.inert = !on;
+    });
+    if (focus) tab.focus({ preventScroll: true });
+    const dy = bar.getBoundingClientRect().top - y0;
+    if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: "instant" });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t));
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+  // iPhone: when the player asks for a tap on SoundCloud's play button, open the Music tab so it can be seen
+  const stage = document.getElementById("rot-stage"), music = document.getElementById("tab-music");
+  if (stage && music) new MutationObserver(() => { if (stage.classList.contains("needs-tap")) show(music); })
+    .observe(stage, { attributes: true, attributeFilter: ["class"] });
+})();
