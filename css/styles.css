@@ -1450,3 +1450,12 @@ body:has(#nav) .resume-fab { display: none; }
   .nav.fade-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
   .nav.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 }
+
+/* phones: the resume preview becomes a small thumbnail beside the Download button (still taps open the full viewer) */
+@media (max-width: 640px) {
+  .resume-card { grid-template-columns: 116px minmax(0, 1fr); align-items: center; column-gap: 22px; justify-items: start; margin-top: 8px; }
+  .resume-paper { max-width: 116px; box-shadow: 0 10px 26px rgb(0 0 0 / .28); }
+  .resume-peek { padding: 18px 0 8px; font-size: 9.5px; letter-spacing: .08em; }
+}
+/* touch screens: photo filter chips tall enough for thumbs */
+@media (hover: none) { .fchip { min-height: 40px; padding: 8px 14px; } }
