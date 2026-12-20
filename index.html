@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261220t">
+<link rel="stylesheet" href="css/styles.css?v=20261220v">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -79,11 +79,11 @@
       <div class="hero-copy">
         <span class="setline"><b>RC</b>2026–27 Rookie · Ohio State</span>
         <h1 class="name">Gabe<br>Adjei</h1>
-        <p class="pitch">Software engineer from Columbus, Ohio. Computer Science &amp; Engineering at Ohio State, two summers at JPMorgan Chase, shipping <b>search for 200K+ employees</b> and a <b>production data pipeline on Kubernetes</b>.</p>
+        <p class="pitch">Software engineer from Columbus, Ohio, studying Computer Science &amp; Engineering at Ohio State. At JPMorgan Chase I shipped <b>search for 200K+ employees</b> and a <b>production data pipeline on Kubernetes</b>.</p>
         <dl class="release mono">
           <div><dt>Style</dt><dd>GEA-614</dd></div>
           <div><dt>Colorway</dt><dd><span class="swatches"><i style="background:#ffffff"></i><i style="background:#111110"></i><i style="background:#ff3b1f"></i></span></dd></div>
-          <div><dt>Fit</dt><dd>Full-stack + ML</dd></div>
+          <div><dt>Fit</dt><dd>Full-stack + Cloud</dd></div>
           <div><dt>Release</dt><dd>Coming soon</dd></div>
           <div><dt>Graduating</dt><dd>May 2027</dd></div>
         </dl>
@@ -120,7 +120,7 @@
                 <dl class="vit"><div><dt>Year</dt><dd>'26</dd></div><div><dt>School</dt><dd>Ohio State</dd></div><div><dt>Major</dt><dd>CSE</dd></div><div><dt>Home</dt><dd>Columbus</dd></div></dl>
                 <span class="bb">
                   <h4>Base card · 2026–27</h4>
-                  <p>Raised in the 614. Studying Computer Science &amp; Engineering at Ohio State and shipping production code at JPMorgan Chase in the same city. I build full-stack apps and ML systems.</p>
+                  <p>Raised in the 614. Studying Computer Science &amp; Engineering at Ohio State. I build full-stack apps and ML systems.</p>
                   <span class="stack">Python · TypeScript · React · FastAPI · Kubernetes</span>
                   <table class="st"><thead><tr><th>Yr</th><th>GPA</th><th>Interns</th><th>Shipped</th></tr></thead><tbody><tr><td>'26</td><td>3.5</td><td>2</td><td>4</td></tr></tbody></table>
                 </span>
@@ -175,7 +175,6 @@
           <span class="role mono">Personal project · Distributed systems</span>
           <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
           <span class="chips mono">Go · Kubernetes · WebAssembly · Prometheus</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-04</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
@@ -183,7 +182,6 @@
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A production pipeline that captures every change in MongoDB and streams it to AWS S3.</p>
           <span class="chips mono">Python · Kubernetes · AWS S3 · GitOps</span>
-          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--cobalt)"><span class="sku mono">GA-SDC-05</span><span class="status  mono">Shipped</span><b aria-hidden="true">ML</b></div>
@@ -191,7 +189,6 @@
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
           <p>A machine-learning platform that matches discovered software to a standard catalog for license compliance.</p>
           <span class="chips mono">Python · FastAPI · React · TypeScript</span>
-          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2026</span></div>
         </article>
         <article class="drop">
           <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-03</span><span class="shot-meta mono"><span class="status new" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/">Try it ↗</a></span><b aria-hidden="true">TIX</b></div>
@@ -199,7 +196,6 @@
           <span class="role mono">Personal project · Full-stack marketplace</span>
           <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
           <span class="chips mono">React · Node.js · MongoDB · Stripe</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
           <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-01</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
@@ -207,7 +203,6 @@
           <span class="role mono">Personal project · Full-stack + machine learning</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
           <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
-          <div class="drop-row meta mono"><span class="muted">Side project</span></div>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--ink-2)"><span class="sku mono">GA-PHB-06</span><span class="status  mono">Shipped</span><b aria-hidden="true">PHB</b></div>
@@ -215,7 +210,6 @@
           <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2025</span>
           <p>The firm's internal employee directory, used every day across the company.</p>
           <span class="chips mono">React · TypeScript · Spring Boot</span>
-          <div class="drop-row meta mono"><span class="muted">Internal · JPMorgan Chase</span><span>Summer 2025</span></div>
         </article>
       </div>
     </div>
@@ -598,10 +592,10 @@
 
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-<script src="js/page.js?v=20261220t"></script>
-<script src="js/main.js?v=20261220t"></script>
-<script src="js/music.js?v=20261220t"></script>
-<script src="js/story.js?v=20261220t"></script>
+<script src="js/page.js?v=20261220v"></script>
+<script src="js/main.js?v=20261220v"></script>
+<script src="js/music.js?v=20261220v"></script>
+<script src="js/story.js?v=20261220v"></script>
 
 </body>
 </html>
