@@ -1417,3 +1417,12 @@ html.is-android.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { width: 25
   html.fab-away .resume-fab, html.fab-away .music-mini { opacity: 0; transform: translateY(24px); pointer-events: none; }
   html.fab-away .totop { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
 }
+
+/* home page: no floating Resume button (the menu, hero and Contact already have Resume); the player takes its corner on phones */
+body:has(#nav) .resume-fab { display: none; }
+@media (max-width: 520px) {
+  body:has(#nav) .music-mini { left: max(20px, env(safe-area-inset-left, 0px)); max-width: calc(100vw - 40px - 88px); }
+}
+@media (min-width: 521px) and (max-width: 1099px) {
+  body:has(#nav) .music-mini { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+}
