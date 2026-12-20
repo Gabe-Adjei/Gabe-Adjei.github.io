@@ -99,7 +99,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   };
 
   if (matchMedia("(hover: none)").matches) {
-    document.getElementById("hint-rest").textContent = "Tap your name";
+    document.getElementById("hint-rest").textContent = "Tap the name";
     document.getElementById("hint-armed").textContent = "Tap to tear open";
   }
   const arm = () => screen.classList.add("armed");
