@@ -1426,3 +1426,6 @@ body:has(#nav) .resume-fab { display: none; }
 @media (min-width: 521px) and (max-width: 1099px) {
   body:has(#nav) .music-mini { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* short helper sentences: normal sentence type, small and grey (not all-caps code font) */
+.note, .rot-copy p.note { font-family: var(--body); font-size: 13.5px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--ink-2); }

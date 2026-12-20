@@ -300,3 +300,6 @@ document.querySelectorAll("[data-slider]").forEach((track) => {
   addEventListener("resize", update);
   update();
 });
+
+// photo deck tip: touch screens swipe and tap, computers drag and click
+if (matchMedia("(hover: none)").matches) { const t = document.getElementById("deck-tip"); if (t) t.textContent = "Swipe for the next photo, tap to expand."; }
