@@ -1392,3 +1392,28 @@ html.is-android.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { width: 25
 /* set line: card-style label (skewed badge + heavy type, like the nameplate's position tag) */
 .setline { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 13px; letter-spacing: .01em; line-height: 1; text-transform: uppercase; color: var(--ink); }
 .setline b { margin-left: 2px; background: var(--accent); color: var(--on-accent); padding: 3px 8px; transform: skewX(-9deg); font-weight: 900; font-stretch: 125%; font-size: 11.5px; letter-spacing: .03em; }
+
+/* phones: the header hides "Open to offers", so show it in the hero instead */
+.live-sm { display: none; }
+@media (max-width: 640px) { .live-sm { display: inline-flex; justify-self: start; margin: -8px 0 -6px; } }
+
+/* ---------- Corner buttons never sit on top of the page ---------- */
+/* desktop: the player lives in the sidebar (above "Open to offers"); the sidebar's own Resume link replaces the floating one */
+@media (min-width: 1100px) {
+  body:has(#nav) .resume-fab { display: none; }
+  body:has(#nav) .music-mini {
+    left: 14px; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); width: calc(var(--rail) - 28px); max-width: none;
+    height: auto; padding: 8px 2px 8px 0; border-radius: 14px; align-items: flex-start;
+  }
+  body:has(#nav) .music-mini .mm-main { align-items: flex-start; gap: 8px; padding: 0 6px 0 8px; }
+  body:has(#nav) .music-mini .mm-disc { width: 26px; height: 26px; }
+  body:has(#nav) .music-mini .mm-text { gap: 3px; }
+  body:has(#nav) .music-mini .mm-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12px; line-height: 1.2; }
+  body:has(#nav) .music-mini .mm-state { font-size: 8.5px; }
+}
+/* phones and tablets: tuck them away while scrolling down (and while the hero's own buttons show); scroll up to bring them back */
+@media (max-width: 1099px) {
+  .resume-fab, .music-mini { transition: transform .25s ease, opacity .25s ease, border-color .2s ease, color .2s ease; }
+  html.fab-away .resume-fab, html.fab-away .music-mini { opacity: 0; transform: translateY(24px); pointer-events: none; }
+  html.fab-away .totop { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
+}

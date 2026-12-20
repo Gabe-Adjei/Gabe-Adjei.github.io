@@ -113,3 +113,18 @@ window.checkLive();
     d.showModal(); d.querySelector(".rv-page").scrollTop = 0;
   });
 })();
+
+// Corner buttons (phones/tablets): hide while scrolling down or while the hero's own buttons are on screen; scrolling up brings them back
+(() => {
+  const root = document.documentElement, mq = matchMedia("(max-width: 1099px)");
+  let lastY = scrollY, down = false, heroOn = false;
+  const set = () => root.classList.toggle("fab-away", mq.matches && (down || heroOn));
+  addEventListener("scroll", () => {
+    const y = scrollY, dy = y - lastY;
+    if (Math.abs(dy) < 8) return;                     // ignore tiny jitters
+    down = dy > 0 && y > 40; lastY = y; set();
+  }, { passive: true });
+  const acts = document.querySelector(".hero .actions");
+  if (acts && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; set(); }).observe(acts);
+  mq.addEventListener?.("change", set);
+})();
