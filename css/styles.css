@@ -1385,3 +1385,7 @@ html.is-android.sc-float .rot-stage .rot-slot[data-src="soundcloud"] { width: 25
 /* Size run: the key sits under the heading, before the rows */
 .legend.legend-top { margin: -6px 0 16px; line-height: 1.6; }
 .label.label-strong { color: var(--ink); font-weight: 700; }
+
+/* intro: the pack's dashed tear line only shows once the pack appears (not over the resting name) */
+.pack .pack-top::after { opacity: 0; transition: opacity .3s ease; }
+.armed .pack .pack-top::after { opacity: 1; transition-delay: .35s; }
