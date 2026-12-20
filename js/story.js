@@ -16,6 +16,9 @@
   layer.setAttribute("role", "dialog"); layer.setAttribute("aria-modal", "true");
   layer.hidden = true;
   document.body.appendChild(layer);
+  const backdrop = document.createElement("div");          // hides the home page while a story grows over it
+  backdrop.className = "story-backdrop"; backdrop.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(backdrop, layer);
 
   const homeTitle = document.title;
   let current = null, opener = null, token = 0, homeY = 0;
@@ -50,9 +53,21 @@
     return a ? a.closest(".drop") : null;
   };
   const onScreen = (r) => r.width > 40 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-  const insetOf = (r) => `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 14px)`;
   const EASE = "cubic-bezier(.45,.05,.25,1)";
-  const clearInline = () => { layer.style.transition = layer.style.clipPath = layer.style.opacity = layer.style.transform = ""; };
+  const clearInline = () => { layer.style.transition = layer.style.opacity = layer.style.transform = ""; };
+  // the picture flies from one spot to the other (card <-> story); both originals hide while the copy is in the air
+  const fly = (fromEl, toEl, dur) => {
+    const a = fromEl.getBoundingClientRect(), z = toEl.getBoundingClientRect();
+    const box = (r) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    const c = toEl.cloneNode(true);
+    c.classList.add("shot-fly"); c.setAttribute("aria-hidden", "true");
+    Object.assign(c.style, box(z), { position: "fixed", margin: "0", zIndex: "39", pointerEvents: "none" });
+    document.body.appendChild(c);
+    fromEl.style.visibility = toEl.style.visibility = "hidden";
+    const done = () => { c.remove(); fromEl.style.visibility = toEl.style.visibility = ""; };
+    const anim = c.animate ? c.animate([box(a), box(z)], { duration: dur, easing: EASE }) : null;
+    return anim ? anim.finished.then(done, done) : Promise.resolve(done());
+  };
 
   const open = async (url, push, from) => {
     const t = ++token;
@@ -67,6 +82,14 @@
       if (v && !/^(https?:|mailto:|tel:|data:)/.test(v)) el.setAttribute(a, new URL(v, url).href);
     }));
     doc.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));   // the home page uses the same ids
+    // wait for the story's first pictures, so they never pop in mid-animation; when switching stories, fade the old one out first
+    const fresh0 = layer.hidden || !root.classList.contains("story-open");
+    const pics = [...doc.querySelectorAll("main img")].slice(0, 2).map((im) => { const i = new Image(); i.src = im.src; return i.decode ? i.decode().catch(() => {}) : null; });
+    const ready = Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, fresh0 ? 300 : 700))]);
+    if (!fresh0 && layer.children.length && !calm.matches)
+      await Promise.all([ready, ...[...layer.children].map((c) => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in", fill: "forwards" }).finished.catch(() => {}))]);
+    else await ready;
+    if (t !== token) return;
     layer.replaceChildren(...["header", "main", "footer"].map((s) => doc.querySelector(s)).filter(Boolean));
     layer.setAttribute("aria-label", doc.title);
     document.title = doc.title;
@@ -75,14 +98,15 @@
     if (layer.hidden || !root.classList.contains("story-open")) { opener = document.activeElement; homeY = scrollY; }
     const fresh = layer.hidden || !root.classList.contains("story-open");
     const r = from && from.getBoundingClientRect();
-    if (fresh && r && onScreen(r) && !calm.matches) {
-      // grow out of the card: start clipped to the card's box, then open up to the full screen
-      layer.style.transition = "none"; layer.style.clipPath = insetOf(r); layer.style.opacity = "1"; layer.style.transform = "none";
-      layer.hidden = false; root.classList.add("story-open"); layer.offsetWidth;
-      layer.style.transition = `clip-path .75s ${EASE}`;
-      layer.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
-      [...layer.children].forEach((c) => c.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 140, easing: "ease-out", fill: "backwards" }));
-      setTimeout(() => { if (current === url.pathname) clearInline(); }, 820);
+    const expanding = !!(fresh && r && onScreen(r) && !calm.matches);
+    if (expanding) {
+      // the card's picture grows into the story's picture; the home page fades away and the story fades in around it
+      layer.style.transition = "none"; layer.style.opacity = "0"; layer.style.transform = "none";
+      layer.hidden = false; root.classList.add("story-open"); layer.scrollTop = 0; layer.offsetWidth;
+      const from0 = from.querySelector(".shot"), to0 = layer.querySelector("main .shot");
+      if (from0 && to0) fly(from0, to0, 720);
+      layer.style.transition = "opacity .36s ease .26s"; layer.style.opacity = "1";
+      setTimeout(() => { if (current === url.pathname) clearInline(); }, 760);
     } else {
       if (layer.hidden) { layer.hidden = false; layer.offsetWidth; }
       if (!fresh && !calm.matches) [...layer.children].forEach((c) => c.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }));
@@ -91,7 +115,9 @@
     layer.scrollTop = 0;
     syncTheme();
     window.checkLive?.(layer);
-    document.dispatchEvent(new CustomEvent("story:open"));
+    // the music strip moves into its story spot once the card has finished growing
+    if (expanding) setTimeout(() => { if (current === url.pathname) document.dispatchEvent(new CustomEvent("story:open")); }, 760);
+    else document.dispatchEvent(new CustomEvent("story:open"));
     layer.querySelector("h1")?.setAttribute("tabindex", "-1");
     layer.querySelector("h1")?.focus({ preventScroll: true });
   };
@@ -104,13 +130,13 @@
     const card = cardFor(was), r = card && card.getBoundingClientRect();
     let wait = 300;
     if (r && onScreen(r) && !calm.matches) {
-      // shrink back into the card it came from
-      layer.style.transition = "none"; layer.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; layer.style.opacity = "1"; layer.style.transform = "none";
+      // the story's picture flies back into its card while the story fades out and the home page fades back in
+      const from0 = layer.querySelector("main .shot"), to0 = card.querySelector(".shot");
+      if (from0 && to0 && onScreen(from0.getBoundingClientRect())) fly(from0, to0, 600);
+      layer.style.transition = "none"; layer.style.opacity = "1"; layer.style.transform = "none";
       root.classList.remove("story-open"); layer.offsetWidth;
-      layer.style.transition = `clip-path .6s ${EASE}, opacity .2s ease .45s`;
-      layer.style.clipPath = insetOf(r); layer.style.opacity = "0";
-      [...layer.children].forEach((c) => c.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }));
-      wait = 700;
+      layer.style.transition = "opacity .18s ease"; layer.style.opacity = "0";
+      wait = 640;
     } else root.classList.remove("story-open");
     document.title = homeTitle;
     document.dispatchEvent(new CustomEvent("story:close"));
