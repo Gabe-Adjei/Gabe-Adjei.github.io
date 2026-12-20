@@ -41,7 +41,8 @@
   }
 
   // project stories open over the page (story.js): the SoundCloud strip floats with them, in the floating player's spot
-  document.addEventListener("story:open", () => { if (cur() && !dead) { start(); document.documentElement.classList.add("sc-float"); } });
+  // (a song that is already playing is left alone: asking SoundCloud to play again makes it pause and restart, a stutter)
+  document.addEventListener("story:open", () => { if (cur() && !dead) { if (!playing) start(); document.documentElement.classList.add("sc-float"); } });
   document.addEventListener("story:close", () => document.documentElement.classList.remove("sc-float"));
 
   // ---- floating control, bottom-left above the resume button
