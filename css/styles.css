@@ -1475,3 +1475,14 @@ body:has(#nav) .resume-fab { display: none; }
 .life-panels > .tab-panel.tab-off { position: absolute; top: 0; left: -10000px; width: 100%; }
 .life-panels > .rotation { margin-top: 0; }
 .life-panels, .verse { overflow-anchor: none; }
+/* project cards: the coding languages lead the tool line, a shade brighter */
+.drop .chips .langs { color: var(--ink); font-weight: 600; }
+
+/* project cards, simpler: title with a small tag pill, one sentence, up to three tool chips (+N), Read the story */
+.drop .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.drop .title-row h3 { min-width: 0; }
+.drop .tag { flex: none; margin-top: 2px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-size: 10.5px; white-space: nowrap; }
+.drop .tchips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.drop .tchips li { padding: 5px 9px; border-radius: 6px; background: var(--field); color: var(--ink); font-size: 10.5px; }
+.drop .tchips .more-n { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+.drop .chips .more-n { color: var(--ink-2); opacity: .75; }

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261221g">
+<link rel="stylesheet" href="css/styles.css?v=20261221m">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -171,45 +171,51 @@
       <div class="drops" data-slider tabindex="0" aria-label="Projects, scroll sideways">
         <article class="drop">
           <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-06</span><span class="shot-meta mono"><span class="status new" data-live-status="https://gabe-adjei.github.io/manna/">Live</span><a href="https://gabe-adjei.github.io/manna/" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a><a href="https://github.com/Gabe-Adjei/manna">Code ↗</a></span><b aria-hidden="true">GPU</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Personal project · Distributed systems</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3></div>
+          <span class="role mono">Side project</span>
           <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
-          <span class="chips mono">Go · Kubernetes · WebAssembly · Prometheus</span>
+          <span class="chips mono">Go · TypeScript · Kubernetes <span class="more-n" title="WebAssembly · Prometheus">+2</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
           <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-05</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Personal project · Full-stack + machine learning</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3></div>
+          <span class="role mono">Side project</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
-          <span class="chips mono">React · FastAPI · PostgreSQL · scikit-learn</span>
+          <span class="chips mono">Python · React · FastAPI <span class="more-n" title="PostgreSQL · scikit-learn">+2</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--ink)"><span class="sku mono">GA-CDC-04</span><span class="status  mono">In production</span><b aria-hidden="true">CDC</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/cdc.html">CDC Streaming Platform</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/cdc.html">CDC Streaming Platform</a></h3></div>
+          <span class="role mono">JPMorgan Chase · 2026</span>
           <p>A production pipeline that captures every change in MongoDB and streams it to AWS S3.</p>
-          <span class="chips mono">Python · Kubernetes · AWS S3 · GitOps</span>
+          <span class="chips mono">Python · Kubernetes · AWS S3 <span class="more-n" title="GitOps">+1</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--cobalt)"><span class="sku mono">GA-SDC-03</span><span class="status  mono">Shipped</span><b aria-hidden="true">ML</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/discovery.html">Software Discovery Platform</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2026</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/discovery.html">Software Discovery Platform</a></h3></div>
+          <span class="role mono">JPMorgan Chase · 2026</span>
           <p>A machine-learning platform that matches discovered software to a standard catalog for license compliance.</p>
-          <span class="chips mono">Python · FastAPI · React · TypeScript</span>
+          <span class="chips mono">Python · TypeScript · FastAPI <span class="more-n" title="React">+1</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
           <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-02</span><span class="shot-meta mono"><span class="status new" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/">Try it ↗</a></span><b aria-hidden="true">TIX</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Personal project · Full-stack marketplace</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3></div>
+          <span class="role mono">Side project</span>
           <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
-          <span class="chips mono">React · Node.js · MongoDB · Stripe</span>
+          <span class="chips mono">JavaScript · TypeScript · React <span class="more-n" title="Node.js · MongoDB · Stripe">+3</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
           <div class="shot" style="--team:var(--ink-2)"><span class="sku mono">GA-PHB-01</span><span class="status  mono">Shipped</span><b aria-hidden="true">PHB</b></div>
-          <div class="drop-row"><h3><a class="story-link" href="projects/phonebook.html">Phonebook App</a></h3><span class="read mono">Read the story →</span></div>
-          <span class="role mono">Software Engineer Intern · JPMorgan Chase · Summer 2025</span>
+          <div class="drop-row"><h3><a class="story-link" href="projects/phonebook.html">Phonebook App</a></h3></div>
+          <span class="role mono">JPMorgan Chase · 2025</span>
           <p>The firm's internal employee directory, used every day across the company.</p>
-          <span class="chips mono">React · TypeScript · Spring Boot</span>
+          <span class="chips mono">TypeScript · Java · React <span class="more-n" title="Spring Boot">+1</span></span>
+          <span class="read mono">Read the story →</span>
         </article>
       </div>
     </div>
@@ -591,10 +597,10 @@
 
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-<script src="js/page.js?v=20261221g"></script>
-<script src="js/main.js?v=20261221g"></script>
-<script src="js/music.js?v=20261221g"></script>
-<script src="js/story.js?v=20261221g"></script>
+<script src="js/page.js?v=20261221m"></script>
+<script src="js/main.js?v=20261221m"></script>
+<script src="js/music.js?v=20261221m"></script>
+<script src="js/story.js?v=20261221m"></script>
 
 </body>
 </html>
