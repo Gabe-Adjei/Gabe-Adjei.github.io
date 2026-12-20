@@ -1429,3 +1429,7 @@ body:has(#nav) .resume-fab { display: none; }
 
 /* short helper sentences: normal sentence type, small and grey (not all-caps code font) */
 .note, .rot-copy p.note { font-family: var(--body); font-size: 13.5px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+
+/* project card corner: room for status + Demo + Code on one line; when the demo is down, "Demo offline" says it, so the badge steps aside */
+.shot .shot-meta { max-width: calc(100% - 96px); gap: 4px 10px; }
+.shot .shot-meta:has(.demo-off) .status { display: none; }
