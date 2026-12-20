@@ -1433,3 +1433,8 @@ body:has(#nav) .resume-fab { display: none; }
 /* project card corner: room for status + Demo + Code on one line; when the demo is down, "Demo offline" says it, so the badge steps aside */
 .shot .shot-meta { max-width: calc(100% - 96px); gap: 4px 10px; }
 .shot .shot-meta:has(.demo-off) .status { display: none; }
+
+/* project cards: "Read the story →" sits on the bottom edge of every card, lined up across the row */
+.drops[data-slider] .drop { display: flex; flex-direction: column; gap: 16px; }
+.drops[data-slider] .drop-row { display: contents; }
+.drops[data-slider] .drop .read { order: 9; margin-top: auto; align-self: flex-start; }
