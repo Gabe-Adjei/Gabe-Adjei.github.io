@@ -48,9 +48,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const btn = document.getElementById("pack-btn");
   const picks = [...document.querySelectorAll(".pick")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen = false;
-  try { seen = sessionStorage.getItem("pack-opened") === "1"; } catch (e) {}
+  // Seen in this tab, or back within 3 hours of the last visit (checked early in <head>): no intro.
+  // The clock restarts on every visit and when the tab is left, so it counts from when they were last here.
+  const seen = root.classList.contains("pack-seen");
   if (seen) { screen.classList.add("done"); screen.hidden = true; } else { root.classList.add("pack-lock"); }
+  const stamp = () => { try { if (screen.classList.contains("done")) localStorage.setItem("pack-seen-at", String(Date.now())); } catch (e) {} };
+  stamp(); addEventListener("pagehide", stamp);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stamp(); });
 
   const layout = () => {
     const vw = Math.min(window.innerWidth, 1200), n = picks.length;
@@ -95,6 +99,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     else window.scrollTo(0, 0);
     screen.classList.add("done");
     try { sessionStorage.setItem("pack-opened", "1"); } catch (e) {}
+    stamp();
     setTimeout(() => { if (screen.classList.contains("done")) screen.hidden = true; }, 550);
   };
 
@@ -128,6 +133,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelector(".logo").addEventListener("click", (e) => {
     e.preventDefault();
     screen.classList.remove("opening", "armed", "fanned");
+    root.classList.remove("pack-seen");
     screen.hidden = false;
     void screen.offsetWidth;
     screen.classList.remove("done");

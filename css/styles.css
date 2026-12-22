@@ -1514,3 +1514,6 @@ html { scrollbar-gutter: stable; }
 .story-morph-panel > .drop { position: absolute; left: 0; top: 0; margin: 0; }
 /* story pages use the same music pill as the home page (the SoundCloud strip only floats there when an iPhone still needs its first tap on it) */
 html.story-open.fab-away .music-mini { opacity: 1; transform: none; pointer-events: auto; }
+
+/* returning within 3 hours: no pack intro (set in <head>, before first paint) */
+html.pack-seen #pack { display: none; }
