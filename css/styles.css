@@ -828,6 +828,14 @@ html.pack-lock, html.pack-lock body { overflow: hidden; }
 .pack .pack-top::after { opacity: 0; transition: opacity .3s ease; }
 .armed .pack .pack-top::after { opacity: 1; transition-delay: .35s; }
 
+/* touch screens: swipe a finger across the pack to tear the top off. --tear goes 0 -> 1 with the finger,
+   --dir is 1 for a swipe to the right and -1 to the left. Letting go early snaps the top back. */
+.pack { touch-action: none; }
+.pack-screen.tearing .pack .pack-top {
+  transition: none;
+  transform: translate(calc(var(--dir, 1) * var(--tear, 0) * 30%), calc(var(--tear, 0) * -60%)) rotate(calc(var(--dir, 1) * var(--tear, 0) * 16deg));
+}
+
 /* returning within 3 hours: no pack intro (set in <head>, before first paint) */
 html.pack-seen #pack { display: none; }
 

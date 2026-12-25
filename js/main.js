@@ -112,7 +112,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
   if (matchMedia("(hover: none)").matches) {
     document.getElementById("hint-rest").textContent = "Tap my name";
-    document.getElementById("hint-armed").textContent = "Tap to tear open";
+    document.getElementById("hint-armed").textContent = "Swipe to tear open";
   }
   const arm = () => screen.classList.add("armed");
   const disarm = () => { if (!screen.classList.contains("opening")) screen.classList.remove("armed"); };
@@ -120,26 +120,63 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") disarm(); });
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) arm(); });
   btn.addEventListener("blur", disarm);
-  btn.addEventListener("click", (e) => {
-    if (!screen.classList.contains("armed")) { arm(); return; }
+  const open = (byKeyboard) => {
     if (screen.classList.contains("opening")) return;
-    screen.classList.add("opening");
-    // Move focus to the first card only for keyboard users (Enter/Space gives a click with detail 0).
-    // On a click or tap, Safari would otherwise show that card lifted with a focus ring.
-    const byKeyboard = e.detail === 0;
+    screen.classList.add("armed", "opening");
+    screen.classList.remove("tearing");   // the top carries on from where the finger left it
     setTimeout(() => {
       screen.classList.add("fanned");
       if (byKeyboard) picks[0].focus({ preventScroll: true });
       else if (document.activeElement === btn) btn.blur();
     }, reduce ? 0 : 900);
+  };
+  // Click or tap: the first one wraps the name in the pack, the next one tears it open.
+  // Move focus to the first card only for keyboard users (Enter/Space gives a click with detail 0);
+  // on a click or tap, Safari would otherwise show that card lifted with a focus ring.
+  let swiped = false;   // a finished swipe can still fire a click afterwards: ignore that one
+  btn.addEventListener("click", (e) => {
+    if (swiped) { swiped = false; return; }
+    if (!screen.classList.contains("armed")) { arm(); return; }
+    open(e.detail === 0);
   });
+
+  // Touch: slide a finger sideways across the pack to tear it open (works before or after the first tap).
+  // The top follows the finger; past halfway it rips off, otherwise it snaps back.
+  let drag = null;
+  btn.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || screen.classList.contains("opening")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, w: btn.offsetWidth, tear: 0, on: false };
+  });
+  btn.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)) return;   // not a sideways swipe (yet)
+      drag.on = true;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      arm(); screen.classList.add("tearing");
+    }
+    drag.tear = Math.min(1, Math.abs(dx) / (drag.w * 0.7));
+    screen.style.setProperty("--tear", drag.tear.toFixed(3));
+    screen.style.setProperty("--dir", dx < 0 ? "-1" : "1");
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { on, tear } = drag; drag = null;
+    if (!on) return;   // just a tap: the click handler takes it
+    swiped = true; setTimeout(() => { swiped = false; }, 400);
+    if (e.type === "pointerup" && tear >= 0.5) open(false);
+    else { screen.classList.remove("tearing"); screen.style.removeProperty("--tear"); }
+  };
+  btn.addEventListener("pointerup", endDrag);
+  btn.addEventListener("pointercancel", endDrag);
   picks.forEach((el) => el.addEventListener("click", () => finish(el.dataset.target)));
   document.getElementById("pack-skip").addEventListener("click", () => finish("#top"));
 
   // Clicking the name in the top left brings the pack back
   document.querySelector(".logo").addEventListener("click", (e) => {
     e.preventDefault();
-    screen.classList.remove("opening", "armed", "fanned");
+    screen.classList.remove("opening", "armed", "fanned", "tearing");
     root.classList.remove("pack-seen");
     screen.hidden = false;
     void screen.offsetWidth;
