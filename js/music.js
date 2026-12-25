@@ -1,7 +1,9 @@
-// Music: Heavy On My Heart (SoundCloud) first, then Tell Him (YouTube), on repeat while you scroll.
-// The current song's player sits in the "On rotation" section; a floating button and the
-// "Open with sound" button on the intro control it from anywhere on the page.
-// Nothing from SoundCloud or YouTube loads until the page has settled or someone asks for music.
+// Music: plays the songs listed in data-tracks on #rot-load (index.html, Off the court > Music tab),
+// on repeat while you scroll. SoundCloud and YouTube are supported; today it's one SoundCloud track.
+// The player sits on the turntable in the Music tab; the floating music pill controls it from anywhere.
+// Browsers only allow sound after a tap/click, so the first tap on the page (e.g. opening the pack) starts it.
+// Safari (iPhone and Mac) only starts SoundCloud from a tap on SoundCloud's own ▶, so there the intro shows
+// the SoundCloud strip with a "Tap ▶ for music" hint.
 (() => {
   const box = document.getElementById("rotation");
   const stage = document.getElementById("rot-stage");

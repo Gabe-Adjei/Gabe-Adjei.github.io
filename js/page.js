@@ -1,4 +1,6 @@
-// Shared by every page: back-to-top link and the light / dark switch.
+// Shared by every page (home and projects/*.html):
+//   Back-to-top link · Light/dark switch · Live-demo checks · Resume viewer · Corner buttons tuck away
+//   · Scrolling top menu edge fades
 
 // Back to top: the footer link scrolls up smoothly and keeps the address clean.
 document.querySelectorAll(".totop-link").forEach(a => a.addEventListener("click", e => {
@@ -54,7 +56,7 @@ document.querySelectorAll(".totop-link").forEach(a => a.addEventListener("click"
     if (await check(url)) return;
     links.filter(a => a.dataset.live === url).forEach(a => {
       const off = document.createElement("span");
-      off.className = "demo-off" + (a.classList.contains("btn-link") ? " btn-link" : "");
+      off.className = "demo-off";
       off.textContent = "Demo offline";
       off.title = "The live demo is down right now";
       a.replaceWith(off);

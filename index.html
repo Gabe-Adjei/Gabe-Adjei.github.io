@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261222f">
+<link rel="stylesheet" href="css/styles.css?v=20261224a">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -35,6 +35,7 @@
 
 </head>
 <body>
+<!-- ============ Pack intro: shown on a first visit (js/main.js · styles section 06) ============ -->
 <div class="pack-screen" id="pack" role="dialog" aria-label="Open the pack">
   <span class="ball" id="ball" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="47" fill="#e2711d" stroke="#151514" stroke-width="3"/><path d="M50 3v94M3 50h94M19 14c22 22 22 50 0 72M81 14c-22 22-22 50 0 72" fill="none" stroke="#151514" stroke-width="3" stroke-linecap="round"/></svg></span>
   <button class="pack" id="pack-btn" type="button" aria-label="Gabe Adjei. Open the pack">
@@ -62,6 +63,7 @@
   <button class="pack-skip mono" id="pack-skip" type="button">Skip</button>
 </div>
 
+<!-- ============ Header and menu (styles section 03) ============ -->
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#top" title="Open the pack again">Gabe Adjei</a>
@@ -144,6 +146,7 @@
     </div>
   </div>
 
+  <!-- ============ About (styles section 07) ============ -->
   <section id="about">
     <div class="wrap about">
       <div class="about-copy">
@@ -172,6 +175,7 @@
     </div>
   </section>
 
+  <!-- ============ Projects: one <article class="drop"> per project, newest first. Each links to projects/<name>.html (styles section 08) ============ -->
   <section id="projects">
     <div class="wrap">
       <div class="head">
@@ -232,7 +236,8 @@
     </div>
   </section>
 
-  <!-- The set: one card per chapter. Card photos go in images/card-1.jpg ... card-6.jpg (portrait, about 5:7). -->
+  <!-- ============ Career (styles sections 05 and 09) ============
+       The set: one card per chapter. Card photos go in images/card-1.jpg ... card-6.jpg (portrait, about 5:7). -->
   <section id="set">
     <div class="wrap">
       <div class="head">
@@ -467,6 +472,7 @@
     </div>
   </section>
 
+  <!-- ============ Off the court: Photos | Music tabs. Photos are <figure class="dcard"> in images/life/ (styles section 10) ============ -->
   <section id="life">
     <div class="wrap">
       <div class="head">
@@ -571,6 +577,7 @@
     </div>
   </section>
 
+  <!-- ============ Contact (styles section 11) ============ -->
   <section id="draw" class="draw">
     <div class="wrap">
       <span class="setline"><b>FA</b>Free agent</span>
@@ -605,6 +612,7 @@
   <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">→</button>
 </div>
 
+<!-- ============ Footer and scripts ============ -->
 <footer>
   <div class="wrap mono">
     <span>© <span id="year">2026</span> Gabe Adjei</span>
@@ -614,10 +622,10 @@
 </footer>
 
 
-<script src="js/page.js?v=20261222e"></script>
-<script src="js/main.js?v=20261222f"></script>
-<script src="js/music.js?v=20261222e"></script>
-<script src="js/story.js?v=20261222e"></script>
+<script src="js/page.js?v=20261224a"></script>
+<script src="js/main.js?v=20261224a"></script>
+<script src="js/music.js?v=20261224a"></script>
+<script src="js/story.js?v=20261224a"></script>
 
 </body>
 </html>

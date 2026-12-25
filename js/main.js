@@ -1,18 +1,25 @@
+// Home page behaviour (index.html only). Each part below is self-contained.
+//   Footer year · Copy email · Card flips · Card tilt · Pack intro · Menu highlight (scroll spy)
+//   Photo deck · Sideways sliders · Touch-screen wording · Off the court tabs (Photos | Music)
+// Shared by every page: js/page.js. Music: js/music.js. Project stories over the home page: js/story.js.
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Copy email
-const btn = document.getElementById("copy-email");
-const email = document.getElementById("email");
-btn.addEventListener("click", () => {
-  const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy email"), 1600); };
-  const fallback = () => {
-    const r = document.createRange(); r.selectNodeContents(email);
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    btn.textContent = "Selected, press ⌘C";
-    setTimeout(() => (btn.textContent = "Copy email"), 2200);
-  };
-  try { navigator.clipboard.writeText(email.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
-});
+(() => {
+  const btn = document.getElementById("copy-email");
+  const email = document.getElementById("email");
+  btn.addEventListener("click", () => {
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy email"), 1600); };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(email);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected, press ⌘C";
+      setTimeout(() => (btn.textContent = "Copy email"), 2200);
+    };
+    try { navigator.clipboard.writeText(email.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
 
 // Flip cards
 document.querySelectorAll(".flip").forEach((card) => {
@@ -22,7 +29,7 @@ document.querySelectorAll(".flip").forEach((card) => {
   });
 });
 
-// Rookie card: gentle tilt and shine that follow the pointer
+// Card tilt (hero card and career cards, .tilt): gentle tilt and shine that follow the pointer
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelectorAll(".tilt").forEach((card) => {
     const inner = card.querySelector(".flip-inner");
