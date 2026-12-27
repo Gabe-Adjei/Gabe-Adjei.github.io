@@ -60,7 +60,8 @@ the page sends it one quiet request on load so it's awake by the time someone cl
 
 **Add a photo to Off the court.** Save `images/life/<name>.jpg` (full size) and a small `<name>-s.jpg` (about
 800px wide), then copy one `<figure class="dcard">` in `index.html` and change `data-place`, `data-note`, `alt`
-and the two file names. `data-tags` picks which filter chips it shows under.
+and the two file names. `data-tags` picks which filter chips it shows under. Copying any photo's line works: photos
+further down the pile use `data-src` instead of `src` so they only download when they get near the top.
 
 **Change the song.** Edit `data-tracks` on the `#rot-load` button in `index.html` (Off the court > Music).
 It's a list, so several songs play in order: `{"src":"soundcloud","url":"…","title":"…"}` or

@@ -40,7 +40,13 @@
   const prefetchAll = () => document.querySelectorAll(".drop a.story-link").forEach((a) => {
     const u = new URL(a.href, location.href); if (isStory(u)) get(u.pathname).catch(() => {});
   });
-  (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(prefetchAll);
+  // ...once the Projects section is about a screen away, so visitors who never scroll that far don't download them
+  const later = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(prefetchAll);
+  const projects = document.getElementById("projects");
+  if (projects && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); later(); } }, { rootMargin: "100% 0px" });
+    io.observe(projects);
+  } else later();
   document.addEventListener("pointerover", (e) => {
     const a = e.target.closest?.(".drop a.story-link, .drop"); const l = a && (a.matches("a") ? a : a.querySelector("a.story-link"));
     if (l) { const u = new URL(l.href, location.href); if (isStory(u)) get(u.pathname).catch(() => {}); }

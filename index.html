@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261227a">
+<link rel="stylesheet" href="css/styles.css?v=20261227b">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -268,7 +268,7 @@
                   <span class="serial r-rare" aria-label="Card 01 of 5, numbered 01/25"><small>No. 01</small>01/25</span>
                   <span class="sc-strip mono"><span>No. 01 · Kid</span><span>Columbus, Ohio</span></span>
                   <span class="sc-sig" aria-hidden="true">
-                    <img src="images/signature-kid.png" alt="" onerror="this.remove()">
+                    <img src="images/signature-kid.png" alt="" onerror="this.remove()" loading="lazy">
                     <small>Certified autograph</small>
                     <span class="holo">GA<br>AUTH</span>
                   </span>
@@ -301,7 +301,7 @@
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
                   <span class="team-badge" aria-hidden="true">DFG</span>
                   <span class="serial r-common" aria-label="Card 02 of 5, numbered 024/199"><small>No. 02</small>024/199</span>
-                  <span class="auto" aria-hidden="true" style="--dx:-.1em;--dy:.02em;--sr:-3deg;--ss:1.02"><img src="images/signature-rookie.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span><span class="rc-shield" aria-hidden="true">RC</span>
+                  <span class="auto" aria-hidden="true" style="--dx:-.1em;--dy:.02em;--sr:-3deg;--ss:1.02"><img src="images/signature-rookie.png" alt="Gabe Adjei signature" onerror="this.remove()" loading="lazy"><b>Gabe Adjei</b></span><span class="rc-shield" aria-hidden="true">RC</span>
                   <span class="side" style="--len:6"><b>ROOKIE</b></span>
                   <span class="nameplate">
                     <span class="chap">First hackathon</span>
@@ -334,13 +334,13 @@
                   <span class="gnum" aria-hidden="true">'25</span>
                   <img src="images/card-3.jpg" alt="" loading="lazy" onerror="this.remove()">
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
-                  <span class="auto" aria-hidden="true" style="--dx:.1em;--dy:-.2em;--sr:-15deg;--ss:.92"><img src="images/signature-relic.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="auto" aria-hidden="true" style="--dx:.1em;--dy:-.2em;--sr:-15deg;--ss:.92"><img src="images/signature-relic.png" alt="Gabe Adjei signature" onerror="this.remove()" loading="lazy"><b>Gabe Adjei</b></span>
                   <span class="team-badge" aria-hidden="true">JPMC</span>
                   
                   <span class="side" style="--len:9"><b>CALLED UP</b></span>
                   <span class="serial r-rare" aria-label="Card 03 of 5, numbered 25/25"><small>No. 03</small>25/25</span>
                   <span class="nameplate">
-                    <span class="patch" aria-label="Quarter-zip relic swatch"><img src="images/patch-3.jpg" alt=""><small>Quarter-zip relic</small></span>
+                    <span class="patch" aria-label="Quarter-zip relic swatch"><img src="images/patch-3.jpg" alt="" loading="lazy"><small>Quarter-zip relic</small></span>
                     <span class="chap">First internship</span>
                     <span class="pname"><i>Gabe</i>Adjei</span>
                     <span class="np-row"><span class="mono">JPMorgan Chase</span><span class="pos">SWE</span></span>
@@ -372,7 +372,7 @@
                   <span class="gnum" aria-hidden="true">'26</span>
                   <img src="images/card-4.jpg" alt="" loading="lazy" onerror="this.remove()">
                   <span class="brand" aria-hidden="true">GA<small>26–27</small></span>
-                  <span class="auto" aria-hidden="true" style="--dx:.3em;--dy:-.7em;--sr:-7deg;--ss:1.2"><img src="images/signature-return.png" alt="Gabe Adjei signature" onerror="this.remove()"><b>Gabe Adjei</b></span>
+                  <span class="auto" aria-hidden="true" style="--dx:.3em;--dy:-.7em;--sr:-7deg;--ss:1.2"><img src="images/signature-return.png" alt="Gabe Adjei signature" onerror="this.remove()" loading="lazy"><b>Gabe Adjei</b></span>
                   <span class="team-badge" aria-hidden="true">JPMC</span>
                   
                   <span class="side" style="--len:11"><b>RUN IT BACK</b></span>
@@ -488,45 +488,45 @@
       <div class="life-panels">
       <div class="deck-wrap tab-panel" id="tp-photos" role="tabpanel" aria-labelledby="tab-photos">
         <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="photo deck" aria-label="Photo deck. Use the left and right arrow keys to flip through.">
-          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lombard St with the crew" style="--ar:1.4990;--rot:-3deg;--p:0"><img src="images/life/crew-s.jpg" data-full="images/life/crew.jpg" alt="San Francisco: Lombard St with the crew" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Golden Gate at sunset" style="--ar:1.3333;--rot:2.5deg;--p:1"><img src="images/life/goldengate-s.jpg" data-full="images/life/goldengate.jpg" alt="San Francisco: Golden Gate at sunset" draggable="false"></figure>
-          <figure class="dcard" data-tags="" data-place="Houston" data-note="Rockets game night" style="--ar:1.4990;--rot:-1.5deg;--p:2"><img src="images/life/rockets-s.jpg" data-full="images/life/rockets.jpg" alt="Houston: Rockets game night" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="The Bay from Russian Hill" style="--ar:1.4990;--rot:3.5deg;--p:3"><img src="images/life/bay-s.jpg" data-full="images/life/bay.jpg" alt="San Francisco: The Bay from Russian Hill" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach" style="--ar:0.6671;--rot:-2.5deg;--p:4"><img src="images/life/northbeach-s.jpg" data-full="images/life/northbeach.jpg" alt="San Francisco: North Beach" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="AfroTech" data-note="Ten years of AfroTech with the crew" style="--ar:0.8039;--rot:1.5deg;--p:5"><img src="images/life/afrotech-s.jpg" data-full="images/life/afrotech.jpg" alt="AfroTech: Ten years of AfroTech with the crew" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Museum of Illusions" style="--ar:0.7500;--rot:-3.5deg;--p:6"><img src="images/life/illusions-s.jpg" data-full="images/life/illusions.jpg" alt="Washington DC: Museum of Illusions" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="California" data-note="Palms and blossoms" style="--ar:1.4990;--rot:2deg;--p:7"><img src="images/life/palms-s.jpg" data-full="images/life/palms.jpg" alt="California: Palms and blossoms" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Lombard St" style="--ar:0.6671;--rot:-1deg;--p:8"><img src="images/life/lombard-s.jpg" data-full="images/life/lombard.jpg" alt="San Francisco: Lombard St" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Mirror check with the crew" style="--ar:0.7500;--rot:3deg;--p:9"><img src="images/life/mirror-s.jpg" data-full="images/life/mirror.jpg" alt="Along the way: Mirror check with the crew" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Chinatown" style="--ar:0.6671;--rot:-3deg;--p:10"><img src="images/life/chinatown-s.jpg" data-full="images/life/chinatown.jpg" alt="San Francisco: Chinatown" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lunch stop with the crew" style="--ar:0.7500;--rot:2.5deg;--p:11"><img src="images/life/lunchcrew-s.jpg" data-full="images/life/lunchcrew.jpg" alt="San Francisco: Lunch stop with the crew" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Palace of Fine Arts" style="--ar:1.4990;--rot:-1.5deg;--p:12"><img src="images/life/palace-s.jpg" data-full="images/life/palace.jpg" alt="San Francisco: Palace of Fine Arts" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Lights in the trees" style="--ar:0.7500;--rot:3.5deg;--p:13"><img src="images/life/dclights-s.jpg" data-full="images/life/dclights.jpg" alt="Washington DC: Lights in the trees" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach mural" style="--ar:1.4990;--rot:-2.5deg;--p:14"><img src="images/life/mural-s.jpg" data-full="images/life/mural.jpg" alt="San Francisco: North Beach mural" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Ice cream stop" style="--ar:1.4990;--rot:1.5deg;--p:15"><img src="images/life/icecream-s.jpg" data-full="images/life/icecream.jpg" alt="San Francisco: Ice cream stop" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Bass guitars" style="--ar:0.6671;--rot:-3.5deg;--p:16"><img src="images/life/bass-s.jpg" data-full="images/life/bass.jpg" alt="San Francisco: Bass guitars" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Mural after dark" style="--ar:0.7500;--rot:2deg;--p:17"><img src="images/life/dcmural-s.jpg" data-full="images/life/dcmural.jpg" alt="Washington DC: Mural after dark" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="After dark" data-note="Rainy night with friends" style="--ar:1.3333;--rot:-1deg;--p:18"><img src="images/life/rainynight-s.jpg" data-full="images/life/rainynight.jpg" alt="After dark: Rainy night with friends" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Walking North Beach" style="--ar:1.4990;--rot:3deg;--p:19"><img src="images/life/walk-s.jpg" data-full="images/life/walk.jpg" alt="San Francisco: Walking North Beach" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Downtown after dark" style="--ar:1.4990;--rot:-3deg;--p:20"><img src="images/life/night-s.jpg" data-full="images/life/night.jpg" alt="San Francisco: Downtown after dark" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="Game night" data-note="In the stands" style="--ar:0.5618;--rot:2.5deg;--p:21"><img src="images/life/stands-s.jpg" data-full="images/life/stands.jpg" alt="Game night: In the stands" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="333 Market" style="--ar:1.4990;--rot:-1.5deg;--p:22"><img src="images/life/heart-s.jpg" data-full="images/life/heart.jpg" alt="San Francisco: 333 Market" draggable="false"></figure>
-          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Salesforce Transit Center" style="--ar:1.4990;--rot:3.5deg;--p:23"><img src="images/life/transit-s.jpg" data-full="images/life/transit.jpg" alt="San Francisco: Salesforce Transit Center" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Ran into Kendrick Perkins" style="--ar:0.7500;--rot:-2.5deg;--p:24"><img src="images/life/camera-s.jpg" data-full="images/life/camera.jpg" alt="Gabe with Kendrick Perkins" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="ABP/AHL Fellows" style="--ar:1.4990;--rot:1.5deg;--p:25"><img src="images/life/fellows-s.jpg" data-full="images/life/fellows.jpg" alt="JPMorgan Chase: ABP/AHL Fellows" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Late walk" style="--ar:0.7500;--rot:-3.5deg;--p:26"><img src="images/life/dcwalk-s.jpg" data-full="images/life/dcwalk.jpg" alt="Washington DC: Late walk" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="The whole cohort" style="--ar:1.5800;--rot:2deg;--p:27"><img src="images/life/cohort-s.jpg" data-full="images/life/cohort.jpg" alt="JPMorgan Chase: The whole cohort" draggable="false"></figure>
-          <figure class="dcard" data-tags="ny people" data-place="Brooklyn" data-note="Lunch with friends" style="--ar:1.4990;--rot:-1deg;--p:28"><img src="images/life/bklunch-s.jpg" data-full="images/life/bklunch.jpg" alt="Brooklyn: Lunch with friends" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="With Shams Charania" style="--ar:0.7500;--rot:3deg;--p:29"><img src="images/life/goodpeople-s.jpg" data-full="images/life/goodpeople.jpg" alt="Gabe with NBA reporter Shams Charania" draggable="false"></figure>
-          <figure class="dcard" data-tags="ny" data-place="Brooklyn" data-note="Downtown" style="--ar:1.4990;--rot:-3deg;--p:30"><img src="images/life/brooklyn-s.jpg" data-full="images/life/brooklyn.jpg" alt="Brooklyn: Downtown" draggable="false"></figure>
-          <figure class="dcard" data-tags="ny" data-place="New York" data-note="Manhattan at night" style="--ar:1.4990;--rot:2.5deg;--p:31"><img src="images/life/skyline-s.jpg" data-full="images/life/skyline.jpg" alt="New York: Manhattan at night" draggable="false"></figure>
-          <figure class="dcard" data-tags="" data-place="In the air" data-note="Above the clouds at sunset" style="--ar:0.7500;--rot:-2deg;--p:32"><img src="images/life/wing-s.jpg" data-full="images/life/wing.jpg" alt="In the air: a plane wing above the clouds at sunset" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="Climbing gym" data-note="Climbing with my internship team" style="--ar:0.7500;--rot:2deg;--p:33"><img src="images/life/climb-s.jpg" data-full="images/life/climb.jpg" alt="Climbing gym: climbing with my internship team" draggable="false"></figure>
-          <figure class="dcard" data-tags="" data-place="Cincinnati" data-note="Bengals game at Paycor Stadium" style="--ar:0.5627;--rot:-2.5deg;--p:34"><img src="images/life/bengals-s.jpg" data-full="images/life/bengals.jpg" alt="Cincinnati: Bengals game at Paycor Stadium" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="" data-note="" style="--ar:1.1283;--rot:2deg;--p:35"><img src="images/life/formal-s.jpg" data-full="images/life/formal.jpg" alt="Group photo with friends, dressed up for a formal night" draggable="false"></figure>
-          <figure class="dcard" data-tags="people" data-place="" data-note="" style="--ar:0.7500;--rot:-2.5deg;--p:36"><img src="images/life/grocery-s.jpg" data-full="images/life/grocery.jpg" alt="Two friends in a grocery store aisle with a blue bottle of water" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="The Metro" style="--ar:0.7500;--rot:2.5deg;--p:37"><img src="images/life/metro-s.jpg" data-full="images/life/metro.jpg" alt="Washington DC: the Metro station's waffle ceiling" draggable="false"></figure>
-          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Fourth of July, the 250th" style="--ar:0.7500;--rot:-2deg;--p:38"><img src="images/life/july4-s.jpg" data-full="images/life/july4.jpg" alt="Washington DC: Fourth of July crowd with the Washington Monument lit up 250" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lombard St with the crew" style="--ar:1.4990;--rot:-3deg;--p:0"><img src="images/life/crew-s.jpg" data-full="images/life/crew.jpg" alt="San Francisco: Lombard St with the crew" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Golden Gate at sunset" style="--ar:1.3333;--rot:2.5deg;--p:1"><img src="images/life/goldengate-s.jpg" data-full="images/life/goldengate.jpg" alt="San Francisco: Golden Gate at sunset" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="" data-place="Houston" data-note="Rockets game night" style="--ar:1.4990;--rot:-1.5deg;--p:2"><img src="images/life/rockets-s.jpg" data-full="images/life/rockets.jpg" alt="Houston: Rockets game night" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="The Bay from Russian Hill" style="--ar:1.4990;--rot:3.5deg;--p:3"><img src="images/life/bay-s.jpg" data-full="images/life/bay.jpg" alt="San Francisco: The Bay from Russian Hill" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach" style="--ar:0.6671;--rot:-2.5deg;--p:4"><img src="images/life/northbeach-s.jpg" data-full="images/life/northbeach.jpg" alt="San Francisco: North Beach" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="AfroTech" data-note="Ten years of AfroTech with the crew" style="--ar:0.8039;--rot:1.5deg;--p:5"><img src="images/life/afrotech-s.jpg" data-full="images/life/afrotech.jpg" alt="AfroTech: Ten years of AfroTech with the crew" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Museum of Illusions" style="--ar:0.7500;--rot:-3.5deg;--p:6"><img data-src="images/life/illusions-s.jpg" data-full="images/life/illusions.jpg" alt="Washington DC: Museum of Illusions" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="California" data-note="Palms and blossoms" style="--ar:1.4990;--rot:2deg;--p:7"><img data-src="images/life/palms-s.jpg" data-full="images/life/palms.jpg" alt="California: Palms and blossoms" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Lombard St" style="--ar:0.6671;--rot:-1deg;--p:8"><img data-src="images/life/lombard-s.jpg" data-full="images/life/lombard.jpg" alt="San Francisco: Lombard St" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Mirror check with the crew" style="--ar:0.7500;--rot:3deg;--p:9"><img data-src="images/life/mirror-s.jpg" data-full="images/life/mirror.jpg" alt="Along the way: Mirror check with the crew" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Chinatown" style="--ar:0.6671;--rot:-3deg;--p:10"><img data-src="images/life/chinatown-s.jpg" data-full="images/life/chinatown.jpg" alt="San Francisco: Chinatown" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Lunch stop with the crew" style="--ar:0.7500;--rot:2.5deg;--p:11"><img data-src="images/life/lunchcrew-s.jpg" data-full="images/life/lunchcrew.jpg" alt="San Francisco: Lunch stop with the crew" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Palace of Fine Arts" style="--ar:1.4990;--rot:-1.5deg;--p:12"><img data-src="images/life/palace-s.jpg" data-full="images/life/palace.jpg" alt="San Francisco: Palace of Fine Arts" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Lights in the trees" style="--ar:0.7500;--rot:3.5deg;--p:13"><img data-src="images/life/dclights-s.jpg" data-full="images/life/dclights.jpg" alt="Washington DC: Lights in the trees" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="North Beach mural" style="--ar:1.4990;--rot:-2.5deg;--p:14"><img data-src="images/life/mural-s.jpg" data-full="images/life/mural.jpg" alt="San Francisco: North Beach mural" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Ice cream stop" style="--ar:1.4990;--rot:1.5deg;--p:15"><img data-src="images/life/icecream-s.jpg" data-full="images/life/icecream.jpg" alt="San Francisco: Ice cream stop" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Bass guitars" style="--ar:0.6671;--rot:-3.5deg;--p:16"><img data-src="images/life/bass-s.jpg" data-full="images/life/bass.jpg" alt="San Francisco: Bass guitars" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Mural after dark" style="--ar:0.7500;--rot:2deg;--p:17"><img data-src="images/life/dcmural-s.jpg" data-full="images/life/dcmural.jpg" alt="Washington DC: Mural after dark" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="After dark" data-note="Rainy night with friends" style="--ar:1.3333;--rot:-1deg;--p:18"><img data-src="images/life/rainynight-s.jpg" data-full="images/life/rainynight.jpg" alt="After dark: Rainy night with friends" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf people" data-place="San Francisco" data-note="Walking North Beach" style="--ar:1.4990;--rot:3deg;--p:19"><img data-src="images/life/walk-s.jpg" data-full="images/life/walk.jpg" alt="San Francisco: Walking North Beach" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Downtown after dark" style="--ar:1.4990;--rot:-3deg;--p:20"><img data-src="images/life/night-s.jpg" data-full="images/life/night.jpg" alt="San Francisco: Downtown after dark" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Game night" data-note="In the stands" style="--ar:0.5618;--rot:2.5deg;--p:21"><img data-src="images/life/stands-s.jpg" data-full="images/life/stands.jpg" alt="Game night: In the stands" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="333 Market" style="--ar:1.4990;--rot:-1.5deg;--p:22"><img data-src="images/life/heart-s.jpg" data-full="images/life/heart.jpg" alt="San Francisco: 333 Market" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="sf" data-place="San Francisco" data-note="Salesforce Transit Center" style="--ar:1.4990;--rot:3.5deg;--p:23"><img data-src="images/life/transit-s.jpg" data-full="images/life/transit.jpg" alt="San Francisco: Salesforce Transit Center" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="Ran into Kendrick Perkins" style="--ar:0.7500;--rot:-2.5deg;--p:24"><img data-src="images/life/camera-s.jpg" data-full="images/life/camera.jpg" alt="Gabe with Kendrick Perkins" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="ABP/AHL Fellows" style="--ar:1.4990;--rot:1.5deg;--p:25"><img data-src="images/life/fellows-s.jpg" data-full="images/life/fellows.jpg" alt="JPMorgan Chase: ABP/AHL Fellows" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Late walk" style="--ar:0.7500;--rot:-3.5deg;--p:26"><img data-src="images/life/dcwalk-s.jpg" data-full="images/life/dcwalk.jpg" alt="Washington DC: Late walk" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="JPMorgan Chase" data-note="The whole cohort" style="--ar:1.5800;--rot:2deg;--p:27"><img data-src="images/life/cohort-s.jpg" data-full="images/life/cohort.jpg" alt="JPMorgan Chase: The whole cohort" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny people" data-place="Brooklyn" data-note="Lunch with friends" style="--ar:1.4990;--rot:-1deg;--p:28"><img data-src="images/life/bklunch-s.jpg" data-full="images/life/bklunch.jpg" alt="Brooklyn: Lunch with friends" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Along the way" data-note="With Shams Charania" style="--ar:0.7500;--rot:3deg;--p:29"><img data-src="images/life/goodpeople-s.jpg" data-full="images/life/goodpeople.jpg" alt="Gabe with NBA reporter Shams Charania" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny" data-place="Brooklyn" data-note="Downtown" style="--ar:1.4990;--rot:-3deg;--p:30"><img data-src="images/life/brooklyn-s.jpg" data-full="images/life/brooklyn.jpg" alt="Brooklyn: Downtown" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="ny" data-place="New York" data-note="Manhattan at night" style="--ar:1.4990;--rot:2.5deg;--p:31"><img data-src="images/life/skyline-s.jpg" data-full="images/life/skyline.jpg" alt="New York: Manhattan at night" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="" data-place="In the air" data-note="Above the clouds at sunset" style="--ar:0.7500;--rot:-2deg;--p:32"><img data-src="images/life/wing-s.jpg" data-full="images/life/wing.jpg" alt="In the air: a plane wing above the clouds at sunset" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="Climbing gym" data-note="Climbing with my internship team" style="--ar:0.7500;--rot:2deg;--p:33"><img data-src="images/life/climb-s.jpg" data-full="images/life/climb.jpg" alt="Climbing gym: climbing with my internship team" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="" data-place="Cincinnati" data-note="Bengals game at Paycor Stadium" style="--ar:0.5627;--rot:-2.5deg;--p:34"><img data-src="images/life/bengals-s.jpg" data-full="images/life/bengals.jpg" alt="Cincinnati: Bengals game at Paycor Stadium" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="" data-note="" style="--ar:1.1283;--rot:2deg;--p:35"><img data-src="images/life/formal-s.jpg" data-full="images/life/formal.jpg" alt="Group photo with friends, dressed up for a formal night" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="people" data-place="" data-note="" style="--ar:0.7500;--rot:-2.5deg;--p:36"><img data-src="images/life/grocery-s.jpg" data-full="images/life/grocery.jpg" alt="Two friends in a grocery store aisle with a blue bottle of water" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="The Metro" style="--ar:0.7500;--rot:2.5deg;--p:37"><img data-src="images/life/metro-s.jpg" data-full="images/life/metro.jpg" alt="Washington DC: the Metro station's waffle ceiling" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="dcard" data-tags="dc" data-place="Washington DC" data-note="Fourth of July, the 250th" style="--ar:0.7500;--rot:-2deg;--p:38"><img data-src="images/life/july4-s.jpg" data-full="images/life/july4.jpg" alt="Washington DC: Fourth of July crowd with the Washington Monument lit up 250" loading="lazy" decoding="async" draggable="false"></figure>
         </div>
         <div class="deck-side">
           <span class="setline"><b>Insert</b>Camera roll</span>
@@ -622,10 +622,10 @@
 </footer>
 
 
-<script src="js/page.js?v=20261227a"></script>
-<script src="js/main.js?v=20261227a"></script>
-<script src="js/music.js?v=20261227a"></script>
-<script src="js/story.js?v=20261227a"></script>
+<script src="js/page.js?v=20261227b"></script>
+<script src="js/main.js?v=20261227b"></script>
+<script src="js/music.js?v=20261227b"></script>
+<script src="js/story.js?v=20261227b"></script>
 
 </body>
 </html>

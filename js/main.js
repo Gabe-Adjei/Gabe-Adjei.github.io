@@ -222,12 +222,26 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
   let list = all.slice(), order = all.slice(), busy = false;
 
+  // Loading: only the top 5 prints show, so a photo's small file loads when it gets within 6 of the top
+  // (photos further down the pile wait in data-src), and the top two switch to the sharp full-size file
+  // once the deck is near the screen, not while the visitor is still at the top of the page.
+  let near = !("IntersectionObserver" in window);
+  if (!near) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near = true; io.disconnect(); render(); } }, { rootMargin: "600px 0px" });
+    io.observe(deck);
+  }
+  const load = (c, p) => {
+    const im = c.querySelector("img");
+    if (p < 6 && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
+    if (p < 2 && near && im.dataset.full) { im.src = im.dataset.full; delete im.dataset.full; }
+  };
+
   const render = () => {
     order.forEach((c, p) => {
       c.style.setProperty("--p", p);
       c.style.opacity = p > 4 ? 0 : 1;
       c.style.pointerEvents = p === 0 ? "auto" : "none";
-      if (p < 2) { const im = c.querySelector("img"); if (im.dataset.full) { im.src = im.dataset.full; delete im.dataset.full; } }
+      load(c, p);
     });
     const top = order[0]; if (!top) return;
     nEl.textContent = String(list.indexOf(top) + 1).padStart(2, "0");
