@@ -66,7 +66,7 @@
     mini.classList.toggle("is-playing", playing);
     box.classList.toggle("is-playing", playing);
     btn.innerHTML = playing ? "❚❚&nbsp; Pause" : "&#9835; Press play";
-    if (packBtn) { const on = want || armed; packBtn.setAttribute("aria-pressed", String(on)); packBtn.textContent = on ? "Sound on ♪" : "Sound off"; packBtn.setAttribute("aria-label", on ? "Sound is on. Turn it off" : "Sound is off. Turn it on"); }
+    if (packBtn) { const on = want || armed; packBtn.setAttribute("aria-pressed", String(on)); packBtn.textContent = on ? "Sound on ♪" : "Sound off"; packBtn.setAttribute("aria-label", on ? "Sound on. Turn it off" : "Sound off. Turn it on"); }
   };
 
   const fail = () => {                      // nothing can play: hide the music quietly

@@ -46,6 +46,7 @@ img{max-width:100%}
   --accent: #ff3b1f;      /* infrared: rookie card, live status, one hover */
   --cobalt: #2a44ff;      /* colorway swatch only */
   --on-accent: #ffffff;
+  --accent-deep: #dc2f17; /* small white-on-red text (set tags): deep enough to stay readable in both themes */
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -144,7 +145,7 @@ section[id], #top { scroll-margin-top: 56px; }
 
 /* set line: card-style label (skewed badge + heavy type, like the nameplate's position tag) */
 .setline { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 13px; letter-spacing: .01em; line-height: 1; text-transform: uppercase; color: var(--ink); }
-.setline b { margin-left: 2px; background: var(--accent); color: var(--on-accent); padding: 3px 8px; transform: skewX(-9deg); font-weight: 900; font-stretch: 125%; font-size: 11.5px; letter-spacing: .03em; }
+.setline b { margin-left: 2px; background: var(--accent-deep); color: var(--on-accent); padding: 3px 8px; transform: skewX(-9deg); font-weight: 900; font-stretch: 125%; font-size: 11.5px; letter-spacing: .03em; }
 
 
 /* ============================================================================
