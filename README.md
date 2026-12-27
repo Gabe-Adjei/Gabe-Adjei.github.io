@@ -53,6 +53,10 @@ values and the dark-mode values under them.
 
 **Mark a live demo.** Give the link `data-live="<url>"` and the status badge `data-live-status="<url>"`.
 If the demo is down when someone visits, the link turns into "Demo offline" by itself (`js/page.js`).
+If its server sleeps when idle (TicketSafe's API on Render's free plan), also add `data-wake="<server url>"`:
+the page sends it one quiet request on load so it's awake by the time someone clicks. On top of that,
+`.github/workflows/keep-ticketsafe-awake.yml` pings TicketSafe every 10 minutes (GitHub pauses it after
+60 days with no commits; turn it back on under the repo's Actions tab).
 
 **Add a photo to Off the court.** Save `images/life/<name>.jpg` (full size) and a small `<name>-s.jpg` (about
 800px wide), then copy one `<figure class="dcard">` in `index.html` and change `data-place`, `data-note`, `alt`

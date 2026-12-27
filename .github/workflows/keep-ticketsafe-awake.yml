@@ -1,0 +1,22 @@
+# Keeps the TicketSafe demo API awake so portfolio visitors don't wait 20-50 s for it.
+# Render's free plan puts a server to sleep after 15 idle minutes; this pings it every 10.
+# GitHub runs scheduled jobs on a best-effort basis (sometimes a few minutes late), and the
+# site's own wake-up request (data-wake in js/page.js) covers any gap.
+# Note: GitHub pauses scheduled jobs after 60 days with no commits; re-enable under Actions if so.
+name: Keep TicketSafe awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the API
+        # Never fails the job: a down server shouldn't email a failure every 10 minutes.
+        run: curl -s -o /dev/null -w "health %{http_code} in %{time_total}s\n" -m 90 https://ticketsafe-api.onrender.com/health || true

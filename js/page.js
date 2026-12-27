@@ -1,5 +1,5 @@
 // Shared by every page (home and projects/*.html):
-//   Back-to-top link · Light/dark switch · Live-demo checks · Resume viewer · Corner buttons tuck away
+//   Back-to-top link · Light/dark switch · Live-demo checks · Demo-server wake-up · Resume viewer · Corner buttons tuck away
 //   · Scrolling top menu edge fades
 
 // Back to top: the footer link scrolls up smoothly and keeps the address clean.
@@ -65,6 +65,15 @@ document.querySelectorAll(".totop-link").forEach(a => a.addEventListener("click"
   });
 });
 window.checkLive();
+
+// Wake sleeping demo servers: a [data-wake] URL (e.g. TicketSafe's API on Render's free plan, which naps
+// after 15 idle minutes) gets one quiet request when the page loads, so it's awake by the time someone
+// clicks "Try it". Once per tab; the answer is ignored.
+document.querySelectorAll("[data-wake]").forEach(el => {
+  const url = el.dataset.wake, key = "woke:" + url;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+  if (window.fetch) fetch(url, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+});
 
 // Resume: the floating button (and any [data-resume] link) opens the resume on the page, with a download button
 (() => {
