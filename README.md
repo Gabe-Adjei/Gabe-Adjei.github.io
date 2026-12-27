@@ -18,6 +18,7 @@ the music player need the local server.
 |---|---|
 | `index.html` | The home page: pack intro, header, hero, About, Projects, Career, Off the court, Contact. Each part starts with a `<!-- ==== … ==== -->` label. |
 | `projects/*.html` | One story page per project. They all share the same layout. |
+| `404.html` | The "misprint" card GitHub Pages shows for any address that doesn't exist. Its links start with `/` because it can appear at any address. |
 | `css/styles.css` | Every style for every page, in numbered sections. The contents list is at the top of the file. |
 | `js/page.js` | Used on every page: light/dark switch, back-to-top link, live-demo checks, resume viewer, corner buttons. |
 | `js/main.js` | Home page only: pack intro, card flips and tilt, menu highlight, photo deck, sliders, Photos/Music tabs. |
@@ -32,7 +33,7 @@ the music player need the local server.
 01 Design tokens, reset and base type · 02 Shared building blocks · 03 Header, menu and light/dark switch ·
 04 Hero · 05 Trading cards · 06 Pack intro · 07 About · 08 Projects · 09 Career and stats ·
 10 Off the court: photos, music player and verse · 11 Contact, footer and resume viewer · 12 Corner buttons ·
-13 Project story pages
+13 Project story pages · 14 Page not found (404)
 
 Search for `05 ·` (etc.) to jump to a section. Each section includes its phone and tablet sizes.
 Inside a section, later rules refine earlier ones, so **add a new rule at the end of the section it belongs to**.

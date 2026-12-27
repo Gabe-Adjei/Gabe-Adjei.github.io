@@ -15,6 +15,7 @@
    11  Contact, footer and resume viewer
    12  Corner buttons
    13  Project story pages
+   14  Page not found (404.html)
 
    Each section holds everything for that part of the site, phone sizes included.
    Inside a section, later rules refine earlier ones, so add new rules at the end of
@@ -1534,3 +1535,38 @@ html { scrollbar-gutter: stable; }
 .story-morph { position: fixed; inset: 0; z-index: 37; pointer-events: none; filter: drop-shadow(0 18px 40px rgb(0 0 0 / .22)); }
 .story-morph-panel { position: absolute; inset: 0; background: var(--bg); will-change: clip-path; }
 .story-morph-panel > .drop { position: absolute; left: 0; top: 0; margin: 0; }
+
+
+/* ============================================================================
+   14 · Page not found (404.html)
+   GitHub Pages shows 404.html for any address that doesn't exist: a misprinted card from the set.
+   ============================================================================ */
+.lost { overflow-x: clip; min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 34px; padding: 48px 20px; text-align: center; }
+.lost-card {
+  position: relative; width: min(280px, 72vw); aspect-ratio: 5 / 7; border-radius: 14px; padding: 10px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45);
+  transform: rotate(-4deg); animation: lost-bob 4s ease-in-out infinite;
+}
+@keyframes lost-bob { 50% { transform: rotate(-2.5deg) translateY(-6px); } }
+.lost-face {
+  height: 100%; border-radius: 8px; display: grid; grid-template-rows: auto 1fr auto; padding: 14px;
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / .04) 0 6px, transparent 6px 14px), #121211; color: #f2f2ee;
+  text-align: left; overflow: hidden;
+}
+.lost-face .mono { font-size: 10.5px; color: #a9a9a3; display: flex; justify-content: space-between; }
+.lost-num {
+  align-self: center; justify-self: center; font-family: var(--display); font-weight: 800; font-stretch: 125%;
+  font-size: clamp(4.2rem, 22vw, 5.6rem); letter-spacing: -.05em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px #f2f2ee; transform: translateX(6px) skewX(-4deg);   /* printed off-register */
+  text-shadow: -6px 0 0 rgb(255 90 60 / .55);
+}
+.lost-plate b { display: block; font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 1.35rem; letter-spacing: -.02em; }
+.lost-stamp {
+  position: absolute; right: -10px; top: 15%; padding: 4px 10px; border: 2px solid var(--accent); border-radius: 4px;
+  color: var(--accent); background: var(--bg); font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing: .14em;
+  transform: rotate(14deg);
+}
+.lost h1 { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.6rem, 7vw, 2.6rem); letter-spacing: -.03em; line-height: 1; }
+.lost p { color: var(--ink-2); max-width: 34ch; margin: 12px auto 0; }
+.lost-go { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .lost-card { animation: none; } }
