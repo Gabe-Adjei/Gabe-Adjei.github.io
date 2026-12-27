@@ -636,6 +636,17 @@ table.st { min-width: 0; margin-top: auto; border: 1px solid var(--c-ink); }
 .flip.is-flipped .back { visibility: visible; }
 
 
+/* card backs: a box with a short form (<span class="v-full">Ohio State</span><span class="v-short">OSU</span>)
+   swaps to it when the box is too narrow (phones), instead of being cut off as "Ohio St…".
+   The longest full word, "Ohio State", is 60px wide at this size and needs about 1px to spare. */
+.vit div { container-type: inline-size; }
+.vit .v-short { display: none; }
+@container (max-width: 60.5px) {
+  .vit .v-full { display: none; }
+  .vit .v-short { display: inline; }
+}
+
+
 /* ============================================================================
    06 · Pack intro
    The opening screen: name -> pack -> tear -> six mini cards. Returning visitors skip it (html.pack-seen).
