@@ -85,6 +85,11 @@ cached copy. Use the same value everywhere (the date works: `?v=20261224a`).
 - **Music.** Browsers only allow sound after a tap or click, so the first tap (opening the pack) starts it.
   Safari only lets SoundCloud start from SoundCloud's own ▶, so Safari shows the SoundCloud strip with a hint.
 - **Light/dark.** It follows the device until someone taps the switch, then remembers their choice.
+- **Visitor stats.** Umami (cloud.umami.is) counts page views, project stories opened and button clicks, with no
+  cookies. Its script tag is in the `<head>` of every page and only counts on gabe-adjei.github.io, so local testing
+  doesn't add to the numbers. To count a new button, give it `data-umami-event="Name"` (add details with
+  `data-umami-event-project="…"` or similar). Counted now: Resume (menu, hero, contact, corner button), Resume
+  download, Demo and Code (per project), LinkedIn, GitHub profile, Copy email, Pack opened, Pack card picked, Pack skipped.
 
 ## Publish
 

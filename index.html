@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261227e">
+<link rel="stylesheet" href="css/styles.css?v=20261231a">
 <script>
   // apply a saved light/dark choice before the page paints, so it never flashes the wrong colours
   try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
@@ -33,6 +33,8 @@
   } catch (e) {}
 </script>
 
+<!-- Visitor stats (Umami: cloud.umami.is, no cookies). Clicks marked data-umami-event="…" are counted too. Only counts on the live site. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="92f38346-eb06-454a-9275-f6484ecff4c5" data-domains="gabe-adjei.github.io"></script>
 </head>
 <body>
 <!-- ============ Pack intro: shown on a first visit (js/main.js · styles section 06) ============ -->
@@ -74,7 +76,7 @@
       <a href="#set">Career</a>
       <a href="#life">Life</a>
       <a href="#draw">Contact</a>
-      <a href="resume.pdf" data-resume>Resume</a>
+      <a href="resume.pdf" data-resume data-umami-event="Resume" data-umami-event-from="menu">Resume</a>
       <span class="live hide-sm">Open to offers</span>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Light / dark">
@@ -104,7 +106,7 @@
         <div class="actions">
           <a class="btn" href="#draw">Enter the draw</a>
           <a class="btn ghost" href="#projects">See projects</a>
-          <a class="btn ghost" href="resume.pdf" data-resume>Resume</a>
+          <a class="btn ghost" href="resume.pdf" data-resume data-umami-event="Resume" data-umami-event-from="hero">Resume</a>
         </div>
       </div>
 
@@ -185,7 +187,7 @@
       </div>
       <div class="drops" data-slider tabindex="0" aria-label="Projects, scroll sideways">
         <article class="drop">
-          <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-06</span><span class="shot-meta mono"><span class="status new" data-live-status="https://gabe-adjei.github.io/manna/">Live</span><a href="https://gabe-adjei.github.io/manna/" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a><a href="https://github.com/Gabe-Adjei/manna">Code ↗</a></span><b aria-hidden="true">GPU</b></div>
+          <div class="shot has-img" style="--team:#1f7a5a"><img src="images/proj-manna.jpg" alt="Manna demo: the default scheduler wastes 24 GPUs while Manna runs two jobs on 24 GPUs" loading="lazy"><span class="sku mono">GA-MNA-06</span><span class="shot-meta mono"><span class="status new" data-live-status="https://gabe-adjei.github.io/manna/">Live</span><a href="https://gabe-adjei.github.io/manna/" data-umami-event="Demo" data-umami-event-project="Manna" data-live="https://gabe-adjei.github.io/manna/">Demo ↗</a><a href="https://github.com/Gabe-Adjei/manna" data-umami-event="Code" data-umami-event-project="Manna">Code ↗</a></span><b aria-hidden="true">GPU</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/manna.html">Manna</a></h3></div>
           <span class="role mono">Side project</span>
           <p>A GPU scheduler for Kubernetes: training jobs start whole, teams share GPUs fairly and no GPU sits stranded.</p>
@@ -193,7 +195,7 @@
           <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
-          <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-05</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
+          <div class="shot has-img" style="--team:#d9661c"><img src="images/proj-nba.jpg" alt="NBA Tracker showing LeBron James: season stats, next-game win probability and career highs" loading="lazy"><span class="sku mono">GA-NBA-05</span><span class="shot-meta mono"><span class="status new ">Available</span><a href="https://github.com/Gabe-Adjei" data-umami-event="Code" data-umami-event-project="NBA Tracker">Code ↗</a></span><b aria-hidden="true">NBA</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/nba.html">NBA Tracker</a></h3></div>
           <span class="role mono">Side project</span>
           <p>An NBA analytics app: look up any player and see machine-learning predictions for games.</p>
@@ -217,7 +219,7 @@
           <span class="read mono">Read the story →</span>
         </article>
         <article class="drop">
-          <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-02</span><span class="shot-meta mono"><span class="status new" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-live="https://studenttix-q51z.vercel.app/" data-wake="https://ticketsafe-api.onrender.com/health">Try it ↗</a></span><b aria-hidden="true">TIX</b></div>
+          <div class="shot has-img" style="--team:#3b6cf6"><img src="images/proj-ticketsafe.jpg" alt="TicketSafe home page: Every gig on campus, zero scalpers" loading="lazy"><span class="sku mono">GA-TKS-02</span><span class="shot-meta mono"><span class="status new" data-live-status="https://studenttix-q51z.vercel.app/">Live beta</span><a href="https://studenttix-q51z.vercel.app/" target="_blank" rel="noopener" data-umami-event="Demo" data-umami-event-project="TicketSafe" data-live="https://studenttix-q51z.vercel.app/" data-wake="https://ticketsafe-api.onrender.com/health">Try it ↗</a></span><b aria-hidden="true">TIX</b></div>
           <div class="drop-row"><h3><a class="story-link" href="projects/ticketsafe.html">TicketSafe</a></h3></div>
           <span class="role mono">Side project</span>
           <p>Campus event tickets that only work for verified students: rotating QR codes, fair resale and no scalpers.</p>
@@ -585,19 +587,19 @@
       <p>Hiring, building something, or want to talk ball? Send me a note.</p>
       <div class="email-row">
         <span class="email" id="email">gabe.adjei@icloud.com</span>
-        <button class="btn" id="copy-email" type="button">Copy email</button>
+        <button class="btn" id="copy-email" type="button" data-umami-event="Copy email">Copy email</button>
       </div>
       <div class="socials">
-        <a href="https://github.com/Gabe-Adjei">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/gabe-adjei">LinkedIn ↗</a>
+        <a href="https://github.com/Gabe-Adjei" data-umami-event="GitHub profile">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/gabe-adjei" data-umami-event="LinkedIn">LinkedIn ↗</a>
       </div>
       <aside class="resume-card" aria-label="Resume">
-        <a class="resume-paper" href="resume.pdf" data-resume aria-label="View resume">
+        <a class="resume-paper" href="resume.pdf" data-resume data-umami-event="Resume" data-umami-event-from="contact" aria-label="View resume">
           <img src="images/resume.png" alt="Preview of Gabriel Adjei's resume" width="1530" height="1980" loading="lazy">
           <span class="resume-peek mono">View resume</span>
         </a>
         <div class="resume-actions">
-          <a class="btn ghost" href="resume.pdf" download="Gabriel-Adjei-Resume.pdf">Download PDF</a>
+          <a class="btn ghost" href="resume.pdf" download="Gabriel-Adjei-Resume.pdf" data-umami-event="Resume download" data-umami-event-from="contact">Download PDF</a>
         </div>
       </aside>
     </div>
@@ -622,10 +624,10 @@
 </footer>
 
 
-<script src="js/page.js?v=20261227e"></script>
-<script src="js/main.js?v=20261227e"></script>
-<script src="js/music.js?v=20261227e"></script>
-<script src="js/story.js?v=20261227e"></script>
+<script src="js/page.js?v=20261231a"></script>
+<script src="js/main.js?v=20261231a"></script>
+<script src="js/music.js?v=20261231a"></script>
+<script src="js/story.js?v=20261231a"></script>
 
 </body>
 </html>

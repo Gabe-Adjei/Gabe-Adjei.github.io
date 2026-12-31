@@ -120,8 +120,10 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") disarm(); });
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) arm(); });
   btn.addEventListener("blur", disarm);
-  const open = (byKeyboard) => {
+  const track = (name, data) => { try { window.umami && umami.track(name, data); } catch (e) {} };   // visitor stats (Umami)
+  const open = (byKeyboard, how) => {
     if (screen.classList.contains("opening")) return;
+    track("Pack opened", { how: how || (byKeyboard ? "keyboard" : "click or tap") });
     screen.classList.add("armed", "opening");
     screen.classList.remove("tearing");   // the top carries on from where the finger left it
     setTimeout(() => {
@@ -165,13 +167,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const { on, tear } = drag; drag = null;
     if (!on) return;   // just a tap: the click handler takes it
     swiped = true; setTimeout(() => { swiped = false; }, 400);
-    if (e.type === "pointerup" && tear >= 0.5) open(false);
+    if (e.type === "pointerup" && tear >= 0.5) open(false, "swipe");
     else { screen.classList.remove("tearing"); screen.style.removeProperty("--tear"); }
   };
   btn.addEventListener("pointerup", endDrag);
   btn.addEventListener("pointercancel", endDrag);
-  picks.forEach((el) => el.addEventListener("click", () => finish(el.dataset.target)));
-  document.getElementById("pack-skip").addEventListener("click", () => finish("#top"));
+  picks.forEach((el) => el.addEventListener("click", () => { track("Pack card picked", { section: el.dataset.target }); finish(el.dataset.target); }));
+  document.getElementById("pack-skip").addEventListener("click", () => { track("Pack skipped"); finish("#top"); });
 
   // Clicking the name in the top left brings the pack back
   document.querySelector(".logo").addEventListener("click", (e) => {

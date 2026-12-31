@@ -84,7 +84,7 @@ document.querySelectorAll("[data-wake]").forEach(el => {
 
   // floating button, always there: opens the viewer
   const fab = document.createElement("a");
-  fab.className = "resume-fab"; fab.href = pdf; fab.dataset.resume = ""; fab.setAttribute("aria-label", "View resume");
+  fab.className = "resume-fab"; fab.href = pdf; fab.dataset.resume = ""; fab.dataset.umamiEvent = "Resume"; fab.dataset.umamiEventFrom = "corner button"; fab.setAttribute("aria-label", "View resume");
   fab.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Resume';
   document.body.appendChild(fab);
 
@@ -92,7 +92,7 @@ document.querySelectorAll("[data-wake]").forEach(el => {
   d.className = "resume-view"; d.setAttribute("aria-label", "Resume");
   d.innerHTML = `<div class="rv-bar">
       <span class="mono">Resume</span>
-      <a class="rv-btn primary" href="${pdf}" ${dl}>${icon}Download PDF</a>
+      <a class="rv-btn primary" href="${pdf}" ${dl} data-umami-event="Resume download" data-umami-event-from="viewer">${icon}Download PDF</a>
       <a class="rv-btn" href="${pdf}" target="_blank" rel="noopener">Open ↗</a>
       <button class="rv-close" type="button" aria-label="Close">✕</button>
     </div>

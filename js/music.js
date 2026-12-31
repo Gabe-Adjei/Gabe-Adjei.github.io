@@ -29,7 +29,7 @@
   const SAFARI = IOS || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(navigator.userAgent));
   const savePref = (on) => { armed = on; try { localStorage.setItem("music", on ? "on" : "off"); } catch (e) {} };
   const players = {};                       // one player per source, created when first needed
-  const cur = () => players[tracks[i].src];
+  const cur = () => tracks[i] && players[tracks[i].src];   // nothing once every song has failed (e.g. SoundCloud blocked)
 
   // iPhone: during the intro, put the real SoundCloud strip on the intro screen (moved with CSS only, so it
   // keeps playing), since a tap on its own ▶ is the one start an iPhone always allows
