@@ -1,6 +1,9 @@
 // Shared by every page (home and projects/*.html):
-//   Back-to-top link · Light/dark switch · Live-demo checks · Demo-server wake-up · Resume viewer · Corner buttons tuck away
+//   Footer year · Back-to-top link · Light/dark switch · Live-demo checks · Demo-server wake-up · Resume viewer · Corner buttons tuck away
 //   · Scrolling top menu edge fades
+
+// Footer year: any .js-year shows the current year, so the © line never goes stale.
+document.querySelectorAll(".js-year").forEach(el => { el.textContent = new Date().getFullYear(); });
 
 // Back to top: the footer link scrolls up smoothly and keeps the address clean.
 document.querySelectorAll(".totop-link").forEach(a => a.addEventListener("click", e => {

@@ -1,9 +1,7 @@
 // Home page behaviour (index.html only). Each part below is self-contained.
-//   Footer year · Copy email · Card flips · Card tilt · Pack intro · Menu highlight (scroll spy)
+//   Copy email · Card flips · Card tilt · Pack intro · Menu highlight (scroll spy)
 //   Photo deck · Sideways sliders · Touch-screen wording · Off the court tabs (Photos | Music)
 // Shared by every page: js/page.js. Music: js/music.js. Project stories over the home page: js/story.js.
-
-document.getElementById("year").textContent = new Date().getFullYear();
 
 // Copy email
 (() => {
